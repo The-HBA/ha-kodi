@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import binascii
 import json
@@ -208,12 +209,23 @@ class KodiSim(InfoMixin):
         if recorded and recorded.error:
             self.calls.append(Call(method, params))
             raise RpcError(
-                recorded.error["code"], recorded.error["message"], recorded.error.get("data")
+                recorded.error.get("code", -32000),
+                recorded.error["message"],
+                recorded.error.get("data"),
             )
         self.calls.append(Call(method, params))
         if is_write(method):
             self.writes.append(Call(method, copy(params)))
         return self._answer(method, params)
+
+    async def _hang(self, request: dict[str, Any]) -> None:
+        """Stay silent for a call that the box was recorded not to answer (an add-on timeout)."""
+        params = request.get("params")
+        if request["method"] != "Files.GetDirectory" or not isinstance(params, dict):
+            return
+        entry = self.store.exact("Files.GetDirectory", params, ["idle"])
+        if entry and entry.error and "code" not in entry.error:
+            await asyncio.sleep(self.hang_seconds)
 
     async def _call(self, request: Any) -> dict[str, Any] | None:
         if not isinstance(request, dict) or not isinstance(request.get("method"), str):
@@ -223,6 +235,7 @@ class KodiSim(InfoMixin):
                 "error": {"code": -32600, "message": "Invalid request."},
             }
         reply: dict[str, Any] = {"jsonrpc": "2.0", "id": request.get("id")}
+        await self._hang(request)
         try:
             reply["result"] = self.execute(request["method"], request.get("params"))
         except RpcError as err:

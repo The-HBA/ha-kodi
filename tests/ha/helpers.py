@@ -53,3 +53,11 @@ async def call(ws, entry, type_, **fields):
 async def control(ws, entry, action, **fields):
     """Send a `control` command and return the whole answer."""
     return await call(ws, entry, "kodi_remote/control", action=action, **fields)
+
+
+LIBRARY_PREFIXES = ("VideoLibrary.", "AudioLibrary.", "Files.", "Addons.", "Playlist.")
+
+
+def library_calls(sim):
+    """The Kodi calls a library command made (the box's own polling is left out)."""
+    return [c for c in sim.calls if c.method.startswith(LIBRARY_PREFIXES)]

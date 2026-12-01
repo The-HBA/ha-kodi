@@ -178,6 +178,10 @@ class Core:
         self.typed: list[str] = []
         self.caching = False
         self.settings: dict[str, Any] = {}
+        #: Changes made through VideoLibrary.Set*Details: (kind, id) -> properties.
+        self.edits: dict[tuple[str, int], dict[str, Any]] = {}
+        #: How long a recorded call that timed out on the box hangs here, in seconds.
+        self.hang_seconds = 1.0
         self.calls: list[Call] = []
         self.writes: list[Call] = []
         self.notifications: list[dict[str, Any]] = []
