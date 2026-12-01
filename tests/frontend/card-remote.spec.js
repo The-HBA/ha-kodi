@@ -21,6 +21,10 @@ const push = (page, kind, keyboard = null, extra = {}) =>
 const controlCalls = (page) =>
   page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/control").map(({ action, value, device_id }) => ({ action, value, device_id })));
 
+const count = (page, action) => controlCalls(page).then((l) => l.filter((x) => x.action === action).length);
+// Wait until at least `n` calls of `action` arrived (a repeat needs time; a loaded machine needs more).
+const reach = (page, action, n) => expect.poll(() => count(page, action), { timeout: 10000 }).toBeGreaterThanOrEqual(n);
+
 const fits = (page) =>
   page.evaluate(() => {
     const c = document.querySelector("kodi-remote-card");
@@ -89,19 +93,21 @@ test("holding an arrow or volume key repeats; a tap sends once", async ({ page }
   const box = await c.locator("[data-key=volume_up]").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.waitForTimeout(1100);
+  await reach(page, "volume_up", 5);
   await page.mouse.up();
-  const n = (await controlCalls(page)).filter((x) => x.action === "volume_up").length;
-  expect(n).toBeGreaterThanOrEqual(5);
+  const n = await count(page, "volume_up");
   await page.waitForTimeout(500);
   expect((await controlCalls(page)).filter((x) => x.action === "volume_up").length).toBe(n);
   // select does not repeat
   const ok = await c.locator("[data-key=select]").boundingBox();
   await page.mouse.move(ok.x + ok.width / 2, ok.y + ok.height / 2);
   await page.mouse.down();
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(900); // past the repeat delay: nothing yet, select sends on release
+  expect(await count(page, "select")).toBe(0);
   await page.mouse.up();
-  expect((await controlCalls(page)).filter((x) => x.action === "select").length).toBe(1);
+  await expect.poll(() => count(page, "select")).toBe(1);
+  await page.waitForTimeout(300);
+  expect(await count(page, "select")).toBe(1);
 });
 
 test("a held key keeps repeating while volume events arrive, and stops when the card is removed", async ({ page }) => {
@@ -110,12 +116,11 @@ test("a held key keeps repeating while volume events arrive, and stops when the 
   const box = await c.locator("[data-key=volume_up]").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.waitForTimeout(600);
+  await reach(page, "volume_up", 2);
   await push(page, "playing", null, { volume: { level: 85, muted: false } });
   await expect(c.locator(".kc-remote-vol .val")).toHaveText("85 %");
   const before = (await controlCalls(page)).length;
-  await page.waitForTimeout(500);
-  expect((await controlCalls(page)).length).toBeGreaterThan(before);
+  await expect.poll(async () => (await controlCalls(page)).length, { timeout: 10000 }).toBeGreaterThan(before);
   await page.evaluate(() => document.querySelector("kodi-remote-card").remove());
   await page.mouse.up();
   const after = (await controlCalls(page)).length;
@@ -357,12 +362,11 @@ test("touch: a scroll (pointercancel) sends nothing, a tap sends once, a hold re
   await page.waitForTimeout(700);
   expect(await actions(page)).toEqual(["down"]);
   await pointer(page, "volume_up", "pointerdown");
-  await page.waitForTimeout(1000);
+  await reach(page, "volume_up", 4);
   await pointer(page, "volume_up", "pointerup");
-  const n = (await actions(page)).filter((a) => a === "volume_up").length;
-  expect(n).toBeGreaterThanOrEqual(4);
+  const n = await count(page, "volume_up");
   await page.waitForTimeout(400);
-  expect((await actions(page)).filter((a) => a === "volume_up").length).toBe(n);
+  expect(await count(page, "volume_up")).toBe(n);
 });
 
 test("a mouse hold stops on pointercancel and on window blur", async ({ page }) => {
@@ -370,7 +374,7 @@ test("a mouse hold stops on pointercancel and on window blur", async ({ page }) 
   await expect(page.locator("kodi-remote-card .ks-pad")).toBeVisible();
   for (const stopper of ["cancel", "blur", "hidden"]) {
     await pointer(page, "left", "pointerdown", "mouse");
-    await page.waitForTimeout(700);
+    await reach(page, "left", 2);
     if (stopper === "cancel") await pointer(page, "left", "pointercancel", "mouse");
     else if (stopper === "blur") await page.evaluate(() => window.dispatchEvent(new Event("blur")));
     else {
@@ -380,7 +384,6 @@ test("a mouse hold stops on pointercancel and on window blur", async ({ page }) 
       });
     }
     const n = (await actions(page)).length;
-    expect(n, stopper).toBeGreaterThanOrEqual(2);
     await page.waitForTimeout(400);
     expect((await actions(page)).length).toBe(n);
     await page.evaluate(() => delete document.hidden);
