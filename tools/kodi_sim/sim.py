@@ -13,7 +13,7 @@ import zlib
 
 from aiohttp import WSMsgType, web
 
-from .core import Call, RpcError, failed, invalid_params, is_write
+from .core import Call, RpcError, StartSequence, failed, invalid_params, is_write
 from .info import InfoMixin
 from .library import DETAILS, LISTS
 from .schema import ParamError
@@ -66,11 +66,16 @@ class KodiSim(InfoMixin):
         ws_port: int = 0,
         username: str = "user-1",
         password: str = "secret-removed",  # noqa: S107
+        start_sequence: bool | StartSequence = False,
     ) -> None:
         super().__init__()
         self.store = FixtureStore(Path(fixtures) if fixtures else DEFAULT_FIXTURES)
         self.host, self.port, self.ws_port = host, port, ws_port
         self.websocket = websocket
+        if start_sequence:
+            self.start_sequence = (
+                start_sequence if isinstance(start_sequence, StartSequence) else StartSequence()
+            )
         self.username, self.password = username, password
         self.image_requests: list[str] = []
         self.sockets: set[web.WebSocketResponse] = set()
@@ -198,6 +203,7 @@ class KodiSim(InfoMixin):
         elif not isinstance(params, dict):
             params = {}
         params = copy(params)
+        self.tick()
         recorded = self.store.exact(method, params, ["idle"])
         if recorded and recorded.error:
             self.calls.append(Call(method, params))

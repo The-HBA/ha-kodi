@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+import aiohttp
 import pytest
 
-from tools.kodi_sim import KodiSim, RpcClient
+from tools.kodi_sim import KodiSim, RpcClient, StartSequence
 
 FILM = {"movieid": 268}
 ADDON = {"file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=None"}
@@ -94,23 +95,49 @@ async def test_open_errors(kodi_client: RpcClient) -> None:
 
 
 async def test_the_info_labels_follow_the_player(kodi_client: RpcClient) -> None:
-    idle = await kodi_client.call("XBMC.GetInfoLabels", labels=[*TECH, "Player.TimeRemaining"])
-    assert set(idle.values()) == {""}
+    before = await kodi_client.call("XBMC.GetInfoLabels", labels=[*TECH, "Player.TimeRemaining"])
+    assert set(before.values()) == {""}  # nothing was ever played
 
     await kodi_client.call("Player.Open", item=FILM)
     film = await kodi_client.call("XBMC.GetInfoLabels", labels=[*TECH, "VideoPlayer.Title"])
     await kodi_client.call("Player.Open", item=ADDON)
     addon = await kodi_client.call("XBMC.GetInfoLabels", labels=TECH)
-    await kodi_client.call("Player.Stop", playerid=1)
-    stopped = await kodi_client.call("XBMC.GetInfoLabels", labels=TECH)
 
     assert film["Player.Process(videodecoder)"] == "am-h265"
     assert film["VideoPlayer.Title"] == "Five Nights at Freddy's"
     assert addon["VideoPlayer.VideoResolution"] != film["VideoPlayer.VideoResolution"]
-    assert set(stopped.values()) == {""}
-    # Labels that do not depend on the player still answer.
     names = await kodi_client.call("XBMC.GetInfoLabels", labels=["System.FriendlyName"])
     assert names == {"System.FriendlyName": "Kodi (kodi-box)"}
+
+
+async def test_the_labels_keep_the_last_items_values_after_stop(kodi_client: RpcClient) -> None:
+    labels = [*TECH, "VideoPlayer.Title", "VideoPlayer.AudioCodec", "Player.TimeRemaining"]
+    await kodi_client.call("Player.Open", item=FILM)
+    playing = await kodi_client.call("XBMC.GetInfoLabels", labels=labels)
+    await kodi_client.call("Player.Stop", playerid=1)
+
+    stopped = await kodi_client.call("XBMC.GetInfoLabels", labels=labels)
+
+    # As on the box: the video labels stay, the clock and the decoder labels reset.
+    assert stopped["VideoPlayer.HdrType"] == playing["VideoPlayer.HdrType"] != ""
+    assert stopped["VideoPlayer.Title"] == "Five Nights at Freddy's"
+    assert stopped["VideoPlayer.AudioCodec"] == playing["VideoPlayer.AudioCodec"]
+    assert stopped["Player.TimeRemaining"] == ""
+    assert stopped["Player.Process(videodecoder)"] == "unknown"
+    # The real player state does not keep anything.
+    assert await kodi_client.call("Player.GetActivePlayers") == []
+    assert await kodi_client.call("Player.GetItem", playerid=1) == {
+        "item": {"label": "", "type": "unknown"}
+    }
+    assert (await props(kodi_client, "speed", "audiostreams")) == {"speed": 0, "audiostreams": []}
+    assert await kodi_client.call("XBMC.GetInfoBooleans", booleans=["Player.HasMedia"]) == {
+        "Player.HasMedia": False
+    }
+    # A later item replaces the snapshot.
+    await kodi_client.call("Player.Open", item=ADDON)
+    await kodi_client.call("Player.Stop", playerid=1)
+    again = await kodi_client.call("XBMC.GetInfoLabels", labels=["VideoPlayer.VideoResolution"])
+    assert again["VideoPlayer.VideoResolution"] != playing["VideoPlayer.VideoResolution"]
 
 
 async def test_the_booleans_follow_the_player(kodi_sim: KodiSim, kodi_client: RpcClient) -> None:
@@ -427,3 +454,210 @@ async def test_windows(kodi_client: RpcClient) -> None:
     assert await kodi_client.call("GUI.SetFullscreen", fullscreen=True) is True
     assert await window() == 12005
     assert await kodi_client.call("GUI.SetFullscreen", fullscreen="toggle") is False
+
+
+# --- The start sequence ------------------------------------------------------------------
+
+
+async def test_a_start_goes_through_its_stages(socket_enabled: None) -> None:
+    sequence = StartSequence(media_delay=2, buffer_delay=1)
+    async with KodiSim(start_sequence=sequence) as sim, aiohttp.ClientSession() as session:
+        client = RpcClient(sim, session)
+
+        async def stage() -> tuple[bool, bool, bool, bool]:
+            booleans = await client.call(
+                "XBMC.GetInfoBooleans",
+                booleans=["Player.HasMedia", "Player.Caching", "Player.Playing"],
+            )
+            players = await client.call("Player.GetActivePlayers")
+            return (
+                booleans["Player.HasMedia"],
+                bool(players),
+                booleans["Player.Caching"],
+                booleans["Player.Playing"],
+            )
+
+        assert await client.call("Player.Open", item=FILM) == "OK"
+        assert await stage() == (True, False, False, False)
+        sim.advance(1.5)
+        assert await stage() == (True, False, False, False)
+        sim.advance(1)  # 2.5 s: the player is there and buffers
+        assert await stage() == (True, True, True, True)
+        assert (await props(client, "cachepercentage"))["cachepercentage"] < 100
+        sim.advance(1)  # 3.5 s: it plays
+        assert await stage() == (True, True, False, True)
+        time = (await props(client, "time"))["time"]
+        assert time["seconds"] == 0  # the clock started when buffering ended
+        assert [n["method"] for n in sim.notifications][:1] == ["Player.OnPlay"]
+
+
+async def test_a_start_is_instant_unless_asked_for(kodi_client: RpcClient) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+
+    assert len(await kodi_client.call("Player.GetActivePlayers")) == 1
+
+
+async def test_a_stop_during_the_start_cancels_it(socket_enabled: None) -> None:
+    async with KodiSim(start_sequence=True) as sim, aiohttp.ClientSession() as session:
+        client = RpcClient(sim, session)
+        await client.call("Player.Open", item=FILM)
+        assert await client.call("Player.Stop", playerid=1) == "OK"
+        sim.advance(60)
+
+        assert await client.call("Player.GetActivePlayers") == []
+        booleans = await client.call("XBMC.GetInfoBooleans", booleans=["Player.HasMedia"])
+        assert booleans == {"Player.HasMedia": False}
+
+
+async def test_opening_during_a_start_restarts_it(socket_enabled: None) -> None:
+    async with KodiSim(start_sequence=StartSequence(2, 0)) as sim, aiohttp.ClientSession() as s:
+        client = RpcClient(sim, s)
+        await client.call("Player.Open", item=FILM)
+        sim.advance(1.5)
+        await client.call("Player.Open", item={"movieid": 327})
+        sim.advance(1.5)
+        assert await client.call("Player.GetActivePlayers") == []
+        sim.advance(1)
+
+        item = (await client.call("Player.GetItem", playerid=1, properties=["title"]))["item"]
+        assert item["title"] == "The Odyssey"
+
+
+# --- The end of an item ------------------------------------------------------------------
+
+
+async def test_the_end_of_the_only_item_stops_the_player(
+    kodi_sim: KodiSim, kodi_client: RpcClient
+) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    kodi_sim.advance(100000)
+
+    assert await kodi_client.call("Player.GetActivePlayers") == []
+    stops = [n for n in kodi_sim.notifications if n["method"] == "Player.OnStop"]
+    assert [s["params"]["data"] for s in stops] == [
+        {"end": True, "item": {"type": "movie", "id": 268}}
+    ]
+    window = await kodi_client.call("GUI.GetProperties", properties=["currentwindow"])
+    assert window["currentwindow"]["id"] == 10000
+    labels = await kodi_client.call("XBMC.GetInfoLabels", labels=["VideoPlayer.Title"])
+    assert labels["VideoPlayer.Title"] == "Five Nights at Freddy's"
+
+
+async def test_the_end_of_an_item_starts_the_next_one(
+    kodi_sim: KodiSim, kodi_client: RpcClient
+) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Playlist.Add", playlistid=1, item={"movieid": 327})
+    kodi_sim.advance(6566 + 10)  # the first film is 6566 s long
+
+    item = (await kodi_client.call("Player.GetItem", playerid=1, properties=["title"]))["item"]
+    assert item["title"] == "The Odyssey"
+    assert (await props(kodi_client, "position"))["position"] == 1
+    time = (await props(kodi_client, "time"))["time"]
+    assert (time["minutes"], time["seconds"]) == (0, 10)  # counted from the first one's end
+    methods = [n["method"] for n in kodi_sim.notifications]
+    assert methods[3:5] == ["Player.OnStop", "Player.OnPlay"]
+    assert kodi_sim.notifications[3]["params"]["data"]["end"] is True
+
+
+async def test_repeat_modes_at_the_end(kodi_sim: KodiSim, kodi_client: RpcClient) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Player.SetRepeat", playerid=1, repeat="one")
+    kodi_sim.advance(6566 + 5)
+    assert (await props(kodi_client, "position"))["position"] == 0
+    assert (await props(kodi_client, "speed"))["speed"] == 1
+
+    await kodi_client.call("Playlist.Add", playlistid=1, item={"movieid": 327})
+    await kodi_client.call("Player.SetRepeat", playerid=1, repeat="all")
+    kodi_sim.advance(6566 + 5)  # film 268 again, then on to the second item
+    assert (await props(kodi_client, "position"))["position"] == 1
+    kodi_sim.advance(10**6)  # past both items, over and over
+    assert len(await kodi_client.call("Player.GetActivePlayers")) == 1
+
+
+async def test_a_paused_item_does_not_end(kodi_sim: KodiSim, kodi_client: RpcClient) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Player.PlayPause", playerid=1)
+    kodi_sim.advance(100000)
+
+    assert len(await kodi_client.call("Player.GetActivePlayers")) == 1
+
+
+async def test_stopping_at_the_end_says_so(kodi_sim: KodiSim, kodi_client: RpcClient) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Player.PlayPause", playerid=1)
+    await kodi_client.call("Player.Seek", playerid=1, value={"percentage": 100})
+    await kodi_client.call("Player.Stop", playerid=1)
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Player.Stop", playerid=1)
+
+    stops = [
+        n["params"]["data"]["end"] for n in kodi_sim.notifications if n["method"] == "Player.OnStop"
+    ]
+    assert stops == [True, False]
+
+
+# --- Edits of the playing queue ----------------------------------------------------------
+
+
+async def current(client: RpcClient) -> tuple[int, str]:
+    position = (await props(client, "position"))["position"]
+    item = (await client.call("Player.GetItem", playerid=1, properties=["title"]))["item"]
+    return position, item["title"]
+
+
+async def test_queue_edits_keep_the_position_on_the_playing_item(kodi_client: RpcClient) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    for movie in (327, 1, 249):
+        await kodi_client.call("Playlist.Add", playlistid=1, item={"movieid": movie})
+    await kodi_client.call("Player.GoTo", playerid=1, to=2)  # "2001: A Space Odyssey"
+    assert await current(kodi_client) == (2, "2001: A Space Odyssey")
+
+    await kodi_client.call("Playlist.Remove", playlistid=1, position=0)
+    assert (await props(kodi_client, "position"))["position"] == 1
+    await kodi_client.call("Playlist.Remove", playlistid=1, position=2)  # after: no change
+    assert (await props(kodi_client, "position"))["position"] == 1
+    await kodi_client.call("Playlist.Insert", playlistid=1, position=0, item={"movieid": 249})
+    assert (await props(kodi_client, "position"))["position"] == 2
+    await kodi_client.call("Playlist.Swap", playlistid=1, position1=2, position2=0)
+    assert (await props(kodi_client, "position"))["position"] == 0
+    await kodi_client.call("Playlist.Swap", playlistid=1, position1=1, position2=0)
+    assert (await props(kodi_client, "position"))["position"] == 1
+    await kodi_client.call("Playlist.Swap", playlistid=1, position1=1, position2=2)
+    assert (await props(kodi_client, "position"))["position"] == 2
+    assert (await current(kodi_client))[1] == "2001: A Space Odyssey"
+    queue_titles = await queue(kodi_client)
+    assert queue_titles[2] == "2001: A Space Odyssey"
+
+
+async def test_the_playing_item_cannot_be_removed(
+    kodi_sim: KodiSim, kodi_client: RpcClient
+) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Playlist.Add", playlistid=1, item={"movieid": 327})
+
+    refused = await kodi_client.reply("Playlist.Remove", {"playlistid": 1, "position": 0})
+    removed = await kodi_client.call("Playlist.Remove", playlistid=1, position=1)
+
+    assert refused["error"]["code"] == -32602
+    assert removed == "OK"
+    assert len(await queue(kodi_client)) == 1
+    assert [w.params["position"] for w in kodi_sim.writes if w.method == "Playlist.Remove"] == [
+        0,
+        1,
+    ]
+
+
+async def test_clearing_the_queue_leaves_the_player_playing(
+    kodi_sim: KodiSim, kodi_client: RpcClient
+) -> None:
+    await kodi_client.call("Player.Open", item=FILM)
+    await kodi_client.call("Playlist.Add", playlistid=1, item={"movieid": 327})
+
+    await kodi_client.call("Playlist.Clear", playlistid=1)
+
+    assert await queue(kodi_client) == []
+    assert (await current(kodi_client))[1] == "Five Nights at Freddy's"
+    assert (await props(kodi_client, "speed"))["speed"] == 1
+    kodi_sim.advance(100000)  # nothing follows: it ends
+    assert await kodi_client.call("Player.GetActivePlayers") == []

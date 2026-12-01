@@ -133,6 +133,24 @@ class Playing:
 
 
 @dataclass
+class StartSequence:
+    """How long a start takes on the simulator's clock (seconds)."""
+
+    media_delay: float = 1.0  # `Player.HasMedia` is true, no player yet
+    buffer_delay: float = 0.5  # the player is there and `Player.Caching` is true
+
+
+@dataclass
+class Starting:
+    """An item that was opened and has not started yet."""
+
+    queue: int
+    position: int
+    resume: bool | None
+    started: float
+
+
+@dataclass
 class Keyboard:
     """An on-screen keyboard that Kodi is showing."""
 
@@ -148,6 +166,10 @@ class Core:
 
     def __init__(self) -> None:
         self.player: Playing | None = None
+        self.last_player: Playing | None = None  # what played last, for the info labels
+        self.start_sequence: StartSequence | None = None
+        self.starting: Starting | None = None
+        self.buffering_until: float | None = None
         self.playlists: dict[int, list[dict[str, Any]]] = {0: [], 1: []}
         self.volume = 100
         self.muted = False

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from .core import (
     FULLSCREEN_VIDEO,
     HOME,
     Playing,
+    Starting,
     failed,
     invalid_params,
     rpc,
@@ -80,8 +82,26 @@ class PlayerMixin(LibraryMixin):
             item.pop("id", None)
         return item
 
-    def begin(self, queue: int, position: int, *, resume: bool | None = None) -> None:
-        """Play the item at a queue position."""
+    def open_item(self, queue: int, position: int, *, resume: bool | None) -> None:
+        """Start an item at once, or go through the start sequence when that is on."""
+        sequence = self.start_sequence
+        if sequence is None:
+            self.begin(queue, position, resume=resume)
+            return
+        self.end()
+        self.starting = Starting(queue, position, resume, self.now())
+
+    def begin(
+        self,
+        queue: int,
+        position: int,
+        *,
+        resume: bool | None = None,
+        at: float | None = None,
+        carry: Playing | None = None,
+    ) -> None:
+        """Play the item at a queue position (`at`: the clock time it started)."""
+        carry = carry or self.player
         if self.player:
             self.notify(
                 "Player.OnStop", {"end": False, "item": self.player_data(self.player)["item"]}
@@ -91,7 +111,6 @@ class PlayerMixin(LibraryMixin):
         template = self.template(flavour)
         duration = float(item.get("runtime") or 0) or seconds_of(template.get("totaltime", {}))
         start = (item.get("resume") or {}).get("position", 0) if resume else 0
-        subtitles = template.get("subtitles", [])
         player = Playing(
             id=queue,
             type="audio" if queue == 0 else "video",
@@ -99,13 +118,15 @@ class PlayerMixin(LibraryMixin):
             flavour=flavour,
             duration=duration or 0.0,
             position=float(start),
-            since=self.now(),
+            since=self.now() if at is None else at,
             audiostreams=copy(template.get("audiostreams", [])),
-            subtitles=copy(subtitles),
+            subtitles=copy(template.get("subtitles", [])),
             videostreams=copy(template.get("videostreams", [])),
             audio=(template.get("currentaudiostream") or {}).get("index", 0),
             subtitle=(template.get("currentsubtitle") or {}).get("index"),
             queue_position=position,
+            repeat=carry.repeat if carry else "off",
+            shuffled=carry.shuffled if carry else False,
         )
         self.player = player
         self.window = FULLSCREEN_VIDEO if queue == 1 else self.window
@@ -114,14 +135,66 @@ class PlayerMixin(LibraryMixin):
         self.notify("Player.OnAVStart", data)
         self.notify("Player.OnAVChange", data)
 
-    def end(self) -> None:
+    def end(self, *, ended: bool = False) -> None:
+        """Stop what plays; `ended` says the item played to its end."""
+        self.starting = None
         player = self.player
         if not player:
             return
-        self.notify("Player.OnStop", {"end": False, "item": self.player_data(player)["item"]})
+        self.notify("Player.OnStop", {"end": ended, "item": self.player_data(player)["item"]})
+        self.last_player = replace(player, position=self.position(player), speed=0)
+        self.last_player.since = self.now()
         self.player = None
         self.caching = False
+        self.buffering_until = None
         self.window = HOME
+
+    # --- time --------------------------------------------------------------------------
+
+    def advance(self, seconds: float) -> None:
+        """Let time pass; starts and ends that fall due happen now. Then `await sim.flush()`."""
+        super().advance(seconds)
+        self.tick()
+
+    def tick(self) -> None:
+        """Do what the clock has made due: finish a start, end an item, move to the next."""
+        self.progress_start()
+        self.progress_end()
+
+    def progress_start(self) -> None:
+        sequence, starting = self.start_sequence, self.starting
+        if starting and sequence:
+            opened = starting.started + sequence.media_delay
+            if self.now() >= opened:
+                self.starting = None
+                playing = opened + sequence.buffer_delay
+                self.begin(starting.queue, starting.position, resume=starting.resume, at=playing)
+                self.buffering_until = playing
+        if self.buffering_until is not None:
+            self.caching = self.now() < self.buffering_until
+            if not self.caching:
+                self.buffering_until = None
+
+    def progress_end(self) -> None:
+        for _ in range(100):
+            player = self.player
+            if not player or player.speed <= 0 or player.duration <= 0:
+                return
+            if self.position(player) < player.duration:
+                return
+            at = player.since + (player.duration - player.position) / player.speed
+            queue = self.playlists[player.id]
+            following = player.queue_position + 1
+            if player.repeat == "one":
+                following = player.queue_position
+            elif player.repeat == "all" and following >= len(queue):
+                following = 0
+            if following < 0 or following >= len(queue):
+                self.end(ended=True)
+                return
+            self.notify("Player.OnStop", {"end": True, "item": self.player_data(player)["item"]})
+            self.player = None
+            self.begin(player.id, following, at=at, carry=player)
 
     def active(self, params: dict[str, Any]) -> Playing:
         player = self.player
@@ -158,13 +231,17 @@ class PlayerMixin(LibraryMixin):
             queue = 0 if items[0].get("type") == "song" else 1
             self.playlists[queue] = items
             position = 0
-        self.begin(queue, position, resume=(params.get("options") or {}).get("resume"))
+        self.open_item(queue, position, resume=(params.get("options") or {}).get("resume"))
         return "OK"
 
     @rpc("Player.Stop")
     def player_stop(self, params: dict[str, Any]) -> str:
-        self.active(params)
-        self.end()
+        if self.starting and not self.player:
+            self.starting = None
+            return "OK"
+        player = self.active(params)
+        at_end = 0 < player.duration <= self.position(player)
+        self.end(ended=at_end)
         return "OK"
 
     # --- reading -----------------------------------------------------------------------
@@ -460,8 +537,10 @@ class PlayerMixin(LibraryMixin):
         position = params["position"]
         if not 0 <= position < len(queue):
             raise invalid_params()
-        del queue[position]
         player = self.player
+        if player and player.id == params["playlistid"] and position == player.queue_position:
+            raise invalid_params()
+        del queue[position]
         if player and player.id == params["playlistid"] and position < player.queue_position:
             player.queue_position -= 1
         return "OK"
@@ -469,6 +548,9 @@ class PlayerMixin(LibraryMixin):
     @rpc("Playlist.Clear")
     def playlist_clear(self, params: dict[str, Any]) -> str:
         self.queue_of(params).clear()
+        player = self.player
+        if player and player.id == params["playlistid"]:
+            player.queue_position = -1  # it plays on, but is no longer in the queue
         return "OK"
 
     @rpc("Playlist.Swap")
@@ -478,6 +560,9 @@ class PlayerMixin(LibraryMixin):
         if not (0 <= a < len(queue) and 0 <= b < len(queue)):
             raise invalid_params()
         queue[a], queue[b] = queue[b], queue[a]
+        player = self.player
+        if player and player.id == params["playlistid"] and player.queue_position in (a, b):
+            player.queue_position = b if player.queue_position == a else a
         return "OK"
 
 

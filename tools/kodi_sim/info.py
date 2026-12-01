@@ -73,8 +73,17 @@ class InfoMixin(PlayerMixin):
         if name == "System.CurrentControl":
             return "" if self.keyboard else ""
         if name.startswith(("VideoPlayer.", "Player.", "MusicPlayer.")):
-            return self.player_label(name, player) if player else ""
+            return self.player_label(name, player) if player else self.stale_label(name)
         return str(self.merged("XBMC.GetInfoLabels", "idle").get(name, ""))
+
+    def stale_label(self, name: str) -> str:
+        """Kodi keeps the last item's values in these labels after it stops."""
+        last = self.last_player
+        if last is None or name == "Player.TimeRemaining":
+            return ""
+        if name == "Player.FinishTime" or name.startswith("Player.Process("):
+            return str(self.merged("XBMC.GetInfoLabels", "idle").get(name, ""))
+        return self.player_label(name, last)
 
     def player_label(self, name: str, player: Any) -> str:
         left = max(player.duration - self.position(player), 0)
@@ -103,7 +112,7 @@ class InfoMixin(PlayerMixin):
         player = self.player
         live = {
             "Player.Caching": self.caching,
-            "Player.HasMedia": player is not None,
+            "Player.HasMedia": player is not None or self.starting is not None,
             "Player.Playing": bool(player and player.speed != 0),
             "Player.Paused": bool(player and player.speed == 0),
             "Window.IsActive(virtualkeyboard)": self.keyboard is not None,
