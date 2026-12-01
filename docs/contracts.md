@@ -712,7 +712,7 @@ Every action targets `kodi_remote` media player entities (`target: entity_id` or
 
 Reauthentication when Kodi answers 401; reconfiguration of host and port.
 
-**Entry data:** `host`, `port`, `ssl`, `username`, `password`, `ws_port` (9090). Stored only in Home Assistant's config entry; diagnostics redact host, user name, password and uuid.
+**Entry data:** `host`, `port`, `ssl`, `username`, `password`, `ws_port` (9090), `mac` (the box's MAC address, kept to check identity on reconfigure; redacted in diagnostics). Stored only in Home Assistant's config entry; diagnostics redact host, user name, password and uuid.
 
 **Options:**
 

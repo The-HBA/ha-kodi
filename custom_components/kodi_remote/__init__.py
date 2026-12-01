@@ -1,23 +1,43 @@
 """The Kodi Remote integration: search, browse and control Kodi from Home Assistant.
 
-Scaffold (contract version 1): the config flow, the coordinator and the platforms
-arrive with the build steps; see docs/contracts.md for what each part will offer.
+Contract version 1: the coordinator and the platforms arrive with the later build steps;
+see docs/contracts.md for what each part will offer.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN
+from .lib.client import KodiClient
+from .lib.exceptions import KodiAuthError, KodiError
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.typing import ConfigType
 
+    type KodiConfigEntry = ConfigEntry[KodiClient]
+
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+PLATFORMS: list[str] = []
+
+
+def client_from_data(hass: HomeAssistant, data: dict) -> KodiClient:
+    """Build a client from config entry data (or flow input)."""
+    return KodiClient(
+        async_get_clientsession(hass),
+        data["host"],
+        data.get("port", 8080),
+        ssl=data.get("ssl", False),
+        username=data.get("username") or None,
+        password=data.get("password") or None,
+    )
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -26,11 +46,25 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up one Kodi box."""
+async def async_setup_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool:
+    """Set up one Kodi box. Kodi being off is not an error: the entry retries."""
+    client = client_from_data(hass, dict(entry.data))
+    try:
+        await client.version()
+    except KodiAuthError as err:
+        raise ConfigEntryAuthFailed from err
+    except KodiError as err:
+        raise ConfigEntryNotReady(str(err)) from err
+    entry.runtime_data = client
+    entry.async_on_unload(entry.add_update_listener(_reload))
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+async def _reload(hass: HomeAssistant, entry: KodiConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool:
     """Unload one Kodi box."""
-    return True
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

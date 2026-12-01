@@ -1,1 +1,84 @@
-{}
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a Kodi box",
+        "description": "Kodi must have its web server on (Settings, Services, Control, Allow remote control via HTTP).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "ssl": "Use SSL",
+          "username": "User name",
+          "password": "Password",
+          "ws_port": "Websocket port"
+        },
+        "data_description": {
+          "ws_port": "Optional push channel of Kodi (default 9090). Everything also works without it."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Add the Kodi box found at {host}",
+        "description": "Enter the login of Kodi's web server. Leave both empty when it has none.",
+        "data": {
+          "username": "User name",
+          "password": "Password",
+          "ssl": "Use SSL",
+          "ws_port": "Websocket port"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Kodi refused the login",
+        "description": "Enter the current user name and password of Kodi's web server.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address of this Kodi box",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kodi does not answer at this address. Check that it is on and that its web server is enabled.",
+      "invalid_auth": "Kodi refused the user name or password.",
+      "unsupported_version": "This Kodi is too old; Kodi 19 or newer is needed.",
+      "no_permission": "This login may not read data and control playback in Kodi.",
+      "cannot_identify": "Kodi did not tell its network address, so the box cannot be told apart from others.",
+      "unknown": "Kodi gave an error.",
+      "wrong_box": "This address belongs to a different Kodi box."
+    },
+    "abort": {
+      "already_configured": "This Kodi box is already set up.",
+      "reauth_successful": "The login was updated.",
+      "reconfigure_successful": "The address was updated.",
+      "no_uuid": "The announcement carried no id.",
+      "cannot_connect": "Kodi does not answer at this address.",
+      "invalid_auth": "Kodi refused the user name or password.",
+      "unsupported_version": "This Kodi is too old; Kodi 19 or newer is needed.",
+      "no_permission": "This login may not read data and control playback in Kodi.",
+      "cannot_identify": "Kodi did not tell its network address.",
+      "unknown": "Kodi gave an error."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kodi Remote options",
+        "data": {
+          "scan_interval_active": "Polling while in use (seconds)",
+          "scan_interval_idle": "Polling when idle (seconds)",
+          "use_websocket": "Use Kodi's websocket for push",
+          "show_panel": "Show the sidebar dashboard",
+          "open_admin": "Let every user use the admin commands",
+          "turn_off_action": "What turning off does",
+          "subtitle_timeout": "Subtitle search timeout (seconds)"
+        }
+      }
+    }
+  }
+}
