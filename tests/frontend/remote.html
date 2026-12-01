@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi remote card test page</title>
+    <link rel="stylesheet" href="ha-theme-standin.css" />
+    <style>body { margin: 0; padding: 8px; background: var(--primary-background-color); font-family: Roboto, "Noto Sans", sans-serif; }</style>
+  </head>
+  <body class="t-light">
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      import * as fixtures from "./kodi-fixtures.js";
+      import "/custom_components/kodi_remote/www/kodi-remote-card.js";
+
+      const ENTITY = "media_player.living_room_kodi";
+      const SHORTCUTS = [
+        { id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" },
+        { id: "tv", title: "TV shows", path: "videodb://tvshows/titles/", icon: "mdi:television" },
+        { id: "music", title: "Music", path: "musicdb://albums/", icon: "mdi:music" },
+        { id: "tests", title: "Calibration & Tests", path: "plugin://plugin.video.jellyfin/?mode=browse&id=9", icon: "mdi:hammer" },
+        { id: "yt", title: "YouTube", path: "plugin://plugin.video.youtube/", icon: "mdi:youtube" },
+        { id: "odd", title: "Odd", path: "videodb://x/", icon: "mdi:no-such-icon" },
+      ];
+      // Mount one remote card on a fake hass (several with append); returns once it is in the page.
+      window.mountCard = async ({ state, dark = false, handlers = {}, config = {}, append = false, entity = ENTITY, device = "dev1" } = {}) => {
+        document.body.className = dark ? "t-dark" : "t-light";
+        const hass = createFakeHass({
+          states: { [entity]: { state: "playing", attributes: { friendly_name: config.friendlyName || "Living room Kodi" } } },
+          entities: { [entity]: { device_id: device, platform: "kodi_remote" } },
+          handlers: {
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
+            ...handlers,
+          },
+        });
+        const card = document.createElement("kodi-remote-card");
+        card.setConfig({ type: "custom:kodi-remote-card", entity, ...config });
+        card.hass = hass;
+        const root = document.getElementById("root");
+        if (!append) root.replaceChildren();
+        root.append(card);
+        (window.hasses ||= []).push(hass);
+        window.hass = hass;
+        window.card = card;
+        if (state) hass.push("kodi_remote/subscribe", { state });
+        return true;
+      };
+      window.fixtures = fixtures;
+      window.SHORTCUTS = SHORTCUTS;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>
