@@ -317,3 +317,48 @@ async def test_setup_with_a_second_box_keeps_counts_apart(hass, kodi_entry, kodi
     other = await setup_kodi(hass, kodi_sim, websocket=False)
     assert set(hass.data[sensor_module.COUNTS_KEY]) >= {kodi_entry.entry_id}
     await hass.config_entries.async_unload(other.entry_id)
+
+
+async def test_counts_appear_when_kodi_comes_up_after_the_sensor_was_enabled(
+    hass, kodi_entry, kodi_sim, monkeypatch
+):
+    from custom_components.kodi_remote import coordinator as coordinator_module  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.state import offline_state  # noqa: PLC0415
+
+    real = coordinator_module.fetch_state
+
+    async def off(client, now):
+        return offline_state(now)
+
+    monkeypatch.setattr(coordinator_module, "fetch_state", off)  # Kodi is off at the start
+    (movies,) = await enable(hass, kodi_entry, SENSOR, "movies")
+    counts = hass.data[sensor_module.COUNTS_KEY][kodi_entry.entry_id]
+    assert hass.states.get(movies).state == "unavailable"
+    assert counts.data is None
+    assert not [c for c in kodi_sim.calls if c.method == "VideoLibrary.GetMovies"]
+    monkeypatch.setattr(coordinator_module, "fetch_state", real)  # Kodi comes up
+    await hass.data["kodi_remote"][kodi_entry.entry_id].async_refresh()
+    await settle(
+        lambda: hass.states.get(movies).state not in ("unavailable", "unknown"), timeout=15
+    )
+
+
+async def test_a_failed_count_hides_the_old_number(hass, kodi_entry, kodi_sim, monkeypatch):
+    from custom_components.kodi_remote.lib.client import KodiClient  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.exceptions import KodiConnectionError  # noqa: PLC0415
+
+    (movies,) = await enable(hass, kodi_entry, SENSOR, "movies")
+    await settle(lambda: hass.states.get(movies).state not in ("unavailable", "unknown"))
+    counts = hass.data[sensor_module.COUNTS_KEY][kodi_entry.entry_id]
+    real = KodiClient.batch
+
+    async def batch(self, calls, **kw):
+        if calls[0][0] == "VideoLibrary.GetMovies":
+            raise KodiConnectionError("down")
+        return await real(self, calls, **kw)
+
+    monkeypatch.setattr(KodiClient, "batch", batch)
+    await counts.async_refresh()
+    await hass.async_block_till_done()
+    assert counts.data is not None  # the old number is still held ...
+    assert hass.states.get(movies).state == "unavailable"  # ... but not shown as fresh

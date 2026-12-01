@@ -25,7 +25,12 @@ DISPLAY_MS: Final = 5000
 MAX_MESSAGE: Final = 500
 MAX_TITLE: Final = 100
 #: Everything below a space except a new line (and tab), and the delete character.
-CONTROL: Final = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+#: Also the C1 controls, line and paragraph separators, and the bidirectional and invisible marks.
+CONTROL: Final = re.compile(
+    "[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]"
+)
+#: Kodi expands `$INFO[...]`, `$LOCALIZE[...]`, `$VAR[...]` and the like in labels.
+LABEL_FUNCTION: Final = re.compile(r"\$\s*[A-Za-z]+\s*\[")
 
 
 async def async_setup_entry(
@@ -48,6 +53,8 @@ def check_text(value: Any, what: str, limit: int, *, required: bool) -> str:
         raise refusal("invalid_format", f"{what} is at most {limit} characters")
     if CONTROL.search(text):
         raise refusal("invalid_format", f"{what} holds control characters")
+    if LABEL_FUNCTION.search(text):
+        raise refusal("invalid_format", f"{what} must not hold Kodi label functions like $INFO[")
     return text
 
 

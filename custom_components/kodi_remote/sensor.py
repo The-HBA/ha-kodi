@@ -256,6 +256,7 @@ class KodiCount(KodiSensor):
         await super().async_added_to_hass()
         remove: Callable[[], None] = self._counts.async_add_listener(self.async_write_ha_state)
         self.async_on_remove(remove)
+        self._was_up = self.coordinator.data.available
         if self._counts.data is None and self.coordinator.data.available:
             self.entry.async_create_background_task(
                 self.hass, self._counts.async_request_refresh(), f"{DOMAIN} first count"
@@ -264,7 +265,8 @@ class KodiCount(KodiSensor):
     def _handle_coordinator_update(self) -> None:
         # Kodi came back after a count failed: try again without waiting for the timer.
         was_up, self._was_up = self._was_up, self.coordinator.data.available
-        if self._was_up and not was_up and not self._counts.last_update_success:
+        failed = not self._counts.last_update_success or self._counts.data is None
+        if self._was_up and not was_up and failed:
             self.entry.async_create_background_task(
                 self.hass, self._counts.async_request_refresh(), f"{DOMAIN} count retry"
             )
@@ -273,7 +275,9 @@ class KodiCount(KodiSensor):
     @property
     def available(self) -> bool:
         """Whether Kodi answers and the last count worked."""
-        return super().available and self._counts.data is not None
+        return (
+            super().available and self._counts.last_update_success and self._counts.data is not None
+        )
 
     @property
     def native_value(self) -> int | None:

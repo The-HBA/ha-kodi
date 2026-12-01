@@ -65,6 +65,17 @@ async def test_a_blank_title_is_the_default(hass, kodi_sim, eid):
         ("a\rb", None),
         ("ok", "t" * (MAX_TITLE + 1)),
         ("ok", "bad\x07title"),
+        ("$INFO[System.IPAddress]", None),
+        ("ip $info[Network.IPAddress]", None),
+        ("$LOCALIZE[31000]", None),
+        ("$VAR[x]", None),
+        ("$ESCINFO[x]", None),
+        ("$ INFO [x]", None),
+        ("ok", "$INFO[System.FriendlyName]"),
+        ("a\x85b", None),
+        ("a\u202eb", None),
+        ("a\u200fb", None),
+        ("ok", "t\u2066x"),
     ],
 )
 async def test_bad_text_is_refused_not_cut_short(hass, kodi_sim, eid, message, title):
@@ -72,6 +83,11 @@ async def test_bad_text_is_refused_not_cut_short(hass, kodi_sim, eid, message, t
     with pytest.raises(HomeAssistantError):
         await send(hass, eid, message, **data)
     assert shown(kodi_sim) == []
+
+
+async def test_a_dollar_that_is_no_label_function_is_fine(hass, kodi_sim, eid):
+    await send(hass, eid, "Cost $5 [approx] and $INFO without bracket")
+    assert len(shown(kodi_sim)) == 1
 
 
 async def test_the_limits_themselves_are_fine(hass, kodi_sim, eid):
