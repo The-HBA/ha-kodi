@@ -1,10 +1,7 @@
 {
   "domain": "kodi_remote",
   "name": "Kodi Remote",
-  "after_dependencies": [
-    "frontend",
-    "http"
-  ],
+  "after_dependencies": ["frontend"],
   "codeowners": [
     "@The-HBA"
   ],

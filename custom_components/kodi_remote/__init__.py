@@ -13,8 +13,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN
-from .frontend import async_register_frontend
 from .coordinator import KodiCoordinator
+from .frontend import async_register_frontend
 from .image_view import KodiImageView
 from .lib.client import KodiClient
 from .lib.exceptions import KodiAuthError, KodiError
