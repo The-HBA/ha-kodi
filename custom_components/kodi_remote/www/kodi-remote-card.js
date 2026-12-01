@@ -7,9 +7,10 @@ import { adoptStyles } from "./shared/styles.js";
 import { call, control, targetOf } from "./shared/api.js";
 import { KodiFeed } from "./shared/state.js";
 import { bindRemote, paintVolume, renderPad, renderShortcuts, renderVolume } from "./card/remote.js";
+import { SearchTab, SEARCH_CSS } from "./card/search.js";
 import { bindKeyboard, keyboardKey, renderKeyboard } from "./card/keyboard.js";
 
-const CSS = `
+const CSS = `${SEARCH_CSS}
 :host { display:block; }
 .krc-card { gap:var(--kr-s3); }
 .krc-head .name b, .krc-head .name span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
@@ -18,6 +19,11 @@ const CSS = `
 .krc-status:empty, .krc-body > :empty { display:none; }
 .krc-card .ks-field input:focus-visible { outline:none; }
 .krc-body { display:flex; flex-direction:column; gap:var(--kr-s3); }
+.krc-remote-pane { display:flex; flex-direction:column; gap:var(--kr-s3); }
+.krc-remote-pane:empty, .krc-remote-pane[hidden] { display:none; }
+.krc-pane.is-list.ks-pane { height:var(--kodi-pane-height, 540px); overflow:hidden; }
+.krc-pane.is-list .krc-body { flex:1; min-height:0; }
+.krc-panel { flex:1; min-height:0; display:flex; flex-direction:column; gap:var(--kr-s3); }
 .krc-pane button { touch-action:manipulation; user-select:none; -webkit-user-select:none; }
 .krc-pane .ks-short button { min-width:0; }
 .krc-pane .ks-short button .ks-ell { flex:1; text-align:start; }
@@ -28,7 +34,7 @@ const CSS = `
 .krc-card.is-off .ks-pane > :not(.ks-note) { opacity:.35; pointer-events:none; }
 `;
 
-const TABS = [["remote", "Remote"]];
+const TABS = [["remote", "Remote"], ["search", "Search"], ["library", "Library"]];
 
 class KodiRemoteCard extends HTMLElement {
   static getConfigElement() {
@@ -49,6 +55,7 @@ class KodiRemoteCard extends HTMLElement {
     this._feedKey = "";
     this._failed = false;
     this._shortcuts = [];
+    this._homeShortcuts = [];
     this._slots = {};
     this.attachShadow({ mode: "open" });
   }
@@ -78,6 +85,7 @@ class KodiRemoteCard extends HTMLElement {
   disconnectedCallback() {
     this._stopFeed();
     this._stopRepeat?.();
+    for (const tab of Object.values(this._tabs || {})) tab.reset();
     clearTimeout(this._errTimer);
   }
 
@@ -96,6 +104,8 @@ class KodiRemoteCard extends HTMLElement {
         get state() { return card._state; },
         get target() { return card._target; },
         get shortcuts() { return card._shortcuts; },
+        get library() { return card._homeShortcuts; },
+        toast: (err) => card._toast(err),
         send: (action, value) => card._send(action, value),
       };
     }
@@ -129,7 +139,9 @@ class KodiRemoteCard extends HTMLElement {
     this._state = null;
     this._failed = false;
     this._shortcuts = [];
+    this._homeShortcuts = [];
     this._stopRepeat?.();
+    for (const tab of Object.values(this._tabs || {})) tab.reset();
     if (!target) {
       this._render();
       return;
@@ -147,10 +159,13 @@ class KodiRemoteCard extends HTMLElement {
     try {
       const answer = await call(this._hass, this._target, "home/get");
       if (key !== this._feedKey) return;
-      this._shortcuts = Array.isArray(answer?.layout?.shortcuts) ? answer.layout.shortcuts.filter((x) => !String(x?.path || "").startsWith("kodi_remote://")) : [];
+      const all = Array.isArray(answer?.layout?.shortcuts) ? answer.layout.shortcuts.filter((x) => x && typeof x.path === "string") : [];
+      this._homeShortcuts = all;
+      this._shortcuts = all.filter((x) => !x.path.startsWith("kodi_remote://"));
     } catch {
       if (key !== this._feedKey) return;
       this._shortcuts = [];
+      this._homeShortcuts = [];
     }
     this._render();
   }
@@ -162,17 +177,44 @@ class KodiRemoteCard extends HTMLElement {
     root.innerHTML = `<div class="ks ks-card krc-card"><div class="ks-head krc-head"></div>
       <div class="ks-tabs krc-tabs" role="tablist" hidden></div>
       <div class="ks-pane krc-pane"><div class="krc-status"></div><div class="krc-body" hidden>
-        <div class="krc-kb"></div><div class="krc-short"></div><div class="krc-pad"></div><div class="krc-vol"></div></div></div></div>`;
+        <div class="krc-kb"></div><div class="krc-remote-pane" id="krc-panel-remote" role="tabpanel" aria-labelledby="krc-tab-remote"><div class="krc-short"></div><div class="krc-pad"></div><div class="krc-vol"></div></div>
+        <div class="krc-panel krc-search" id="krc-panel-search" role="tabpanel" aria-labelledby="krc-tab-search" hidden></div><div class="krc-panel krc-library" id="krc-panel-library" role="tabpanel" aria-labelledby="krc-tab-library" hidden></div></div></div></div>`;
+    this._tabs = {};
     this._el = root.firstElementChild;
-    this._slots = Object.fromEntries(["status", "kb", "short", "pad", "vol", "body"].map((n) => [n, this._el.querySelector(`.krc-${n}`)]));
+    this._slots = Object.fromEntries(["status", "kb", "short", "pad", "vol", "body", "remote-pane"].map((n) => [n, this._el.querySelector(`.krc-${n}`)]));
     await adoptStyles(root, CSS);
+    this._tabs = {
+      search: new SearchTab(this._el.querySelector(".krc-search"), this._view, "search"),
+      library: new SearchTab(this._el.querySelector(".krc-library"), this._view, "library"),
+    };
     this._el.addEventListener("click", (event) => this._click(event));
+    this._el.addEventListener("keydown", (event) => this._tabKey(event));
     this._stopRepeat = bindRemote(this._el, () => (this._state?.available ? this._view : null));
     bindKeyboard(this._el, () => (this._state ? this._view : null));
     this._render();
   }
 
+  _tabKey(event) {
+    const button = event.target.closest?.(".krc-tabs [role=tab]");
+    if (!button || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const at = TABS.findIndex(([id]) => id === button.dataset.tab);
+    const rtl = getComputedStyle(this._el).direction === "rtl";
+    const step = event.key === "ArrowRight" ? (rtl ? -1 : 1) : event.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+    const to = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : (at + step + TABS.length) % TABS.length;
+    event.preventDefault();
+    this._setTab(TABS[to][0]);
+    this._el.querySelector(`.krc-tabs [data-tab=${TABS[to][0]}]`).focus();
+  }
+
+  _setTab(id) {
+    if (id === this._tab) return;
+    this._tab = id;
+    this._render();
+  }
+
   _click(event) {
+    const tab = event.target.closest("[data-tab]");
+    if (tab) return this._setTab(tab.dataset.tab);
     const power = event.target.closest("[data-act=power]");
     if (power && this._state) this._power();
   }
@@ -229,11 +271,24 @@ class KodiRemoteCard extends HTMLElement {
     el.innerHTML = html;
   }
 
+  // The buttons are built once and only their attributes change, so a tab chosen by key or tap keeps its focus.
+  _fillTabs(tabs) {
+    if (!tabs.children.length) {
+      tabs.innerHTML = TABS.map(([id, label]) => `<button role="tab" id="krc-tab-${id}" data-tab="${id}" aria-controls="krc-panel-${id}">${label}</button>`).join("");
+    }
+    for (const button of tabs.children) {
+      const on = button.dataset.tab === this._tab;
+      button.setAttribute("aria-selected", String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+  }
+
   _render() {
     if (!this._el || !this._slots.body) return;
     this._renderHead();
     const tabs = this._el.querySelector(".krc-tabs");
     tabs.hidden = TABS.length < 2;
+    this._fillTabs(tabs);
     const s = this._state;
     const note = (cls, icon, text) => `<div class="ks-note ${cls}">${ic(icon, 16)}<span>${esc(text)}</span></div>`;
     let status = "";
@@ -249,6 +304,18 @@ class KodiRemoteCard extends HTMLElement {
     if (!show) return;
     if (this._isOff()) this._stopRepeat?.();
     const asking = !this._isOff() && s.keyboard;
+    const remote = this._tab === "remote";
+    this._el.querySelector(".krc-pane").classList.toggle("is-list", !remote);
+    this._slots["remote-pane"].hidden = !remote;
+    for (const [id, tab] of Object.entries(this._tabs)) {
+      const panel = this._el.querySelector(`.krc-${id}`);
+      const on = this._tab === id;
+      if (panel.hidden === on) {
+        panel.hidden = !on;
+        if (on) tab.show();
+      }
+      if (on) tab.refresh();
+    }
     this._fill("kb", asking ? renderKeyboard(s.keyboard) : "", asking ? keyboardKey(s.keyboard) : "");
     this._fill("short", asking ? "" : renderShortcuts(this._shortcuts));
     this._fill("pad", renderPad());

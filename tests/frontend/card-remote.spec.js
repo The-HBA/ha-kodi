@@ -45,7 +45,7 @@ test("remote tab: pinned folders, d-pad, keys and volume fit 390 x 844 without s
   await expect(c.locator(".ks-pad button")).toHaveCount(5);
   await expect(c.locator(".kc-remote-vol .val")).toHaveText("80 %");
   expect(await fits(page)).toEqual({ noScroll: true, bottom: true, wide: true });
-  for (const b of await c.locator("button").all()) {
+  for (const b of await c.locator("button:visible").all()) {
     const box = await b.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(39);
   }
