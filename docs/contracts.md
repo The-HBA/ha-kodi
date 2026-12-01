@@ -644,7 +644,7 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 | `www/shared/*.js` | shared pieces: `api.js` (the C1 calls), `state.js` (subscription and position clock), `format.js`, `icons.js`, `sheet.js`, `tokens.css` | `ks-` |
 
 - Rule: a tab or view file changes only its own file; `www/shared/` changes go through the lead of the project, since every view depends on it.
-- URLs: static files under `/kodi_remote_static/` (cache-busted with `?v=<version>`). The two cards are registered as Lovelace resources automatically. The sidebar page is `/kodi-remote`, title "Kodi", icon `mdi:kodi`, visible to every user, shown when any entry has `show_panel` on.
+- URLs: static files under `/kodi_remote_static/` (cache-busted with `?v=<version>`). The two cards are registered as Lovelace resources automatically. The sidebar page is `/kodi-remote`, title "Kodi", icon `mdi:kodi`, visible to every user, shown when any entry has `show_panel` on. More than one Kodi box: a box picker at the top right of the page lists every entry from `kodi_remote/entries` with its name and state; the selected box is kept in the URL (`/kodi-remote?entry=<entry_id>`) and per browser (`localStorage` key `kodi_remote.entry`); without either, the first available entry with `panel` on is shown.
 - Card configuration: `{"type": "custom:kodi-media-card", "entity": "media_player.living_room_kodi"}` (likewise `custom:kodi-remote-card`). The card finds its box through the entity's `device_id` (`hass.entities`) and the other entities of the box by `translation_key` (C5). It never needs a host or a password.
 - Colours, sizes and fonts come only from Home Assistant theme variables and `www/shared/tokens.css`, so the cards follow light and dark themes.
 
