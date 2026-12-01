@@ -360,6 +360,8 @@ Answer: `{"layout": HomeLayout, "revision": 3}` (C2). A box that has none answer
 
 Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the stored one, else `conflict` (someone saved in between; reload and try again). A layout that breaks the C2 rules, or a missing `revision`, answers `invalid_format`.
 
+A plain user (not an administrator, `open_admin` off) can save a layout, but cannot add a file-system path (a `path` ref or shortcut of a system path) that is not already in the stored layout; such a layout answers `unauthorized`. Invalid shapes, over-long strings and bad ids answer `invalid_format`; a layout that fails validation on load is replaced by the default one with the stored revision kept.
+
 ### `kodi_remote/settings/get` (admin)
 
 | Field | Type | Default | Rule |
@@ -375,13 +377,15 @@ Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the store
 }
 ```
 
+Note: `SettingInfo.group` is always null (Kodi does not report groups); `action` settings come back with `settable` false instead of being skipped, and setting or resetting one answers `not_supported`.
+
 ### `kodi_remote/settings/set` (admin)
 
-`{"id": "subtitles.languages", "value": ["English", "Arabic"]}`. The integration sets the value, reads it back and answers `{"setting": SettingInfo}`. A read-back that differs answers `setting_rejected`; an `action` setting answers `not_supported`; a value of the wrong type answers `invalid_format`.
+`{"setting": "subtitles.languages", "value": ["English", "Arabic"]}` (the field is `setting`, not `id`, because `id` is Home Assistant's own message id). The integration sets the value, reads it back and answers `{"setting": SettingInfo}`. A read-back that differs answers `setting_rejected`; an `action` setting answers `not_supported`; a value of the wrong type answers `invalid_format`.
 
 ### `kodi_remote/settings/reset` (admin)
 
-`{"id": "subtitles.languages"}`. Answer: `{"setting": SettingInfo}` read back.
+`{"setting": "subtitles.languages"}`. Answer: `{"setting": SettingInfo}` read back.
 
 ### `kodi_remote/addons/list` (admin)
 

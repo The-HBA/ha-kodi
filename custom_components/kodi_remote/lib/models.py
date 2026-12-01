@@ -34,6 +34,9 @@ MEDIA_REF_KINDS = frozenset(
 )
 
 
+MAX_REF_TEXT = 2048
+
+
 @dataclass(frozen=True, slots=True)
 class MediaRef:
     """What a card sends to point at something: a library item, a file or a folder."""
@@ -45,6 +48,15 @@ class MediaRef:
 
     def __post_init__(self) -> None:
         """Accept exactly one form."""
+        for text in (self.file, self.path):
+            if text is not None and (
+                not isinstance(text, str) or not text or len(text) > MAX_REF_TEXT
+            ):
+                raise ValueError(f"file and path are texts of 1 to {MAX_REF_TEXT} characters")
+        if self.id is not None and (
+            not isinstance(self.id, int) or isinstance(self.id, bool) or self.id < 0
+        ):
+            raise ValueError("id is a whole number from 0")
         by_id = self.kind is not None or self.id is not None
         if by_id and (self.kind not in MEDIA_REF_KINDS or not isinstance(self.id, int)):
             raise ValueError("a library reference needs a known kind and an integer id")

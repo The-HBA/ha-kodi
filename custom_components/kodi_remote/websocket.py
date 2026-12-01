@@ -8,6 +8,7 @@ errors into the shared error codes; handlers just do the work and call ``connect
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 import weakref
@@ -15,12 +16,16 @@ import weakref
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
 import voluptuous as vol
 
 from .const import CONF_OPEN_ADMIN, CONF_SUBTITLE_TIMEOUT, DEFAULT_SUBTITLE_TIMEOUT, DOMAIN
 from .image_view import sign_state_art, signed_picture_url
+from .lib.admin import ADDON_CONTENT, SYSTEM_CALLS, Admin
 from .lib.control import ACTIONS, perform
 from .lib.exceptions import KodiAuthError, KodiError
+from .lib.home import clean_layout, system_targets
 from .lib.library import (
     PLAY_MODES,
     SEARCH_KINDS,
@@ -30,7 +35,8 @@ from .lib.library import (
     is_system_path,
     ref_is_system,
 )
-from .lib.models import MediaRef
+from .lib.models import HomeLayout, MediaRef
+from .lib.settings import LEVELS, Settings
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -435,3 +441,261 @@ async def subtitles_load(
     finally:
         coordinator_of(hass, entry).async_kick()
     connection.send_result(msg["id"], answer)
+
+
+# --- dashboard home layout (P2.S4) -----------------------------------------------------
+
+HOME_STORE_VERSION: Final = 1
+HOME_KEY: Final = f"{DOMAIN}_home"
+
+
+def _revision(value: Any) -> int:
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        raise vol.Invalid("revision is a whole number from 0")
+    return value
+
+
+def _home_store(
+    hass: HomeAssistant, entry: ConfigEntry
+) -> tuple[Store[dict[str, Any]], asyncio.Lock]:
+    """Return the storage file and the lock of one box (saves of one box never overlap)."""
+    stores = hass.data.setdefault(HOME_KEY, {})
+    if entry.entry_id not in stores:
+        stores[entry.entry_id] = (
+            Store(hass, HOME_STORE_VERSION, f"{DOMAIN}.home.{entry.entry_id}"),
+            asyncio.Lock(),
+        )
+    return stores[entry.entry_id]
+
+
+async def _home_load(store: Store[dict[str, Any]]) -> tuple[dict[str, Any], int]:
+    """Return the stored layout and revision; the default at revision 0 when none is usable."""
+    data = await store.async_load()
+    if isinstance(data, dict) and isinstance(data.get("revision"), int) and data["revision"] > 0:
+        try:
+            return clean_layout(data.get("layout")), data["revision"]
+        except LibraryError:
+            # Never lower the revision: an old client must not overwrite with a stale one.
+            return HomeLayout.default().to_dict(), data["revision"]
+    return HomeLayout.default().to_dict(), 0
+
+
+@command("kodi_remote/home/get")
+async def home_get(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Return the dashboard layout of this box (the default at revision 0)."""
+    store, _ = _home_store(hass, entry)
+    layout, revision = await _home_load(store)
+    connection.send_result(msg["id"], {"layout": layout, "revision": revision})
+
+
+@command(
+    "kodi_remote/home/set",
+    {vol.Required("layout"): dict, vol.Required("revision"): _revision},
+)
+async def home_set(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Save the layout when `revision` is the stored one (else `conflict`)."""
+    layout = clean_layout(msg["layout"])
+    store, lock = _home_store(hass, entry)
+    async with lock:
+        stored, revision = await _home_load(store)
+        if msg["revision"] != revision:
+            raise LibraryError("conflict", "the layout was saved by someone else; reload it")
+        try:
+            added = system_targets(layout) - system_targets(stored)
+        except (TypeError, ValueError, KeyError) as err:
+            raise LibraryError("invalid_format", "the layout has an unusable path") from err
+        if added and not is_allowed(connection, entry, ADMIN):
+            raise LibraryError(
+                "unauthorized", "paths on the box's file system are for administrators"
+            )
+        await store.async_save({"revision": revision + 1, "layout": layout})
+    connection.send_result(msg["id"], {"layout": layout, "revision": revision + 1})
+
+
+# --- settings, add-ons, system, backups, raw (P2.S4; admin) ----------------------------
+
+
+def _name(max_length: int = 200) -> Any:
+    return vol.All(str, vol.Length(min=1, max=max_length))
+
+
+@command(
+    "kodi_remote/settings/get",
+    {
+        vol.Optional("section"): _name(100),
+        vol.Optional("category"): _name(100),
+        vol.Optional("level", default="standard"): vol.In(LEVELS),
+    },
+    access=ADMIN,
+)
+async def settings_get(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Kodi's settings with labels and help, grouped by section and category."""
+    client = coordinator_of(hass, entry).client
+    answer = await Settings(client).get(
+        section=msg.get("section"), category=msg.get("category"), level=msg["level"]
+    )
+    connection.send_result(msg["id"], answer)
+
+
+@command(
+    "kodi_remote/settings/set",
+    {vol.Required("setting"): _name(), vol.Required("value"): object},
+    access=ADMIN,
+)
+async def settings_set(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Set one setting and answer what Kodi kept.
+
+    The contract names the field `id`, which is the websocket message id; it is `setting` here.
+    """
+    setting = await Settings(coordinator_of(hass, entry).client).set(msg["setting"], msg["value"])
+    connection.send_result(msg["id"], {"setting": setting})
+
+
+@command("kodi_remote/settings/reset", {vol.Required("setting"): _name()}, access=ADMIN)
+async def settings_reset(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Reset one setting to its default and answer what Kodi kept."""
+    setting = await Settings(coordinator_of(hass, entry).client).reset(msg["setting"])
+    connection.send_result(msg["id"], {"setting": setting})
+
+
+@command(
+    "kodi_remote/addons/list",
+    {vol.Optional("content", default="all"): vol.In(ADDON_CONTENT)},
+    access=ADMIN,
+)
+async def addons_list(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """List the installed add-ons."""
+    addons = await Admin(coordinator_of(hass, entry).client).addons(msg["content"])
+    for addon in addons:
+        addon["thumb"] = signed_picture_url(hass, entry.entry_id, addon["thumb"])
+    connection.send_result(msg["id"], {"addons": addons})
+
+
+@command(
+    "kodi_remote/addons/execute",
+    {
+        vol.Required("addon"): _name(100),
+        vol.Optional("params"): vol.Any(str, {str: object}),
+    },
+    access=ADMIN,
+)
+async def addons_execute(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Run an add-on with optional parameters."""
+    try:
+        await Admin(coordinator_of(hass, entry).client).execute(msg["addon"], msg.get("params"))
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], {})
+
+
+@command(
+    "kodi_remote/addons/enable",
+    {vol.Required("addon"): _name(100), vol.Required("enabled"): bool},
+    access=ADMIN,
+)
+async def addons_enable(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Enable or disable an add-on; answer what Kodi reports."""
+    enabled = await Admin(coordinator_of(hass, entry).client).set_enabled(
+        msg["addon"], msg["enabled"]
+    )
+    connection.send_result(msg["id"], {"enabled": enabled})
+
+
+@command("kodi_remote/system", {vol.Required("action"): vol.In(tuple(SYSTEM_CALLS))}, access=ADMIN)
+async def system(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Power and library maintenance."""
+    try:
+        await Admin(coordinator_of(hass, entry).client).system(msg["action"])
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], {})
+
+
+@command("kodi_remote/backup/list", access=ADMIN)
+async def backup_list(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """List the backup files in /storage/backup/ and the Backup add-on, when installed."""
+    admin = Admin(coordinator_of(hass, entry).client)
+    connection.send_result(msg["id"], await admin.backups(dt_util.get_default_time_zone()))
+
+
+@command("kodi_remote/backup/run", access=ADMIN)
+async def backup_run(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Start a backup with the Backup add-on."""
+    await Admin(coordinator_of(hass, entry).client).run_backup()
+    connection.send_result(msg["id"], {})
+
+
+@command(
+    "kodi_remote/raw",
+    {vol.Required("method"): _name(100), vol.Optional("params"): vol.Any(dict, list)},
+    access=ALWAYS_ADMIN,
+)
+async def raw(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Call any JSON-RPC method (administrators only, whatever `open_admin` says)."""
+    try:
+        result = await Admin(coordinator_of(hass, entry).client).raw(
+            msg["method"], msg.get("params")
+        )
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], {"result": result})

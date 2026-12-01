@@ -81,6 +81,33 @@ DETAILS = {
 }
 
 
+LEVELS = ("basic", "standard", "advanced", "expert")
+#: Guess: the category that holds the settings whose id starts with the key (the recording
+#: lists categories and settings but not which belongs where); the key itself when absent.
+CATEGORY_OF_PREFIX = {
+    "lookandfeel": "skin",
+    "locale": "regional",
+    "videolibrary": "video",
+    "myvideos": "video",
+    "musiclibrary": "music",
+    "musicfiles": "music",
+    "videoscreen": "display",
+    "winsystem": "display",
+    "audiooutput": "audio",
+    "dvds": "discs",
+    "bluray": "discs",
+    "disc": "discs",
+    "audiocds": "discs",
+    "slideshow": "pictures",
+    "accessibility": "language",
+    "pvrclient": "pvrmanager",
+    "services": "general",
+    "source": "library",
+    "debug": "logging",
+    "eventlog": "logging",
+}
+
+
 class LibraryMixin(Core):
     """Library, folder and settings answers."""
 
@@ -238,15 +265,127 @@ class LibraryMixin(Core):
         return setting
 
     def settings_answer(self, params: dict[str, Any]) -> Any:
-        entry = self.store.exact("Settings.GetSettings", params, self.states())
+        """The recorded answer when the call was recorded, else the expert list, narrowed.
+
+        Guess: Kodi's answer does not say which category a setting sits in, so a filtered call
+        that was not recorded is answered from `CATEGORY_OF_PREFIX` (the first part of the id).
+        """
+        recorded = self.store.exact("Settings.GetSettings", params, self.states())
+        entry = recorded or self.store.exact(
+            "Settings.GetSettings", {"level": "expert"}, self.states()
+        )
         entry = entry or self.store.default("Settings.GetSettings", self.states())
         if not entry:
             raise failed()
         result = self.entry_result(entry)
+        if not recorded:
+            rank = LEVELS.index(params.get("level", "standard"))
+            wanted = (params.get("filter") or {}).get("category")
+            result["settings"] = [
+                s
+                for s in result.get("settings", [])
+                if LEVELS.index(s["level"]) <= rank
+                and (wanted is None or self.category_of(s["id"]) == wanted)
+            ]
         for setting in result.get("settings", []):
             if setting["id"] in self.settings:
                 setting["value"] = self.settings[setting["id"]]
         return result
+
+    @staticmethod
+    def category_of(setting_id: str) -> str:
+        prefix = setting_id.partition(".")[0]
+        return CATEGORY_OF_PREFIX.get(prefix, prefix)
+
+    # --- add-ons -----------------------------------------------------------------------
+
+    def addon_pool(self) -> dict[str, dict[str, Any]]:
+        """Every add-on of the recording (the fullest answer of each), plus the test's own."""
+        pool: dict[str, dict[str, Any]] = {}
+        found = self.store.pool(["Addons.GetAddons", "Addons.GetAddonDetails"], "addons")
+        found += self.store.pool(["Addons.GetAddonDetails"], "addon")
+        for addon in [*found, *self.extra_addons]:
+            if len(addon) >= len(pool.get(addon["addonid"], {})):
+                pool[addon["addonid"]] = copy(addon)
+        for addon_id, enabled in self.addon_enabled.items():
+            if addon_id in pool:
+                pool[addon_id]["enabled"] = enabled
+        return pool
+
+    @staticmethod
+    def _provides(addon: dict[str, Any]) -> list[str]:
+        for info in addon.get("extrainfo") or ():
+            if info.get("key") == "provides":
+                return str(info["value"]).split()
+        return []
+
+    @rpc("Addons.GetAddons")
+    def get_addons(self, params: dict[str, Any]) -> Any:
+        """Recorded answers when the call was recorded; else (when it asks for properties) the pool.
+
+        Guess: `broken` is false and `installed` true for every recorded add-on.
+        """
+        recorded = self.store.exact("Addons.GetAddons", params, self.states())
+        if recorded:
+            result = self.entry_result(recorded)
+            for addon in result.get("addons", []):
+                if addon["addonid"] in self.addon_enabled and "enabled" in addon:
+                    addon["enabled"] = self.addon_enabled[addon["addonid"]]
+            return result
+        if "properties" not in params:  # the older rule: the method's recorded default
+            entry = self.store.default("Addons.GetAddons", self.states())
+            if not entry:
+                raise failed()
+            return self.entry_result(entry)
+        found = list(self.addon_pool().values())
+        if params.get("type", "unknown") != "unknown":
+            found = [a for a in found if a.get("type") == params["type"]]
+        content = params.get("content", "unknown")
+        if content != "unknown":
+            found = [a for a in found if content in self._provides(a)]
+        if params.get("enabled", "all") != "all":
+            found = [a for a in found if a.get("enabled") is params["enabled"]]
+        if params.get("installed", True) is not False and params.get("installed") != "all":
+            found = [a for a in found if a.get("installed", True)]
+        found.sort(key=lambda a: a["addonid"])
+        total = len(found)
+        limits = params.get("limits") or {}
+        found = found[limits.get("start", 0) : limits.get("end", total)]
+        shown = [self.addon_details(a, params.get("properties", [])) for a in found]
+        return {"addons": shown, "limits": {"start": 0, "end": len(shown), "total": total}}
+
+    @staticmethod
+    def addon_details(addon: dict[str, Any], properties: list[str]) -> dict[str, Any]:
+        base = {"addonid": addon["addonid"], "type": addon.get("type", "")}
+        extra = {"broken": False, "installed": True}
+        return {
+            **base,
+            **{p: addon.get(p, extra.get(p)) for p in properties if p in addon or p in extra},
+        }
+
+    @rpc("Addons.GetAddonDetails")
+    def get_addon_details(self, params: dict[str, Any]) -> Any:
+        recorded = self.store.exact("Addons.GetAddonDetails", params, self.states())
+        if recorded and recorded.result:
+            addon = recorded.result["addon"]
+            if addon["addonid"] in self.addon_enabled:
+                addon["enabled"] = self.addon_enabled[addon["addonid"]]
+            return copy(recorded.result)
+        addon = self.addon_pool().get(params["addonid"])
+        if addon is None:
+            raise invalid_params()
+        return {"addon": self.addon_details(addon, params.get("properties", []))}
+
+    @rpc("Addons.SetAddonEnabled")
+    def set_addon_enabled(self, params: dict[str, Any]) -> str:
+        """Guess: enabling changes only the flag; Kodi also starts or stops services."""
+        pool = self.addon_pool()
+        if params["addonid"] not in pool:
+            raise invalid_params()
+        enabled = params["enabled"]
+        now = pool[params["addonid"]].get("enabled", False)
+        self.addon_enabled[params["addonid"]] = (not now) if enabled == "toggle" else enabled
+        return "OK"
 
     def setting_value(self, params: dict[str, Any]) -> Any:
         setting = self.setting(params["setting"])

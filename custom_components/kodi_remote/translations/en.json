@@ -74,7 +74,7 @@
           "scan_interval_idle": "Polling when idle (seconds)",
           "use_websocket": "Use Kodi's websocket for push",
           "show_panel": "Show the sidebar dashboard",
-          "open_admin": "Let every user use the admin commands",
+          "open_admin": "Let every user run add-ons, change Kodi settings, reboot and shut down (only raw JSON-RPC stays administrator-only)",
           "turn_off_action": "What turning off does",
           "subtitle_timeout": "Subtitle search timeout (seconds)"
         }
