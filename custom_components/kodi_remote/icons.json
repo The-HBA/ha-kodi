@@ -9,6 +9,62 @@
       "remote": {
         "default": "mdi:remote"
       }
+    },
+    "select": {
+      "audio_track": {
+        "default": "mdi:account-voice"
+      },
+      "subtitle": {
+        "default": "mdi:subtitles"
+      }
+    },
+    "sensor": {
+      "now_video": {
+        "default": "mdi:video-vintage"
+      },
+      "now_audio": {
+        "default": "mdi:surround-sound"
+      },
+      "window": {
+        "default": "mdi:window-open-variant"
+      },
+      "movies": {
+        "default": "mdi:movie"
+      },
+      "tv_shows": {
+        "default": "mdi:television-classic"
+      },
+      "episodes": {
+        "default": "mdi:television-play"
+      },
+      "albums": {
+        "default": "mdi:album"
+      },
+      "songs": {
+        "default": "mdi:music-note"
+      }
+    },
+    "button": {
+      "scan_video": {
+        "default": "mdi:movie-search"
+      },
+      "scan_music": {
+        "default": "mdi:music-box-multiple"
+      },
+      "clean_video": {
+        "default": "mdi:movie-remove"
+      },
+      "clean_music": {
+        "default": "mdi:music-off"
+      },
+      "reboot": {
+        "default": "mdi:restart"
+      }
+    },
+    "notify": {
+      "notify": {
+        "default": "mdi:message-text"
+      }
     }
   },
   "services": {

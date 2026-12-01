@@ -88,3 +88,17 @@ async def plain_user(hass, name="plain"):
     if await hass.auth.async_get_owner() is None:  # the first user created becomes the owner
         await hass.auth.async_create_user("owner", group_ids=[const.GROUP_ID_ADMIN])
     return await hass.auth.async_create_user(name, group_ids=[const.GROUP_ID_USER])
+
+
+async def enable(hass, entry, domain, *keys):
+    """Switch on entities that are off by default, and reload the box so they are added."""
+    from homeassistant.helpers import entity_registry as er  # noqa: PLC0415
+
+    registry = er.async_get(hass)
+    for key in keys:
+        found = registry.async_get_entity_id(domain, "kodi_remote", f"{entry.unique_id}_{key}")
+        assert found, f"no {domain} entity {key}"
+        registry.async_update_entity(found, disabled_by=None)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    return [entity_id(hass, entry, domain, key) for key in keys]

@@ -91,6 +91,62 @@
       "remote": {
         "name": "Remote"
       }
+    },
+    "select": {
+      "audio_track": {
+        "name": "Audio track"
+      },
+      "subtitle": {
+        "name": "Subtitle"
+      }
+    },
+    "sensor": {
+      "now_video": {
+        "name": "Video"
+      },
+      "now_audio": {
+        "name": "Audio"
+      },
+      "window": {
+        "name": "Window"
+      },
+      "movies": {
+        "name": "Movies"
+      },
+      "tv_shows": {
+        "name": "TV shows"
+      },
+      "episodes": {
+        "name": "Episodes"
+      },
+      "albums": {
+        "name": "Albums"
+      },
+      "songs": {
+        "name": "Songs"
+      }
+    },
+    "button": {
+      "scan_video": {
+        "name": "Scan video library"
+      },
+      "scan_music": {
+        "name": "Scan music library"
+      },
+      "clean_video": {
+        "name": "Clean video library"
+      },
+      "clean_music": {
+        "name": "Clean music library"
+      },
+      "reboot": {
+        "name": "Reboot"
+      }
+    },
+    "notify": {
+      "notify": {
+        "name": "Notification"
+      }
     }
   },
   "device_automation": {
