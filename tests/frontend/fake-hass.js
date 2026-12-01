@@ -8,6 +8,7 @@ export function createFakeHass({ handlers = {}, states = {}, entities = {}, user
     entities,
     user,
     language: "en",
+    config: { time_zone: "Asia/Riyadh" },
     themes: { darkMode: false },
     calls,
     async callWS(msg) {

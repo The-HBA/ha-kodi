@@ -15,6 +15,7 @@ htmlcov/
 .DS_Store
 .env
 *.secret
-node_modules/
+node_modules
 test-results/
 playwright-report/
+tests/frontend/screenshots-out/
