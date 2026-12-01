@@ -75,7 +75,7 @@ class KodiClient:
 
     async def _post(self, payload: Any, timeout: float | None) -> Any:
         try:
-            async with asyncio.timeout(timeout or self.timeout):
+            async with asyncio.timeout(self.timeout if timeout is None else timeout):
                 response = await self._session.post(
                     self.url + JSONRPC_PATH, json=payload, headers=self._headers
                 )
@@ -125,6 +125,8 @@ class KodiClient:
             return []
         requests = [self._request(method, params) for method, params in calls]
         answers = await self._post(requests, timeout)
+        if isinstance(answers, dict) and "error" in answers:
+            raise _rpc_error(answers["error"])
         if not isinstance(answers, list):
             raise KodiConnectionError("unexpected answer from Kodi")
         by_id = {a.get("id"): a for a in answers if isinstance(a, dict)}
@@ -144,29 +146,43 @@ class KodiClient:
 
     # --- calls the config flow and diagnostics need ------------------------------------
 
+    async def _dict(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+        result = await self.call(method, params)
+        if not isinstance(result, dict):
+            raise KodiRpcError(f"{method} gave no usable answer")
+        return result
+
     async def version(self) -> tuple[int, int, int]:
-        """JSON-RPC API version as (major, minor, patch)."""
-        v = (await self.call("JSONRPC.Version"))["version"]
-        return int(v["major"]), int(v["minor"]), int(v.get("patch", 0))
+        """Return the JSON-RPC API version as (major, minor, patch)."""
+        v = (await self._dict("JSONRPC.Version")).get("version")
+        try:
+            return int(v["major"]), int(v["minor"]), int(v.get("patch", 0))
+        except (KeyError, TypeError, ValueError, AttributeError) as err:
+            raise KodiRpcError("JSONRPC.Version gave no usable answer") from err
 
     async def permissions(self) -> dict[str, bool]:
         """Return what the login may do (`JSONRPC.Permission`)."""
-        return {k: bool(v) for k, v in (await self.call("JSONRPC.Permission")).items()}
+        return {k: bool(v) for k, v in (await self._dict("JSONRPC.Permission")).items()}
+
+    async def _label(self, label: str) -> str:
+        labels = await self._dict("XBMC.GetInfoLabels", {"labels": [label]})
+        return str(labels.get(label) or "")
 
     async def mac_address(self) -> str | None:
-        """Lower-case MAC address without separators, or None when Kodi has none."""
-        labels = await self.call("XBMC.GetInfoLabels", {"labels": ["Network.MacAddress"]})
-        raw = str(labels.get("Network.MacAddress") or "")
-        mac = "".join(c for c in raw.lower() if c in "0123456789abcdef")
+        """Return the lower-case MAC address without separators, or None when Kodi has none."""
+        mac = "".join(
+            c for c in (await self._label("Network.MacAddress")).lower() if c in "0123456789abcdef"
+        )
         return mac if len(mac) == 12 else None  # noqa: PLR2004
 
     async def friendly_name(self) -> str | None:
-        """Name the box gives itself (`System.FriendlyName`)."""
-        labels = await self.call("XBMC.GetInfoLabels", {"labels": ["System.FriendlyName"]})
-        return labels.get("System.FriendlyName") or None
+        """Return the name the box gives itself (`System.FriendlyName`)."""
+        return await self._label("System.FriendlyName") or None
 
     async def app_version(self) -> str | None:
-        """Kodi version such as ``21.2``."""
-        props = await self.call("Application.GetProperties", {"properties": ["version"]})
-        v = props.get("version") or {}
-        return f"{v['major']}.{v.get('minor', 0)}" if "major" in v else None
+        """Return the Kodi version such as ``21.2``."""
+        props = await self._dict("Application.GetProperties", {"properties": ["version"]})
+        v = props.get("version")
+        if not isinstance(v, dict) or "major" not in v:
+            return None
+        return f"{v['major']}.{v.get('minor', 0)}"

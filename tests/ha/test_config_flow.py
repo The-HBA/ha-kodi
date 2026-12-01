@@ -99,6 +99,9 @@ async def test_manual_twice_aborts(hass, kodi_sim):
     result = await hass.config_entries.flow.async_configure(result["flow_id"], login(kodi_sim))
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
+    assert (entry.data["host"], entry.data["port"]) == (kodi_sim.host, kodi_sim.port)
 
 
 def zc(sim, uuid="6fd1c1e0-0000-4000-8000-000000000001"):
@@ -136,6 +139,16 @@ async def test_zeroconf_bad_login_then_ok(hass, kodi_sim):
         result["flow_id"], {"username": "x", "password": "y", "ssl": False, "ws_port": 9090}
     )
     assert result["errors"] == {"base": "invalid_auth"}
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "username": kodi_sim.username,
+            "password": kodi_sim.password,
+            "ssl": False,
+            "ws_port": 9090,
+        },
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
 async def test_zeroconf_matching_manual_entry_is_updated(hass, kodi_sim):
@@ -258,3 +271,77 @@ async def test_options_rejects_out_of_range(hass, kodi_sim):
                 "subtitle_timeout": 15,
             },
         )
+
+
+async def test_reauth_form_does_not_prefill_password(hass, kodi_sim):
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=MAC_ID, data=login(kodi_sim))
+    entry.add_to_hass(hass)
+    result = await entry.start_reauth_flow(hass)
+    defaults = {str(k): k.default() for k in result["data_schema"].schema if hasattr(k, "default")}
+    assert defaults["username"] == kodi_sim.username
+    assert defaults.get("password", "") == ""
+    assert kodi_sim.password not in str(defaults)
+
+
+async def test_zeroconf_then_manual_same_address_aborts(hass, kodi_sim):
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id="6fd1c1e0-0000-4000-8000-000000000001", data=login(kodi_sim)
+    )
+    entry.add_to_hass(hass)
+    result = await start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], login(kodi_sim))
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+
+
+async def test_import_same_address_aborts(hass, kodi_sim):
+    MockConfigEntry(domain=DOMAIN, unique_id="some-uuid", data=login(kodi_sim)).add_to_hass(hass)
+    result = await start(hass, config_entries.SOURCE_IMPORT, login(kodi_sim))
+    assert result["reason"] == "already_configured"
+
+
+async def test_zeroconf_leaves_ignored_entry_alone(hass, kodi_sim):
+    ignored = MockConfigEntry(
+        domain=DOMAIN, unique_id="old-id", source=config_entries.SOURCE_IGNORE, data=login(kodi_sim)
+    )
+    ignored.add_to_hass(hass)
+    result = await start(hass, config_entries.SOURCE_ZEROCONF, zc(kodi_sim))
+    assert ignored.unique_id == "old-id"
+    assert result["step_id"] == "zeroconf_confirm"
+
+
+async def test_zeroconf_does_not_steal_a_held_uuid(hass, kodi_sim):
+    uuid = "6fd1c1e0-0000-4000-8000-000000000001"
+    MockConfigEntry(
+        domain=DOMAIN, unique_id=uuid, data=login(kodi_sim, host="127.0.0.9")
+    ).add_to_hass(hass)
+    manual = MockConfigEntry(domain=DOMAIN, unique_id=MAC_ID, data=login(kodi_sim))
+    manual.add_to_hass(hass)
+    result = await start(hass, config_entries.SOURCE_ZEROCONF, zc(kodi_sim))
+    assert result["type"] is FlowResultType.ABORT
+    assert manual.unique_id == MAC_ID
+
+
+async def test_zeroconf_rediscovery_on_new_address_updates_entry(hass, kodi_sim):
+    uuid = "6fd1c1e0-0000-4000-8000-000000000001"
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=uuid, data=login(kodi_sim, host="127.0.0.9"))
+    entry.add_to_hass(hass)
+    result = await start(hass, config_entries.SOURCE_ZEROCONF, zc(kodi_sim))
+    assert result["reason"] == "already_configured"
+    assert entry.data["host"] == kodi_sim.host
+    assert entry.data["port"] == kodi_sim.port
+
+
+async def test_reconfigure_checks_stored_mac_for_uuid_entries(hass, kodi_sim):
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="6fd1c1e0-0000-4000-8000-000000000001",
+        data=login(kodi_sim, mac="aaaaaaaaaaaa"),
+    )
+    entry.add_to_hass(hass)
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": kodi_sim.host, "port": kodi_sim.port}
+    )
+    assert result["errors"] == {"base": "wrong_box"}

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
     from . import KodiConfigEntry
 
-TO_REDACT = {CONF_HOST, CONF_USERNAME, CONF_PASSWORD, "unique_id", "title", "uuid"}
+TO_REDACT = {CONF_HOST, CONF_USERNAME, CONF_PASSWORD, "unique_id", "title", "uuid", "mac"}
 
 
 async def async_get_config_entry_diagnostics(

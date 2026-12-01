@@ -48,6 +48,10 @@ TURN_OFF_ACTIONS = ["none", "quit", "shutdown", "suspend", "hibernate", "reboot"
 CORE_KODI_DOMAIN = "kodi"
 
 
+def _same_address(entry: ConfigEntry, host: str, port: int) -> bool:
+    return entry.data.get(CONF_HOST) == host and entry.data.get(CONF_PORT) == port
+
+
 class FlowError(Exception):
     """A check of the flow failed; ``key`` is the translated error."""
 
@@ -135,10 +139,15 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             if not info["mac"]:
                 raise FlowError("cannot_identify")
             uuid = f"mac-{info['mac']}"
+        for entry in self._async_current_entries(include_ignore=False):
+            if _same_address(entry, data[CONF_HOST], data[CONF_PORT]):
+                return self.async_abort(reason="already_configured")
         await self.async_set_unique_id(uuid)
         self._abort_if_unique_id_configured(
             updates={k: data[k] for k in (CONF_HOST, CONF_PORT) if k in data}
         )
+        if info["mac"]:
+            data["mac"] = info["mac"]  # lets reconfigure tell the box when the id is a uuid
         title = info["name"] or data[CONF_HOST]
         return self.async_create_entry(title=title, data=data)
 
@@ -150,10 +159,13 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
         uuid = discovery_info.properties.get("uuid")
         if not uuid:
             return self.async_abort(reason="no_uuid")
-        for entry in self._async_current_entries():
-            if entry.data.get(CONF_HOST) == host and entry.data.get(CONF_PORT) == port:
+        for entry in self._async_current_entries(include_ignore=False):
+            if _same_address(entry, host, port):
                 # A manual entry for the same box: adopt the announced id, add nothing.
-                self.hass.config_entries.async_update_entry(entry, unique_id=uuid)
+                if entry.unique_id != uuid and not any(
+                    other.unique_id == uuid for other in self._async_current_entries()
+                ):
+                    self.hass.config_entries.async_update_entry(entry, unique_id=uuid)
                 return self.async_abort(reason="already_configured")
         await self.async_set_unique_id(uuid)
         self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
@@ -229,7 +241,9 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(entry, data_updates=user_input)
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema(_credentials(user_input or dict(entry.data))),
+            data_schema=vol.Schema(
+                _credentials({CONF_USERNAME: (user_input or entry.data).get(CONF_USERNAME, "")})
+            ),
             errors=errors,
         )
 
@@ -246,7 +260,10 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = err.key
             else:
                 own = entry.unique_id or ""
-                if own.startswith("mac-") and own != f"mac-{info['mac']}":
+                expected = (
+                    own.removeprefix("mac-") if own.startswith("mac-") else entry.data.get("mac")
+                )
+                if expected and info["mac"] != expected:
                     errors["base"] = "wrong_box"
                 else:
                     return self.async_update_reload_and_abort(entry, data_updates=user_input)

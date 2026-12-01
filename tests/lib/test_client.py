@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
+from unittest.mock import patch
 
 import aiohttp
 from aiohttp import web
@@ -10,6 +12,7 @@ from custom_components.kodi_remote.lib.client import KodiClient
 from custom_components.kodi_remote.lib.exceptions import (
     KodiAuthError,
     KodiConnectionError,
+    KodiError,
     KodiRpcError,
     KodiTimeoutError,
 )
@@ -99,3 +102,44 @@ async def test_url_forms():
     session = None
     assert KodiClient(session, "kodi.local", 8080).url == "http://kodi.local:8080"
     assert KodiClient(session, "fe80::1", 443, ssl=True).url == "https://[fe80::1]:443"
+
+
+@pytest.mark.parametrize(
+    "method", ["version", "permissions", "mac_address", "friendly_name", "app_version"]
+)
+@pytest.mark.parametrize("result", [None, [], "x", {"version": None}])
+async def test_helpers_raise_kodi_error_on_bad_results(client, method, result):
+    # A KodiError or a plain value is fine; a TypeError or KeyError would fail the test.
+    with patch.object(KodiClient, "call", return_value=result), contextlib.suppress(KodiError):
+        await getattr(client, method)()
+
+
+async def test_version_without_result_is_a_kodi_error(client):
+    with patch.object(KodiClient, "call", return_value=None), pytest.raises(KodiRpcError):
+        await client.version()
+
+
+async def test_batch_single_error_dict_keeps_code(socket_enabled):
+    async def handler(request):
+        return web.json_response(
+            {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid request."}}
+        )
+
+    app = web.Application()
+    app.router.add_post("/jsonrpc", handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    await web.TCPSite(runner, "127.0.0.1", 0).start()
+    port = runner.addresses[0][1]
+    try:
+        async with aiohttp.ClientSession() as session:
+            with pytest.raises(KodiRpcError) as err:
+                await KodiClient(session, "127.0.0.1", port).batch([("JSONRPC.Ping", None)])
+        assert err.value.rpc_code == -32600
+    finally:
+        await runner.cleanup()
+
+
+async def test_zero_timeout_is_honoured(client):
+    with pytest.raises(KodiTimeoutError):
+        await client.call("JSONRPC.Ping", timeout=0)
