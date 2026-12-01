@@ -1,0 +1,35 @@
+{
+ "method": "XBMC.GetInfoLabels",
+ "params": {
+  "labels": [
+   "VideoPlayer.VideoResolution",
+   "VideoPlayer.HdrType",
+   "VideoPlayer.VideoCodec",
+   "Player.Process(videodecoder)",
+   "Player.Process(videofps)",
+   "VideoPlayer.AudioCodec",
+   "VideoPlayer.AudioChannels",
+   "Player.Process(audiodecoder)",
+   "System.ScreenResolution",
+   "Player.TimeRemaining",
+   "Player.FinishTime"
+  ]
+ },
+ "result": {
+  "Player.FinishTime": "9:43 PM",
+  "Player.Process(audiodecoder)": "",
+  "Player.Process(videodecoder)": "unknown",
+  "Player.Process(videofps)": "0.000",
+  "Player.TimeRemaining": "",
+  "System.ScreenResolution": "1920x1080 @ 60.00 Hz - Full screen",
+  "VideoPlayer.AudioChannels": "6",
+  "VideoPlayer.AudioCodec": "dtshd_ma",
+  "VideoPlayer.HdrType": "dolbyvision",
+  "VideoPlayer.VideoCodec": "hevc",
+  "VideoPlayer.VideoResolution": "4K"
+ },
+ "error": null,
+ "elapsed_ms": 29,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

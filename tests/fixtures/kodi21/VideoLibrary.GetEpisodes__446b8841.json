@@ -1,0 +1,376 @@
+{
+ "method": "VideoLibrary.GetEpisodes",
+ "params": {
+  "filter": {
+   "or": [
+    {
+     "field": "title",
+     "operator": "contains",
+     "value": "the"
+    },
+    {
+     "field": "tvshow",
+     "operator": "contains",
+     "value": "the"
+    }
+   ]
+  },
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "episodes": [
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0125%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0126/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0125%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0126/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0127%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0128/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-31 00:05:25",
+    "episode": 1,
+    "episodeid": 401,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0127&dbid=401&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "4x01. | 02 | A Beaver's Tale / The Nutcracker",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1370,
+    "season": 4,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 02 | A Beaver's Tale / The Nutcracker",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0135%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0136/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0135%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0136/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0137%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0138/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-30 01:18:08",
+    "episode": 1,
+    "episodeid": 362,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0137&dbid=362&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "1x01. | 02 | A Night at the Katz Motel / Cajun Granny Stew",
+    "lastplayed": "2024-11-09 04:25:04",
+    "playcount": 4,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1355,
+    "season": 1,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 02 | A Night at the Katz Motel / Cajun Granny Stew",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0139%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0140/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0139%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0140/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0141%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0142/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0145/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0146/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/"
+    },
+    "dateadded": "2024-10-10 13:20:00",
+    "episode": 1,
+    "episodeid": 1132,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0143/?filename=item.mkv&id=item-0141&dbid=1132&mode=play",
+    "firstaired": "2007-09-27",
+    "label": "4x01. | 02 | Fun Run (1) / Fun Run (2)",
+    "lastplayed": "2024-11-13 01:37:20",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2521,
+    "season": 4,
+    "showtitle": "The Office (US)",
+    "title": "| 02 | Fun Run (1) / Fun Run (2)",
+    "tvshowid": 10
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0148%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0149/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0148%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0149/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0150%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0151/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-31 00:05:25",
+    "episode": 1,
+    "episodeid": 388,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0150&dbid=388&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "3x01. | 02 | Muriel Meets Her Match / Courage Vs. Mecha-Courage",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1364,
+    "season": 3,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 02 | Muriel Meets Her Match / Courage Vs. Mecha-Courage",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0152%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0153/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0152%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0153/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0154%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0155/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-30 01:35:43",
+    "episode": 1,
+    "episodeid": 375,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0154&dbid=375&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "2x01. | 02 | The Magic Tree of Nowhere / Robot Randy",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1362,
+    "season": 2,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 02 | The Magic Tree of Nowhere / Robot Randy",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0148%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0149/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0148%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0149/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0156%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0157/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-31 00:05:25",
+    "episode": 3,
+    "episodeid": 389,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0156&dbid=389&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "3x03. | 04 | Campsite of Terror / Record Deal",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1369,
+    "season": 3,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 04 | Campsite of Terror / Record Deal",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0139%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0140/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0139%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0140/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0158%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0159/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0145/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0146/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/"
+    },
+    "dateadded": "2024-10-10 13:20:00",
+    "episode": 3,
+    "episodeid": 1133,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0143/?filename=item.mkv&id=item-0158&dbid=1133&mode=play",
+    "firstaired": "2007-10-04",
+    "label": "4x03. | 04 | Dunder Mifflin Infinity (1) / Dunder Mifflin Infinity (2)",
+    "lastplayed": "2024-11-14 17:15:39",
+    "playcount": 2,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2523,
+    "season": 4,
+    "showtitle": "The Office (US)",
+    "title": "| 04 | Dunder Mifflin Infinity (1) / Dunder Mifflin Infinity (2)",
+    "tvshowid": 10
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0125%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0126/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0125%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0126/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0160%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0161/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-31 00:05:25",
+    "episode": 3,
+    "episodeid": 402,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0160&dbid=402&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "4x03. | 04 | Rumpledkiltskin / Housecalls",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1368,
+    "season": 4,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 04 | Rumpledkiltskin / Housecalls",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0152%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0153/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0152%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0153/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0162%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0163/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-30 01:35:43",
+    "episode": 3,
+    "episodeid": 376,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0162&dbid=376&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "2x03. | 04 | The Curse of Shirley / Courage in the Big Stinkin' City",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1361,
+    "season": 2,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 04 | The Curse of Shirley / Courage in the Big Stinkin' City",
+    "tvshowid": 5
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0135%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0136/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.11%3a8000%2fItems%2fitem-0135%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0136/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0164%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0165/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "dateadded": "2024-10-30 01:18:08",
+    "episode": 3,
+    "episodeid": 363,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/?filename=item.mkv&id=item-0164&dbid=363&mode=play",
+    "firstaired": "2024-10-30",
+    "label": "1x03. | 04 | The Shadow of Courage / Dr. Le Quack, Amnesia Specialist",
+    "lastplayed": "2024-11-09 04:39:55",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1359,
+    "season": 1,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "| 04 | The Shadow of Courage / Dr. Le Quack, Amnesia Specialist",
+    "tvshowid": 5
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 1321
+  }
+ },
+ "error": null,
+ "elapsed_ms": 77,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

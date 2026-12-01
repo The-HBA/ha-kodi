@@ -1,0 +1,87 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "icon": "image://DefaultMovies.png/"
+    },
+    "file": "videodb://movies/",
+    "filetype": "directory",
+    "label": "Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultTVShows.png/"
+    },
+    "file": "videodb://tvshows/",
+    "filetype": "directory",
+    "label": "TV shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultRecentlyAddedMovies.png/"
+    },
+    "file": "videodb://recentlyaddedmovies/",
+    "filetype": "directory",
+    "label": "Recently added movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultRecentlyAddedEpisodes.png/"
+    },
+    "file": "videodb://recentlyaddedepisodes/",
+    "filetype": "directory",
+    "label": "Recently added episodes",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultInProgressShows.png/"
+    },
+    "file": "videodb://inprogresstvshows/",
+    "filetype": "directory",
+    "label": "In progress TV shows",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 5,
+   "start": 0,
+   "total": 5
+  }
+ },
+ "error": null,
+ "elapsed_ms": 21,
+ "recorded": "2026-12-01T18:47:14Z",
+ "state": "idle"
+}

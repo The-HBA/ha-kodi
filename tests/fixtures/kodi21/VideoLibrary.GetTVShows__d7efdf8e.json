@@ -1,0 +1,233 @@
+{
+ "method": "VideoLibrary.GetTVShows",
+ "params": {
+  "properties": [
+   "title",
+   "year",
+   "rating",
+   "art",
+   "playcount",
+   "episode",
+   "watchedepisodes",
+   "season"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 17
+  },
+  "tvshows": [
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "episode": 18,
+    "label": "Arcane",
+    "playcount": 0,
+    "rating": 8.753000259399414,
+    "season": 2,
+    "title": "Arcane",
+    "tvshowid": 12,
+    "watchedepisodes": 11,
+    "year": 2021
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0476/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/"
+    },
+    "episode": 105,
+    "label": "Attack on Titan",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 5,
+    "title": "Attack on Titan",
+    "tvshowid": 1,
+    "watchedepisodes": 104,
+    "year": 2013
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0461/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/"
+    },
+    "episode": 73,
+    "label": "Avatar: The Last Airbender",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 4,
+    "title": "Avatar: The Last Airbender",
+    "tvshowid": 2,
+    "watchedepisodes": 55,
+    "year": 2005
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0492/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0493/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0494/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0495/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0496/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0496/"
+    },
+    "episode": 153,
+    "label": "Brooklyn Nine-Nine",
+    "playcount": 1,
+    "rating": 0.0,
+    "season": 8,
+    "title": "Brooklyn Nine-Nine",
+    "tvshowid": 4,
+    "watchedepisodes": 153,
+    "year": 2013
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "episode": 52,
+    "label": "Courage the Cowardly Dog",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 4,
+    "title": "Courage the Cowardly Dog",
+    "tvshowid": 5,
+    "watchedepisodes": 3,
+    "year": 1999
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0498/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0499/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0500/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0501/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0502/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0497%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0502/"
+    },
+    "episode": 233,
+    "label": "Friends",
+    "playcount": 0,
+    "rating": 8.5,
+    "season": 10,
+    "title": "Friends",
+    "tvshowid": 16,
+    "watchedepisodes": 110,
+    "year": 1994
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0504/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0505/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0506/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0507/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0508/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0508/"
+    },
+    "episode": 148,
+    "label": "Hunter x Hunter (2011)",
+    "playcount": 1,
+    "rating": 0.0,
+    "season": 4,
+    "title": "Hunter x Hunter (2011)",
+    "tvshowid": 7,
+    "watchedepisodes": 148,
+    "year": 2011
+   },
+   {
+    "art": {
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0183/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0184/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0184/"
+    },
+    "episode": 331,
+    "label": "Khawater",
+    "playcount": 0,
+    "rating": 9.0,
+    "season": 11,
+    "title": "Khawater",
+    "tvshowid": 19,
+    "watchedepisodes": 36,
+    "year": 2005
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0479/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0480/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0479/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0480/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0481/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0481/"
+    },
+    "episode": 36,
+    "label": "One-Punch Man",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 3,
+    "title": "One-Punch Man",
+    "tvshowid": 11,
+    "watchedepisodes": 35,
+    "year": 2015
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "episode": 32,
+    "label": "Steins;Gate",
+    "playcount": 0,
+    "rating": 8.472000122070312,
+    "season": 2,
+    "title": "Steins;Gate",
+    "tvshowid": 20,
+    "watchedepisodes": 9,
+    "year": 2011
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 34,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

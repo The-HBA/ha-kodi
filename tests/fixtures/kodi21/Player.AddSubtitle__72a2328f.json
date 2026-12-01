@@ -1,0 +1,12 @@
+{
+ "method": "Player.AddSubtitle",
+ "params": {
+  "playerid": 1,
+  "subtitle": "/storage/.kodi/userdata/addon_data/service.subtitles.opensubtitles-com/temp/TempSubtitle.23c885a4.arabic.srt"
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 3,
+ "recorded": "2026-12-01T18:45:40Z",
+ "state": "playing-film"
+}

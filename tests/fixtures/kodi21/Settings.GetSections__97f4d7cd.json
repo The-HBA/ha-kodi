@@ -1,0 +1,49 @@
+{
+ "method": "Settings.GetSections",
+ "params": {
+  "level": "expert"
+ },
+ "result": {
+  "sections": [
+   {
+    "help": "ALL YOUR BASE ARE BELONG[CR]TO US",
+    "id": "games",
+    "label": "Games"
+   },
+   {
+    "help": "Section that contains the settings influencing the GUI experience and for controlling the GUI/system",
+    "id": "interface",
+    "label": "Interface"
+   },
+   {
+    "help": "Section that contains the settings for sources and how media information is collected, stored, shown and navigated",
+    "id": "media",
+    "label": "Media"
+   },
+   {
+    "help": "Section that contains the settings for the playback of media",
+    "id": "player",
+    "label": "Player"
+   },
+   {
+    "help": "Settings for PVR & Live TV.",
+    "id": "pvr",
+    "label": "PVR & Live TV"
+   },
+   {
+    "help": "Section containing settings for how services are handled.",
+    "id": "services",
+    "label": "Services"
+   },
+   {
+    "help": "Section that contains the system related settings for the device this application is installed on.",
+    "id": "system",
+    "label": "System"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

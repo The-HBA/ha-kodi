@@ -1,0 +1,395 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/?mode=browse&type=boxsets&id=item-0698",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/"
+    },
+    "artist": [],
+    "dateadded": "2024-08-07 22:06:06",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0236&server=None",
+    "filetype": "directory",
+    "label": "Alice in Wonderland Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice in Wonderland Collection",
+    "type": "unknown",
+    "year": 2010
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/"
+    },
+    "artist": [],
+    "dateadded": "2024-08-07 12:50:23",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0241&server=None",
+    "filetype": "directory",
+    "label": "Alvin and the Chipmunks Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alvin and the Chipmunks Collection",
+    "type": "unknown",
+    "year": 2007
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0247/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0248/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0249/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-05 13:37:09",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0246&server=None",
+    "filetype": "directory",
+    "label": "Avatar Collection",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Avatar Collection",
+    "type": "unknown",
+    "year": 2009
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/"
+    },
+    "artist": [],
+    "dateadded": "2025-04-03 06:36:42",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0416&server=None",
+    "filetype": "directory",
+    "label": "The Avengers Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Avengers Collection",
+    "type": "unknown",
+    "year": 2025
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0705%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0706/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0705%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0707/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0705%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0708/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0705%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0707/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0705%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0707/"
+    },
+    "artist": [],
+    "dateadded": "2024-06-25 03:59:19",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0705&server=None",
+    "filetype": "directory",
+    "label": "Back to the Future",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Back to the Future",
+    "type": "unknown",
+    "year": 1985
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-15 19:50:16",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0709&server=None",
+    "filetype": "directory",
+    "label": "Back to the Future Collection",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Back to the Future Collection",
+    "type": "unknown",
+    "year": 2025
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0639%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0640/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0639%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0640/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-19 11:21:52",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0639&server=None",
+    "filetype": "directory",
+    "label": "The Boss Baby Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Boss Baby Collection",
+    "type": "unknown",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0710%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0711/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0710%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0712/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0710%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0711/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0710%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0711/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0710%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0711/"
+    },
+    "artist": [],
+    "dateadded": "2024-08-07 20:38:09",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0710&server=None",
+    "filetype": "directory",
+    "label": "Cars Collection",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Cars Collection",
+    "type": "unknown",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0713%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0714/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0713%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0715/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0713%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0716/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0713%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0717/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0713%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0717/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-08 21:51:23",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0713&server=None",
+    "filetype": "directory",
+    "label": "The Chronicles of Narnia Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Chronicles of Narnia Collection",
+    "type": "unknown",
+    "year": 2005
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0642/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0643/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0644/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0645/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0645/"
+    },
+    "artist": [],
+    "dateadded": "2024-08-07 13:00:23",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0641&server=None",
+    "filetype": "directory",
+    "label": "The Dark Knight Collection",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Dark Knight Collection",
+    "type": "unknown",
+    "year": 2005
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0253/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0254/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/"
+    },
+    "artist": [],
+    "dateadded": "2024-06-27 08:03:13",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0251&server=None",
+    "filetype": "directory",
+    "label": "Despicable Me Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Despicable Me Collection",
+    "type": "unknown",
+    "year": 2010
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0256/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0257/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0258/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-15 17:48:16",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0698&mode=browse&type=boxset&folder=item-0255&server=None",
+    "filetype": "directory",
+    "label": "Divergent Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Divergent Collection",
+    "type": "unknown",
+    "year": 2014
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 63
+  }
+ },
+ "error": null,
+ "elapsed_ms": 2647,
+ "recorded": "2026-12-01T18:47:22Z",
+ "state": "idle"
+}

@@ -1,0 +1,45 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "player"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category contains the settings for the playback of videos",
+    "id": "videoplayer",
+    "label": "Videos"
+   },
+   {
+    "help": "This category contains the settings for the playback of music",
+    "id": "musicplayer",
+    "label": "Music"
+   },
+   {
+    "help": "This category contains the settings for how DVD's, Blu-ray, & CD's are handled.",
+    "id": "discs",
+    "label": "Discs"
+   },
+   {
+    "help": "This category contains the settings for playback of pictures via a slideshow",
+    "id": "pictures",
+    "label": "Pictures"
+   },
+   {
+    "help": "This category contains the settings for audio / subtitles language and accessibility",
+    "id": "language",
+    "label": "Language"
+   },
+   {
+    "help": "This category contains the settings for subtitles",
+    "id": "subtitles",
+    "label": "Subtitles"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

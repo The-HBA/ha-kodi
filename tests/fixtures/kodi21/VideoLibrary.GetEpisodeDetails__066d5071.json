@@ -1,0 +1,344 @@
+{
+ "method": "VideoLibrary.GetEpisodeDetails",
+ "params": {
+  "episodeid": 1303,
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired",
+   "plot",
+   "cast",
+   "streamdetails"
+  ]
+ },
+ "result": {
+  "episodedetails": {
+   "art": {
+    "icon": "image://DefaultVideo.png/",
+    "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+    "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0536%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0537/",
+    "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+    "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+    "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+    "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+    "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+    "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+   },
+   "cast": [
+    {
+     "name": "Hailee Steinfeld",
+     "order": 1,
+     "role": "Vi (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0538%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0539%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Ella Purnell",
+     "order": 2,
+     "role": "Jinx (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0540%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0541%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Kevin Alejandro",
+     "order": 3,
+     "role": "Jayce (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0542%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0543%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Jason Spisak",
+     "order": 4,
+     "role": "Silco (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0544%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0545%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Mia Sinclair Jenness",
+     "order": 5,
+     "role": "Powder (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0546%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0547%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Yuri Lowenthal",
+     "order": 6,
+     "role": "Mylo (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0548%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0549%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Reed Shannon",
+     "order": 7,
+     "role": "Ekko (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0550%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0551%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Roger Craig Smith",
+     "order": 8,
+     "role": "Claggor (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0552%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0553%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "JB Blanc",
+     "order": 9,
+     "role": "Vander (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0554%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0555%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Toks Olagundoye",
+     "order": 10,
+     "role": "Mel Medarda (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0556%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0557%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Fred Tatasciore",
+     "order": 11,
+     "role": "Benzo (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0558%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0559%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Mick Wingert",
+     "order": 12,
+     "role": "Heimerdinger (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0560%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0561%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Ashley Holliday Tavares",
+     "order": 13,
+     "role": "Gert (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0562%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0563%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Terri Douglas",
+     "order": 14,
+     "role": "Additional Voices (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0564%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0565%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Arthur Ortiz",
+     "order": 15,
+     "role": "Additional Voices (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0566%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0567%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Robin Atkin Downes",
+     "order": 16,
+     "role": "Additional Voices (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0568%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0569%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Kari Wahlgren",
+     "order": 17,
+     "role": "Additional Voices (voice)",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0570%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0571%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    }
+   ],
+   "dateadded": "2026-03-24 23:27:33",
+   "episode": 7,
+   "episodeid": 1303,
+   "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0536&dbid=1303&mode=play",
+   "firstaired": "2024-11-23",
+   "label": "Pretend Like It's the First Time",
+   "lastplayed": "",
+   "playcount": 0,
+   "plot": "A moment of darkness, a moment of light — and a vision of What Could Have Been.",
+   "rating": 7.422999858856201,
+   "resume": {
+    "position": 0.0,
+    "total": 0.0
+   },
+   "runtime": 2424,
+   "season": 2,
+   "showtitle": "Arcane",
+   "streamdetails": {
+    "audio": [
+     {
+      "channels": 8,
+      "codec": "truehd",
+      "language": "eng"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "eng"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "spa"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "spa"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "fra"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "deu"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "ita"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "pol"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "rus"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "ukr"
+     }
+    ],
+    "subtitle": [
+     {
+      "language": "eng"
+     },
+     {
+      "language": "eng"
+     },
+     {
+      "language": "spa"
+     },
+     {
+      "language": "spa"
+     },
+     {
+      "language": "por"
+     },
+     {
+      "language": "por"
+     },
+     {
+      "language": "ara"
+     },
+     {
+      "language": "eus"
+     },
+     {
+      "language": "cat"
+     },
+     {
+      "language": "hrv"
+     },
+     {
+      "language": "ces"
+     },
+     {
+      "language": "dan"
+     },
+     {
+      "language": "nld"
+     },
+     {
+      "language": "fin"
+     },
+     {
+      "language": "fil"
+     },
+     {
+      "language": "fra"
+     },
+     {
+      "language": "glg"
+     },
+     {
+      "language": "deu"
+     },
+     {
+      "language": "ell"
+     },
+     {
+      "language": "hun"
+     },
+     {
+      "language": "ind"
+     },
+     {
+      "language": "ita"
+     },
+     {
+      "language": "jpn"
+     },
+     {
+      "language": "kor"
+     },
+     {
+      "language": "msa"
+     },
+     {
+      "language": "nob"
+     },
+     {
+      "language": "pol"
+     },
+     {
+      "language": "ron"
+     },
+     {
+      "language": "rus"
+     },
+     {
+      "language": "swe"
+     },
+     {
+      "language": "tha"
+     },
+     {
+      "language": "tur"
+     },
+     {
+      "language": "ukr"
+     },
+     {
+      "language": "vie"
+     },
+     {
+      "language": "zho"
+     },
+     {
+      "language": "zho"
+     }
+    ],
+    "video": [
+     {
+      "aspect": 1.7777780294418335,
+      "codec": "hevc",
+      "duration": 2424,
+      "hdrtype": "dolbyvision",
+      "height": 2160,
+      "language": "",
+      "stereomode": "",
+      "width": 3840
+     }
+    ]
+   },
+   "title": "Pretend Like It's the First Time",
+   "tvshowid": 12
+  }
+ },
+ "error": null,
+ "elapsed_ms": 37,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

@@ -1,0 +1,89 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0696",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?id=item-0696&mode=browse&type=homevideos&folder=item-0696&server=None",
+    "filetype": "directory",
+    "label": "Library 2",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?id=item-0696&mode=browse&type=homevideos&folder=RecentlyAdded&server=None",
+    "filetype": "directory",
+    "label": "Recently added",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?id=item-0696&mode=browse&type=homevideos&folder=InProgress&server=None",
+    "filetype": "directory",
+    "label": "In Progress",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?id=item-0696&mode=browse&type=homevideos&folder=Favorite&server=None",
+    "filetype": "directory",
+    "label": "Favourites",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 4,
+   "start": 0,
+   "total": 4
+  }
+ },
+ "error": null,
+ "elapsed_ms": 1001,
+ "recorded": "2026-12-01T18:47:18Z",
+ "state": "idle"
+}

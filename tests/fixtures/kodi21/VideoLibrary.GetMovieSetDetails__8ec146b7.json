@@ -1,0 +1,35 @@
+{
+ "method": "VideoLibrary.GetMovieSetDetails",
+ "params": {
+  "setid": 61,
+  "movies": {
+   "properties": [
+    "title",
+    "year"
+   ]
+  }
+ },
+ "result": {
+  "setdetails": {
+   "label": "A Quiet Place Collection",
+   "limits": {
+    "end": 1,
+    "start": 0,
+    "total": 1
+   },
+   "movies": [
+    {
+     "label": "A Quiet Place Part II",
+     "movieid": 276,
+     "title": "A Quiet Place Part II",
+     "year": 2021
+    }
+   ],
+   "setid": 61
+  }
+ },
+ "error": null,
+ "elapsed_ms": 42,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

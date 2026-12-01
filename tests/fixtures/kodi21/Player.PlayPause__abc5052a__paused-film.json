@@ -1,0 +1,13 @@
+{
+ "method": "Player.PlayPause",
+ "params": {
+  "playerid": 1
+ },
+ "result": {
+  "speed": 1
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:44:59Z",
+ "state": "paused-film"
+}

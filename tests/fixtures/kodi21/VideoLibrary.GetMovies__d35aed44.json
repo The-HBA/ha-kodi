@@ -1,0 +1,26 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "filter": {
+   "field": "name",
+   "operator": "contains",
+   "value": "the"
+  }
+ },
+ "result": null,
+ "error": {
+  "code": -32602,
+  "data": {
+   "method": "VideoLibrary.GetMovies",
+   "stack": {
+    "message": "Received value does not match any of the union type definitions",
+    "name": "filter",
+    "type": "object"
+   }
+  },
+  "message": "Invalid params."
+ },
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

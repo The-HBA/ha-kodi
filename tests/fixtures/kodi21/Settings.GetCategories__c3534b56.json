@@ -1,0 +1,40 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "interface"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category contains all skin related settings.",
+    "id": "skin",
+    "label": "Skin"
+   },
+   {
+    "help": "This category contains all locale / regional settings.",
+    "id": "regional",
+    "label": "Regional"
+   },
+   {
+    "help": "This category contains the settings for how the screensaver add-ons are handled.",
+    "id": "screensaver",
+    "label": "Screensaver"
+   },
+   {
+    "help": "This category contains the settings for how the master lock function is handled.",
+    "id": "masterlock",
+    "label": "Master lock"
+   },
+   {
+    "help": "This category contains startup settings.",
+    "id": "other",
+    "label": "Startup"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

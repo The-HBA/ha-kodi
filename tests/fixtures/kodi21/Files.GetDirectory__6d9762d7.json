@@ -1,0 +1,191 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/item-0134/item-0474/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0592%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0593/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0592%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0593/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0592&server=None",
+    "filetype": "directory",
+    "label": "Specials",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 0,
+    "showtitle": "Attack on Titan",
+    "title": "Specials",
+    "type": "unknown",
+    "year": 2013
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0594%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0595/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0594%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0595/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 12:13:25",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0594&server=None",
+    "filetype": "directory",
+    "label": "Season 1",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 1,
+    "showtitle": "Attack on Titan",
+    "title": "Season 1",
+    "type": "unknown",
+    "year": 2013
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0596%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0597/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0596%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0597/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-14 18:11:58",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0596&server=None",
+    "filetype": "directory",
+    "label": "Season 2",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 2,
+    "showtitle": "Attack on Titan",
+    "title": "Season 2",
+    "type": "unknown",
+    "year": 2017
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0598%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0599/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0598%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0599/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-14 18:11:58",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0598&server=None",
+    "filetype": "directory",
+    "label": "Season 3",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 3,
+    "showtitle": "Attack on Titan",
+    "title": "Season 3",
+    "type": "unknown",
+    "year": 2018
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0600%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0601/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0600%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0601/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 08:22:37",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0600&server=None",
+    "filetype": "directory",
+    "label": "Season 4",
+    "lastplayed": "",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Season 4",
+    "type": "unknown",
+    "year": 2020
+   }
+  ],
+  "limits": {
+   "end": 5,
+   "start": 0,
+   "total": 5
+  }
+ },
+ "error": null,
+ "elapsed_ms": 1179,
+ "recorded": "2026-12-01T18:43:32Z",
+ "state": "idle"
+}

@@ -1,0 +1,23 @@
+{
+ "method": "XBMC.GetInfoLabels",
+ "params": {
+  "labels": [
+   "Control.GetLabel(310)",
+   "Control.GetLabel(311)",
+   "Control.GetLabel(312)",
+   "System.CurrentWindow",
+   "System.CurrentControl"
+  ]
+ },
+ "result": {
+  "Control.GetLabel(310)": "",
+  "Control.GetLabel(311)": "Title",
+  "Control.GetLabel(312)": "",
+  "System.CurrentControl": "",
+  "System.CurrentWindow": "Virtual keyboard"
+ },
+ "error": null,
+ "elapsed_ms": 8,
+ "recorded": "2026-12-01T18:44:32Z",
+ "state": "keyboard"
+}

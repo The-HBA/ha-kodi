@@ -1,0 +1,419 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://tvshows/titles/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0476/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-16 03:31:31",
+    "episode": 105,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0474/",
+    "filetype": "directory",
+    "id": 1,
+    "label": "Attack on Titan",
+    "lastplayed": "2026-05-21 11:46:10",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 5,
+    "showtitle": "Attack on Titan",
+    "title": "Attack on Titan",
+    "type": "tvshow",
+    "year": 2013
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0461/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 17:32:09",
+    "episode": 73,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0458/",
+    "filetype": "directory",
+    "id": 2,
+    "label": "Avatar: The Last Airbender",
+    "lastplayed": "2025-09-04 21:04:47",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 4,
+    "showtitle": "Avatar: The Last Airbender",
+    "title": "Avatar: The Last Airbender",
+    "type": "tvshow",
+    "year": 2005
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0492/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0493/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0494/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0495/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0496/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0491%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0496/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-04 20:02:04",
+    "episode": 153,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0491/",
+    "filetype": "directory",
+    "id": 4,
+    "label": "Brooklyn Nine-Nine",
+    "lastplayed": "2025-08-30 01:28:53",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 8,
+    "showtitle": "Brooklyn Nine-Nine",
+    "title": "Brooklyn Nine-Nine",
+    "type": "tvshow",
+    "year": 2013
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-31 00:05:25",
+    "episode": 52,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0129/",
+    "filetype": "directory",
+    "id": 5,
+    "label": "Courage the Cowardly Dog",
+    "lastplayed": "2025-02-05 23:41:49",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 4,
+    "showtitle": "Courage the Cowardly Dog",
+    "title": "Courage the Cowardly Dog",
+    "type": "tvshow",
+    "year": 1999
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0463/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0464/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0465/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0466/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0467/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0467/"
+    },
+    "artist": [],
+    "dateadded": "2026-09-13 01:02:06",
+    "episode": 182,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0462/",
+    "filetype": "directory",
+    "id": 6,
+    "label": "The Flash (2014)",
+    "lastplayed": "2025-06-12 17:48:00",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 9,
+    "showtitle": "The Flash (2014)",
+    "title": "The Flash (2014)",
+    "type": "tvshow",
+    "year": 2014
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0504/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0505/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0506/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0507/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0508/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0503%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0508/"
+    },
+    "artist": [],
+    "dateadded": "2025-03-28 02:59:00",
+    "episode": 148,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0503/",
+    "filetype": "directory",
+    "id": 7,
+    "label": "Hunter x Hunter (2011)",
+    "lastplayed": "2025-06-01 22:38:43",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 4,
+    "showtitle": "Hunter x Hunter (2011)",
+    "title": "Hunter x Hunter (2011)",
+    "type": "tvshow",
+    "year": 2011
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0469/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0470/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0471/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0472/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0473/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0473/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-07 11:22:34",
+    "episode": 57,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0468/",
+    "filetype": "directory",
+    "id": 9,
+    "label": "The Legend of Korra",
+    "lastplayed": "2025-08-28 01:29:10",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 6,
+    "showtitle": "The Legend of Korra",
+    "title": "The Legend of Korra",
+    "type": "tvshow",
+    "year": 2012
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0145/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0146/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-11 23:16:30",
+    "episode": 185,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0143/",
+    "filetype": "directory",
+    "id": 10,
+    "label": "The Office (US)",
+    "lastplayed": "2025-11-27 02:55:21",
+    "playcount": 0,
+    "rating": 8.5,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 9,
+    "showtitle": "The Office (US)",
+    "title": "The Office (US)",
+    "type": "tvshow",
+    "year": 2005
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0479/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0480/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0479/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0480/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0481/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0478%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0481/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-01 23:22:34",
+    "episode": 36,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0478/",
+    "filetype": "directory",
+    "id": 11,
+    "label": "One-Punch Man",
+    "lastplayed": "2025-01-16 19:42:32",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 3,
+    "showtitle": "One-Punch Man",
+    "title": "One-Punch Man",
+    "type": "tvshow",
+    "year": 2015
+   },
+   {
+    "album": "",
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "artist": [],
+    "dateadded": "2026-06-21 07:45:55",
+    "episode": 18,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/",
+    "filetype": "directory",
+    "id": 12,
+    "label": "Arcane",
+    "lastplayed": "2026-09-11 02:06:58",
+    "playcount": 0,
+    "rating": 8.753000259399414,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Arcane",
+    "type": "tvshow",
+    "year": 2021
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0169/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 23:27:32",
+    "episode": 72,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0168/",
+    "filetype": "directory",
+    "id": 13,
+    "label": "The Beloved (ﷺ)",
+    "lastplayed": "2026-06-01 21:48:29",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 2,
+    "showtitle": "The Beloved (ﷺ)",
+    "title": "The Beloved (ﷺ)",
+    "type": "tvshow",
+    "year": 2025
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0488%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0489/",
+     "icon": "image://DefaultFolder.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0488%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0490/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0488%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0490/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 57,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0488/",
+    "filetype": "directory",
+    "id": 15,
+    "label": "قصص الأنبياء",
+    "lastplayed": "2026-03-29 12:03:01",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 2,
+    "showtitle": "قصص الأنبياء",
+    "title": "قصص الأنبياء",
+    "type": "tvshow",
+    "year": 2024
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 17
+  }
+ },
+ "error": null,
+ "elapsed_ms": 32,
+ "recorded": "2026-12-01T18:47:14Z",
+ "state": "idle"
+}

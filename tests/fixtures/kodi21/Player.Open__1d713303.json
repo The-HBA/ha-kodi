@@ -1,0 +1,13 @@
+{
+ "method": "Player.Open",
+ "params": {
+  "item": {
+   "movieid": 268
+  }
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 32,
+ "recorded": "2026-12-01T18:44:43Z",
+ "state": "idle"
+}

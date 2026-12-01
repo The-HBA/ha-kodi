@@ -1,0 +1,35 @@
+{
+ "method": "XBMC.GetInfoLabels",
+ "params": {
+  "labels": [
+   "VideoPlayer.VideoResolution",
+   "VideoPlayer.HdrType",
+   "VideoPlayer.VideoCodec",
+   "Player.Process(videodecoder)",
+   "Player.Process(videofps)",
+   "VideoPlayer.AudioCodec",
+   "VideoPlayer.AudioChannels",
+   "Player.Process(audiodecoder)",
+   "System.ScreenResolution",
+   "Player.TimeRemaining",
+   "Player.FinishTime"
+  ]
+ },
+ "result": {
+  "Player.FinishTime": "9:46 PM",
+  "Player.Process(audiodecoder)": "ff-aac",
+  "Player.Process(videodecoder)": "am-h264",
+  "Player.Process(videofps)": "24.000",
+  "Player.TimeRemaining": "00:40",
+  "System.ScreenResolution": "1920x1080 @ 24.00 Hz - Full screen",
+  "VideoPlayer.AudioChannels": "2",
+  "VideoPlayer.AudioCodec": "aac",
+  "VideoPlayer.HdrType": "",
+  "VideoPlayer.VideoCodec": "h264",
+  "VideoPlayer.VideoResolution": "720"
+ },
+ "error": null,
+ "elapsed_ms": 18,
+ "recorded": "2026-12-01T18:46:05Z",
+ "state": "playing-addon"
+}

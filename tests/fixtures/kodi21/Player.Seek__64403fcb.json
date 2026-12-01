@@ -1,0 +1,31 @@
+{
+ "method": "Player.Seek",
+ "params": {
+  "playerid": 1,
+  "value": {
+   "time": {
+    "minutes": 1,
+    "seconds": 30
+   }
+  }
+ },
+ "result": {
+  "percentage": 0.18261592090129852,
+  "time": {
+   "hours": 0,
+   "milliseconds": 991,
+   "minutes": 0,
+   "seconds": 11
+  },
+  "totaltime": {
+   "hours": 1,
+   "milliseconds": 240,
+   "minutes": 49,
+   "seconds": 26
+  }
+ },
+ "error": null,
+ "elapsed_ms": 161,
+ "recorded": "2026-12-01T18:45:01Z",
+ "state": "playing-film"
+}

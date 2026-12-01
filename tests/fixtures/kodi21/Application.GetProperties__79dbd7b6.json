@@ -1,0 +1,28 @@
+{
+ "method": "Application.GetProperties",
+ "params": {
+  "properties": [
+   "name",
+   "version",
+   "volume",
+   "muted",
+   "language"
+  ]
+ },
+ "result": {
+  "language": "en_GB",
+  "muted": false,
+  "name": "Kodi",
+  "version": {
+   "major": 21,
+   "minor": 2,
+   "revision": "6a53643cc41723a81104acb7ad796d4035627a3a",
+   "tag": "stable"
+  },
+  "volume": 100
+ },
+ "error": null,
+ "elapsed_ms": 10,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

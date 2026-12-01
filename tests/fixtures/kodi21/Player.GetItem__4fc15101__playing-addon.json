@@ -1,0 +1,81 @@
+{
+ "method": "Player.GetItem",
+ "params": {
+  "playerid": 1,
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired",
+   "album",
+   "artist",
+   "streamdetails"
+  ]
+ },
+ "result": {
+  "item": {
+   "album": "",
+   "art": {
+    "fanart": "image://%20/",
+    "icon": "image://DefaultVideo.png/",
+    "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0628%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0629/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0628%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0629/"
+   },
+   "artist": [],
+   "dateadded": "2026-12-01 21:05:40",
+   "episode": -1,
+   "file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=None",
+   "firstaired": "",
+   "label": "Family video 1",
+   "lastplayed": "2026-12-01 21:05:40",
+   "playcount": 0,
+   "rating": 0.0,
+   "resume": {
+    "position": 0.0,
+    "total": 0.0
+   },
+   "runtime": 47,
+   "season": -1,
+   "showtitle": "",
+   "streamdetails": {
+    "audio": [
+     {
+      "channels": 2,
+      "codec": "aac",
+      "language": ""
+     }
+    ],
+    "subtitle": [],
+    "video": [
+     {
+      "aspect": 1.7777780294418335,
+      "codec": "avc1",
+      "duration": 47,
+      "hdrtype": "",
+      "height": 720,
+      "language": "",
+      "stereomode": "",
+      "width": 1280
+     }
+    ]
+   },
+   "title": "",
+   "tvshowid": -1,
+   "type": "unknown"
+  }
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:46:05Z",
+ "state": "playing-addon"
+}

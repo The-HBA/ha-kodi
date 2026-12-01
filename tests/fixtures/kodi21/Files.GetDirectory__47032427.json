@@ -1,0 +1,40 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://musicvideos/titles/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [],
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:47:14Z",
+ "state": "idle"
+}

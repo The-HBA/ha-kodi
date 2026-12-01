@@ -1,0 +1,55 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "system"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category contains the settings for displays.",
+    "id": "display",
+    "label": "Display"
+   },
+   {
+    "help": "This category contains the settings for how audio output is handled.",
+    "id": "audio",
+    "label": "Audio"
+   },
+   {
+    "help": "This category contains the settings for how input devices are handled.",
+    "id": "input",
+    "label": "Input"
+   },
+   {
+    "help": "This category contains the settings for how Internet access is handled. The default web interface can also be selected here.",
+    "id": "network",
+    "label": "Internet access"
+   },
+   {
+    "help": "This category contains the settings for power saving.",
+    "id": "powermanagement",
+    "label": "Power saving"
+   },
+   {
+    "help": "This category contains settings for the add-on system.",
+    "id": "addons",
+    "label": "Add-ons"
+   },
+   {
+    "help": "This category contains the settings for enabling event and debug logging. You can also enable component-specific debug logging in order to help troubleshoot related issues in more detail.",
+    "id": "logging",
+    "label": "Logging"
+   },
+   {
+    "help": "This category contains settings added for CoreELEC.",
+    "id": "coreelec",
+    "label": "CoreELEC"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

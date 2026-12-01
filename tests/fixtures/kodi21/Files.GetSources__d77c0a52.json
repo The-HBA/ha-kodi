@@ -1,0 +1,27 @@
+{
+ "method": "Files.GetSources",
+ "params": {
+  "media": "music"
+ },
+ "result": {
+  "limits": {
+   "end": 2,
+   "start": 0,
+   "total": 2
+  },
+  "sources": [
+   {
+    "file": "/storage/source-4/",
+    "label": "Music"
+   },
+   {
+    "file": "addons://sources/audio/",
+    "label": "Music add-ons"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:47:33Z",
+ "state": "idle"
+}

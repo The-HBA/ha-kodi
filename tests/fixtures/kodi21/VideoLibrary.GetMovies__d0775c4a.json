@@ -1,0 +1,91 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "odyssey"
+  },
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 2,
+   "start": 0,
+   "total": 2
+  },
+  "movies": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0318/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0319/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0320/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/"
+    },
+    "dateadded": "2025-08-24 19:49:29",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0317&dbid=1&mode=play",
+    "label": "2001: A Space Odyssey",
+    "lastplayed": "2026-10-31 13:24:16",
+    "movieid": 1,
+    "playcount": 0,
+    "rating": 8.0649995803833,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 8929,
+    "title": "2001: A Space Odyssey",
+    "year": 1968
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0358/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0359/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0360/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0361/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0361/"
+    },
+    "dateadded": "2026-11-29 02:53:12",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0357&dbid=327&mode=play",
+    "label": "The Odyssey",
+    "lastplayed": "2026-11-29 06:37:25",
+    "movieid": 327,
+    "playcount": 3,
+    "rating": 8.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 10606,
+    "title": "The Odyssey",
+    "year": 2026
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 13,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

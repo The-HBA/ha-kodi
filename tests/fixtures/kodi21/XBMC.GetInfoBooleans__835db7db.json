@@ -1,0 +1,19 @@
+{
+ "method": "XBMC.GetInfoBooleans",
+ "params": {
+  "booleans": [
+   "System.Platform.Linux",
+   "System.Platform.Android",
+   "System.Platform.Windows"
+  ]
+ },
+ "result": {
+  "System.Platform.Android": false,
+  "System.Platform.Linux": true,
+  "System.Platform.Windows": false
+ },
+ "error": null,
+ "elapsed_ms": 28,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

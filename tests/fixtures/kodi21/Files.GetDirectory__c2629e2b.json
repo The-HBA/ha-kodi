@@ -1,0 +1,175 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "library://music/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "icon": "image://DefaultMusicGenres.png/"
+    },
+    "file": "library://music/genres.xml/",
+    "filetype": "directory",
+    "label": "Genres",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicArtists.png/"
+    },
+    "file": "library://music/artists.xml/",
+    "filetype": "directory",
+    "label": "Artists",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicAlbums.png/"
+    },
+    "file": "library://music/albums.xml/",
+    "filetype": "directory",
+    "label": "Albums",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicSongs.png/"
+    },
+    "file": "library://music/singles.xml/",
+    "filetype": "directory",
+    "label": "Singles",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicSongs.png/"
+    },
+    "file": "library://music/songs.xml/",
+    "filetype": "directory",
+    "label": "Songs",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicYears.png/"
+    },
+    "file": "library://music/years.xml/",
+    "filetype": "directory",
+    "label": "Years",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicTop100.png/"
+    },
+    "file": "library://music/top100/",
+    "filetype": "directory",
+    "label": "Top 100",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicRecentlyAdded.png/"
+    },
+    "file": "library://music/recentlyaddedalbums.xml/",
+    "filetype": "directory",
+    "label": "Recently added albums",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicRecentlyPlayed.png/"
+    },
+    "file": "library://music/recentlyplayedalbums.xml/",
+    "filetype": "directory",
+    "label": "Recently played albums",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicPlaylists.png/"
+    },
+    "file": "library://music/playlists.xml/",
+    "filetype": "directory",
+    "label": "Playlists",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMusicRoles.png/"
+    },
+    "file": "library://music/musicroles/",
+    "filetype": "directory",
+    "label": "Roles",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {},
+    "file": "library://music/sources.xml/",
+    "filetype": "directory",
+    "label": "Sources",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultFolder.png/"
+    },
+    "file": "library://music/files.xml/",
+    "filetype": "directory",
+    "label": "Files",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultAddonMusic.png/"
+    },
+    "file": "library://music/addons.xml/",
+    "filetype": "directory",
+    "label": "Music add-ons",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 14,
+   "start": 0,
+   "total": 14
+  }
+ },
+ "error": null,
+ "elapsed_ms": 11,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

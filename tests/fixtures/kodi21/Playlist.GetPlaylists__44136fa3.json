@@ -1,0 +1,22 @@
+{
+ "method": "Playlist.GetPlaylists",
+ "params": {},
+ "result": [
+  {
+   "playlistid": 0,
+   "type": "audio"
+  },
+  {
+   "playlistid": 1,
+   "type": "video"
+  },
+  {
+   "playlistid": 2,
+   "type": "picture"
+  }
+ ],
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

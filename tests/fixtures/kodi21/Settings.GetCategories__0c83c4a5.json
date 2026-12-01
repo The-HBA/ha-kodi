@@ -1,0 +1,55 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "pvr"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category contains the general settings for the PVR & Live TV.",
+    "id": "pvrmanager",
+    "label": "General"
+   },
+   {
+    "help": "This category contains the settings for PVR channels and channel groups.",
+    "id": "pvrmenu",
+    "label": "Channels"
+   },
+   {
+    "help": "This category contains the electronic programming guide (EPG) settings.",
+    "id": "epg",
+    "label": "Guide"
+   },
+   {
+    "help": "This category contains the PVR playback and channel switching settings.",
+    "id": "pvrplayback",
+    "label": "Playback"
+   },
+   {
+    "help": "This category contains settings for recordings.",
+    "id": "pvrrecord",
+    "label": "Recording"
+   },
+   {
+    "help": "This category contains settings for reminders.",
+    "id": "pvrreminders",
+    "label": "Reminders"
+   },
+   {
+    "help": "This category contains the PVR power management settings, such as when to wakeup the PVR backend server.",
+    "id": "pvrpowermanagement",
+    "label": "Power saving"
+   },
+   {
+    "help": "This category contains the parental control settings, if the PVR backend server supports parental controls.",
+    "id": "pvrparental",
+    "label": "Parental control"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

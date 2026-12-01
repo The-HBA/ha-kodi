@@ -1,0 +1,159 @@
+{
+ "method": "VideoLibrary.GetEpisodes",
+ "params": {
+  "filter": {
+   "field": "inprogress",
+   "operator": "true",
+   "value": ""
+  },
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "episodes": [
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0166%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0167/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0169/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/"
+    },
+    "dateadded": "2026-03-24 23:27:32",
+    "episode": 14,
+    "episodeid": 1349,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0168/?filename=item.mkv&id=item-0166&dbid=1349&mode=play",
+    "firstaired": "2025-03-14",
+    "label": "1x14. Episode 14",
+    "lastplayed": "2026-06-01 21:48:29",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 714.0,
+     "total": 2457.0
+    },
+    "runtime": 2457,
+    "season": 1,
+    "showtitle": "The Beloved (ﷺ)",
+    "title": "Episode 14",
+    "tvshowid": 13
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0172%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0173/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0175/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0176/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0177/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0178/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0179/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0179/"
+    },
+    "dateadded": "2026-07-10 00:14:17",
+    "episode": 16,
+    "episodeid": 1975,
+    "file": "plugin://plugin.video.jellyfin/item-0134/item-0174/?filename=item.mkv&id=item-0172&dbid=1975&mode=play",
+    "firstaired": "2026-07-09",
+    "label": "2x16. The Big Bang Theory S02E16 - The Cushion Saturation",
+    "lastplayed": "2026-12-01 09:49:30",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 301.0,
+     "total": 1283.0
+    },
+    "runtime": 1283,
+    "season": 2,
+    "showtitle": "The Big Bang Theory",
+    "title": "The Big Bang Theory S02E16 - The Cushion Saturation",
+    "tvshowid": 18
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0180%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0181/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0183/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0184/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0182%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0184/"
+    },
+    "dateadded": "2026-09-20 14:33:45",
+    "episode": 13,
+    "episodeid": 2410,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0182/?filename=item.mp4&id=item-0180&dbid=2410&mode=play",
+    "firstaired": "",
+    "label": "10x13. إلا المجاهرين 1",
+    "lastplayed": "2026-11-29 21:29:38",
+    "playcount": 3,
+    "rating": 0.0,
+    "resume": {
+     "position": 226.0,
+     "total": 1503.0
+    },
+    "runtime": 1503,
+    "season": 10,
+    "showtitle": "Khawater",
+    "title": "إلا المجاهرين 1",
+    "tvshowid": 19
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0187%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0188/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 10,
+    "episodeid": 2768,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0187&dbid=2768&mode=play",
+    "firstaired": "2011-06-08",
+    "label": "1x10. Chaos Theory Homeostasis III",
+    "lastplayed": "2026-11-21 14:03:33",
+    "playcount": 0,
+    "rating": 7.199999809265137,
+    "resume": {
+     "position": 1179.0,
+     "total": 1445.0
+    },
+    "runtime": 1445,
+    "season": 1,
+    "showtitle": "Steins;Gate",
+    "title": "Chaos Theory Homeostasis III",
+    "tvshowid": 20
+   }
+  ],
+  "limits": {
+   "end": 4,
+   "start": 0,
+   "total": 4
+  }
+ },
+ "error": null,
+ "elapsed_ms": 28,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

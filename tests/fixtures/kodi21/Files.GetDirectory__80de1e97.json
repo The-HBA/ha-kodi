@@ -1,0 +1,337 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0695%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0695%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0695",
+    "filetype": "directory",
+    "label": "Library 1",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0696%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0696%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0696",
+    "filetype": "directory",
+    "label": "Library 2",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0697%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0697%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0697",
+    "filetype": "directory",
+    "label": "Library 3",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0698%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0698%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=boxsets&id=item-0698",
+    "filetype": "directory",
+    "label": "Collections",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0699%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0699%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0699",
+    "filetype": "directory",
+    "label": "Library 4",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0230%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0230%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/",
+    "filetype": "directory",
+    "label": "Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0337%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0337%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0337/",
+    "filetype": "directory",
+    "label": "Library 5",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0700%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0700%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://music/",
+    "filetype": "directory",
+    "label": "Music",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0701%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0701%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://music/",
+    "filetype": "directory",
+    "label": "Library 6",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0134%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0134%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://video/jellyfintvshowsitem-0134/",
+    "filetype": "directory",
+    "label": "Shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0171%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0171%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "library://video/jellyfintvshowsitem-0171/",
+    "filetype": "directory",
+    "label": "Library 7",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0702%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0702%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=item-0702",
+    "filetype": "directory",
+    "label": "Library 8",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=playlists&id=item-0703",
+    "filetype": "directory",
+    "label": "Playlists",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0704%2fImages%2fPrimary%2f0%3fFormat%3doriginal/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0704%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=browse&type=playlists&id=item-0704",
+    "filetype": "directory",
+    "label": "Playlists",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoritemovies.xml",
+    "filetype": "directory",
+    "label": "Favorite Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoritetvshows.xml",
+    "filetype": "directory",
+    "label": "Favorite Shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoriteepisodes.xml",
+    "filetype": "directory",
+    "label": "Favorite Episodes",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=managelibs",
+    "filetype": "directory",
+    "label": "Manage libraries",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=managepaths",
+    "filetype": "directory",
+    "label": "Manage path replacements",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=addserver",
+    "filetype": "file",
+    "label": "Add server",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=adduser",
+    "filetype": "file",
+    "label": "Add user to session",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=settings",
+    "filetype": "file",
+    "label": "Settings",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=updatepassword",
+    "filetype": "file",
+    "label": "Update password",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=reset",
+    "filetype": "file",
+    "label": "Perform local database reset",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "fanart": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "landscape": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ffanart.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "plugin://plugin.video.jellyfin/?mode=restartservice",
+    "filetype": "file",
+    "label": "Restart Jellyfin for Kodi",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 25,
+   "start": 0,
+   "total": 25
+  }
+ },
+ "error": null,
+ "elapsed_ms": 863,
+ "recorded": "2026-12-01T18:47:16Z",
+ "state": "idle"
+}

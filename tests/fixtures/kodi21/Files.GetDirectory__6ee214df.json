@@ -1,0 +1,32 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "library://",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": null,
+ "error": {
+  "code": -32602,
+  "message": "Invalid params."
+ },
+ "elapsed_ms": 53,
+ "recorded": "2026-12-01T18:47:14Z",
+ "state": "idle"
+}

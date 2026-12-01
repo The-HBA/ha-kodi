@@ -1,0 +1,25 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://service.subtitles.opensubtitles-com/?action=download&id=8370539&language=Arabic"
+ },
+ "result": {
+  "files": [
+   {
+    "file": "/storage/.kodi/userdata/addon_data/service.subtitles.opensubtitles-com/temp/TempSubtitle.23c885a4.arabic.srt",
+    "filetype": "file",
+    "label": "/storage/.kodi/userdata/addon_data/service.subtitles.opensubtitles-com/temp/TempSubtitle.23c885a4.arabic.srt",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 1,
+   "start": 0,
+   "total": 1
+  }
+ },
+ "error": null,
+ "elapsed_ms": 1278,
+ "recorded": "2026-12-01T18:45:40Z",
+ "state": "playing-film"
+}

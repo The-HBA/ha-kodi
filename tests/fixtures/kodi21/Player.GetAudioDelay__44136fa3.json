@@ -1,0 +1,11 @@
+{
+ "method": "Player.GetAudioDelay",
+ "params": {},
+ "result": {
+  "offset": 0.0
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:44:57Z",
+ "state": "playing-film"
+}

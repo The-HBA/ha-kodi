@@ -1,0 +1,11 @@
+{
+ "method": "Player.Stop",
+ "params": {
+  "playerid": 1
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:46:05Z",
+ "state": "playing-addon"
+}

@@ -1,0 +1,41 @@
+{
+ "method": "AudioLibrary.GetAlbumDetails",
+ "params": {
+  "albumid": 106,
+  "properties": [
+   "title",
+   "artist",
+   "year",
+   "art",
+   "playcount",
+   "rating",
+   "dateadded"
+  ]
+ },
+ "result": {
+  "albumdetails": {
+   "albumid": 106,
+   "art": {
+    "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+    "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+    "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+    "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+    "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+    "icon": "image://DefaultAlbumCover.png/"
+   },
+   "artist": [
+    "Artist 12"
+   ],
+   "dateadded": "2026-01-06 21:23:00",
+   "label": "Album 30",
+   "playcount": 1,
+   "rating": 0.0,
+   "title": "Album 30",
+   "year": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 18,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

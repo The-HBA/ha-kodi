@@ -1,0 +1,359 @@
+{
+ "method": "VideoLibrary.GetEpisodes",
+ "params": {
+  "tvshowid": 12,
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "episodes": [
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0536%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0537/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 7,
+    "episodeid": 1303,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0536&dbid=1303&mode=play",
+    "firstaired": "2024-11-23",
+    "label": "2x07. Pretend Like It's the First Time",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 7.422999858856201,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2424,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Pretend Like It's the First Time",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0572%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0573/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 8,
+    "episodeid": 1304,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0572&dbid=1304&mode=play",
+    "firstaired": "2024-11-23",
+    "label": "2x08. Killing Is a Cycle",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 7.03000020980835,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2310,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Killing Is a Cycle",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0574%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0575/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 9,
+    "episodeid": 1305,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0574&dbid=1305&mode=play",
+    "firstaired": "2024-11-23",
+    "label": "2x09. The Dirt Under Your Nails",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 7.429999828338623,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2915,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "The Dirt Under Your Nails",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0576%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0577/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 1,
+    "episodeid": 1315,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0576&dbid=1315&mode=play",
+    "firstaired": "2024-11-09",
+    "label": "2x01. Heavy Is the Crown",
+    "lastplayed": "2026-03-24 23:58:44",
+    "playcount": 1,
+    "rating": 8.164999961853027,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2313,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Heavy Is the Crown",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0578%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0579/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 2,
+    "episodeid": 1316,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0578&dbid=1316&mode=play",
+    "firstaired": "2024-11-09",
+    "label": "2x02. Watch It All Burn",
+    "lastplayed": "2026-04-25 03:12:48",
+    "playcount": 6,
+    "rating": 8.175999641418457,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2265,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Watch It All Burn",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0580%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0581/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 3,
+    "episodeid": 1317,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0580&dbid=1317&mode=play",
+    "firstaired": "2024-11-09",
+    "label": "2x03. Finally Got the Name Right",
+    "lastplayed": "2026-09-11 02:06:58",
+    "playcount": 0,
+    "rating": 8.081000328063965,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2294,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Finally Got the Name Right",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0582%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0583/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 4,
+    "episodeid": 1318,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0582&dbid=1318&mode=play",
+    "firstaired": "2024-11-16",
+    "label": "2x04. Paint the Town Blue",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 7.961999893188477,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2244,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Paint the Town Blue",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0584%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0585/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 5,
+    "episodeid": 1319,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0584&dbid=1319&mode=play",
+    "firstaired": "2024-11-16",
+    "label": "2x05. Blisters and Bedrock",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 8.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2438,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "Blisters and Bedrock",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0534%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0535/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0586%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0587/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-03-24 23:27:33",
+    "episode": 6,
+    "episodeid": 1320,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0586&dbid=1320&mode=play",
+    "firstaired": "2024-11-16",
+    "label": "2x06. The Message Hidden Within the Pattern",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 8.270000457763672,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2265,
+    "season": 2,
+    "showtitle": "Arcane",
+    "title": "The Message Hidden Within the Pattern",
+    "tvshowid": 12
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0588%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0589/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0588%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0589/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0590%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0591/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+    },
+    "dateadded": "2026-06-21 07:45:55",
+    "episode": 9,
+    "episodeid": 1952,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0482/?filename=item.mkv&id=item-0590&dbid=1952&mode=play",
+    "firstaired": "2021-11-20",
+    "label": "1x09. The Monster You Created",
+    "lastplayed": "2026-03-24 23:59:49",
+    "playcount": 1,
+    "rating": 9.100000381469727,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 2348,
+    "season": 1,
+    "showtitle": "Arcane",
+    "title": "The Monster You Created",
+    "tvshowid": 12
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 18
+  }
+ },
+ "error": null,
+ "elapsed_ms": 34,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

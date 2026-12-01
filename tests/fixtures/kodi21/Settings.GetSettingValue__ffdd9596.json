@@ -1,0 +1,14 @@
+{
+ "method": "Settings.GetSettingValue",
+ "params": {
+  "setting": "services.deviceuuid"
+ },
+ "result": null,
+ "error": {
+  "code": -32602,
+  "message": "Invalid params."
+ },
+ "elapsed_ms": 8,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

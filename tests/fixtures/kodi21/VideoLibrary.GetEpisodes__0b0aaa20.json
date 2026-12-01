@@ -1,0 +1,26 @@
+{
+ "method": "VideoLibrary.GetEpisodes",
+ "params": {
+  "limits": {
+   "start": 0,
+   "end": 1
+  }
+ },
+ "result": {
+  "episodes": [
+   {
+    "episodeid": 1,
+    "label": "S24. 4-Koma: Chibi Theater – Scout Regiment Scout Regiment – Levi Squad #38 / #39 / #40"
+   }
+  ],
+  "limits": {
+   "end": 1,
+   "start": 0,
+   "total": 2041
+  }
+ },
+ "error": null,
+ "elapsed_ms": 42,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

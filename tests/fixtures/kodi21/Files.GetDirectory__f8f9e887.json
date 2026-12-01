@@ -1,0 +1,157 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "library://video/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoritemovies.xml/",
+    "filetype": "directory",
+    "label": "Favorite Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoritetvshows.xml/",
+    "filetype": "directory",
+    "label": "Favorite Shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfin_Favoriteepisodes.xml/",
+    "filetype": "directory",
+    "label": "Favorite Episodes",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/",
+    "filetype": "directory",
+    "label": "Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0337/",
+    "filetype": "directory",
+    "label": "Library 5",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfintvshowsitem-0134/",
+    "filetype": "directory",
+    "label": "Shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfintvshowsitem-0171/",
+    "filetype": "directory",
+    "label": "Library 7",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultMovies.png/"
+    },
+    "file": "library://video/movies/",
+    "filetype": "directory",
+    "label": "Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultTVShows.png/"
+    },
+    "file": "library://video/tvshows/",
+    "filetype": "directory",
+    "label": "TV shows",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultFolder.png/"
+    },
+    "file": "library://video/files.xml/",
+    "filetype": "directory",
+    "label": "Files",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideoPlaylists.png/"
+    },
+    "file": "library://video/playlists.xml/",
+    "filetype": "directory",
+    "label": "Playlists",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://DefaultAddonVideo.png/"
+    },
+    "file": "library://video/addons.xml/",
+    "filetype": "directory",
+    "label": "Video add-ons",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 12
+  }
+ },
+ "error": null,
+ "elapsed_ms": 11,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

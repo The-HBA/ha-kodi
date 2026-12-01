@@ -1,0 +1,147 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "content": "executable",
+  "enabled": true,
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "plugin.program.autocompletion",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "AutoCompletion for virtual keyboard",
+    "summary": "AutoCompletion for the virtual keyboard (needs skin support)",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.program.autocompletion%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.1.3"
+   },
+   {
+    "addonid": "script.embuary.helper",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Embuary Helper",
+    "summary": "Embuary Helper Script",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.embuary.helper%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.0.8"
+   },
+   {
+    "addonid": "script.globalsearch",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Global Search",
+    "summary": "Search your library.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.globalsearch%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "9.0.7"
+   },
+   {
+    "addonid": "script.kodi.loguploader",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Kodi Logfile Uploader",
+    "summary": "Uploads your kodi.log file.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.kodi.loguploader%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.0.5"
+   },
+   {
+    "addonid": "script.skinvariables",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Skin Variables",
+    "summary": "Skin Variables helps skinners to construct variables and expressions for multiple containers and listitems using a template",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.skinvariables%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.2.4"
+   },
+   {
+    "addonid": "script.speedtester",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en"
+     },
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Speed Tester",
+    "summary": "Test your Internet bandwidth",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.speedtester%2fresources%2fmedia%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.1.3+matrix.1"
+   },
+   {
+    "addonid": "script.texturemaker",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Texture Maker",
+    "summary": "Texture Maker helps skinners build gradient based textures",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.texturemaker%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "0.2.11"
+   },
+   {
+    "addonid": "service.coreelec.settings",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "CoreELEC Configuration",
+    "summary": "CoreELEC Configuration",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fservice.coreelec.settings%2fresources%2fskins%2fDefault%2Fstorage%2Fsource-1%2Fitem.png/",
+    "type": "xbmc.python.script",
+    "version": "21.2"
+   },
+   {
+    "addonid": "service.upnext",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Up Next",
+    "summary": "Propose to play the next episode automatically",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.upnext%2fresources%2fmedia%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.1.9+matrix.1"
+   }
+  ],
+  "limits": {
+   "end": 9,
+   "start": 0,
+   "total": 9
+  }
+ },
+ "error": null,
+ "elapsed_ms": 17,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

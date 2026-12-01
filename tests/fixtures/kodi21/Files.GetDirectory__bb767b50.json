@@ -1,0 +1,321 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "musicdb://albums/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "Album 1",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0689%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0690/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0689%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0691/",
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0689%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0692/"
+    },
+    "artist": [],
+    "dateadded": "2025-09-11 19:45:09",
+    "file": "musicdb://albums/10/",
+    "filetype": "directory",
+    "id": 10,
+    "label": "Album 1",
+    "lastplayed": "2026-08-21 20:41:38",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Album 1",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 30",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/106/",
+    "filetype": "directory",
+    "id": 106,
+    "label": "Album 30",
+    "lastplayed": "2026-08-21 20:34:27",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Album 30",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 31",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/107/",
+    "filetype": "directory",
+    "id": 107,
+    "label": "Album 31",
+    "lastplayed": "2026-05-12 14:49:21",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 31",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/108/",
+    "filetype": "directory",
+    "id": 108,
+    "label": "Album 32",
+    "lastplayed": "2025-03-31 03:31:27",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 32",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 33",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/110/",
+    "filetype": "directory",
+    "id": 110,
+    "label": "Album 33",
+    "lastplayed": "2026-11-13 22:58:46",
+    "playcount": 3,
+    "rating": 0.0,
+    "title": "Album 33",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 34",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0509%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0510/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/111/",
+    "filetype": "directory",
+    "id": 111,
+    "label": "Album 34",
+    "lastplayed": "2026-11-13 21:36:55",
+    "playcount": 5,
+    "rating": 0.0,
+    "title": "Album 34",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 35",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/112/",
+    "filetype": "directory",
+    "id": 112,
+    "label": "Album 35",
+    "lastplayed": "2026-11-13 22:24:43",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 35",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 36",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/113/",
+    "filetype": "directory",
+    "id": 113,
+    "label": "Album 36",
+    "lastplayed": "2026-08-21 20:26:23",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 36",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 40",
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/114/",
+    "filetype": "directory",
+    "id": 114,
+    "label": "Album 40",
+    "lastplayed": "2026-10-16 12:57:22",
+    "playcount": 7,
+    "rating": 0.0,
+    "title": "Album 40",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 37",
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0512/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0514%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0515/"
+    },
+    "artist": [
+     "Artist 34"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/115/",
+    "filetype": "directory",
+    "id": 115,
+    "label": "Album 37",
+    "lastplayed": "2026-05-30 21:59:17",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 37",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 41",
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [],
+    "dateadded": "2026-01-06 21:23:00",
+    "file": "musicdb://albums/116/",
+    "filetype": "directory",
+    "id": 116,
+    "label": "Album 41",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 41",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 42",
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0693%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0694/"
+    },
+    "artist": [
+     "Artist 40"
+    ],
+    "dateadded": "2026-03-06 22:06:49",
+    "file": "musicdb://albums/117/",
+    "filetype": "directory",
+    "id": 117,
+    "label": "Album 42",
+    "lastplayed": "2026-05-19 00:19:40",
+    "playcount": 5,
+    "rating": 0.0,
+    "title": "Album 42",
+    "type": "album",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 540
+  }
+ },
+ "error": null,
+ "elapsed_ms": 105,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

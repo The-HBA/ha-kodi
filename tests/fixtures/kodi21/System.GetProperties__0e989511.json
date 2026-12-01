@@ -1,0 +1,21 @@
+{
+ "method": "System.GetProperties",
+ "params": {
+  "properties": [
+   "canshutdown",
+   "cansuspend",
+   "canhibernate",
+   "canreboot"
+  ]
+ },
+ "result": {
+  "canhibernate": false,
+  "canreboot": true,
+  "canshutdown": true,
+  "cansuspend": true
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

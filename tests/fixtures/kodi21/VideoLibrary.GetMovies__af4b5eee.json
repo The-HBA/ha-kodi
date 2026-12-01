@@ -1,0 +1,42 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "zzqxj-no-match"
+  },
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  },
+  "movies": []
+ },
+ "error": null,
+ "elapsed_ms": 14,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

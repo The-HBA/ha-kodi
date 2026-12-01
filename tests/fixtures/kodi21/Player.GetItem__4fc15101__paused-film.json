@@ -1,0 +1,99 @@
+{
+ "method": "Player.GetItem",
+ "params": {
+  "playerid": 1,
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired",
+   "album",
+   "artist",
+   "streamdetails"
+  ]
+ },
+ "result": {
+  "item": {
+   "album": "",
+   "art": {
+    "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0623%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0624/",
+    "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0623%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0625/",
+    "icon": "image://DefaultVideo.png/",
+    "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0623%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0626/",
+    "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0623%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0627/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0623%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0627/"
+   },
+   "artist": [],
+   "dateadded": "2026-03-24 23:26:17",
+   "episode": -1,
+   "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0623&dbid=268&mode=play",
+   "firstaired": "",
+   "id": 268,
+   "label": "Five Nights at Freddy's",
+   "lastplayed": "2026-12-01 21:44:45",
+   "playcount": 0,
+   "rating": 7.335000038146973,
+   "resume": {
+    "position": 0.0,
+    "total": 0.0
+   },
+   "runtime": 6566,
+   "season": -1,
+   "showtitle": "",
+   "streamdetails": {
+    "audio": [
+     {
+      "channels": 8,
+      "codec": "truehd",
+      "language": "eng"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "eng"
+     }
+    ],
+    "subtitle": [
+     {
+      "language": "eng"
+     },
+     {
+      "language": "fra"
+     },
+     {
+      "language": "spa"
+     }
+    ],
+    "video": [
+     {
+      "aspect": 1.7777780294418335,
+      "codec": "hevc",
+      "duration": 6566,
+      "hdrtype": "hdr10",
+      "height": 2160,
+      "language": "",
+      "stereomode": "",
+      "width": 3840
+     }
+    ]
+   },
+   "title": "Five Nights at Freddy's",
+   "tvshowid": -1,
+   "type": "movie"
+  }
+ },
+ "error": null,
+ "elapsed_ms": 18,
+ "recorded": "2026-12-01T18:44:59Z",
+ "state": "paused-film"
+}

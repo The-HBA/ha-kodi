@@ -1,0 +1,113 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://movies/sets/1/?setid=1",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0344/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0345/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0346/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0343&dbid=4&mode=play",
+    "filetype": "file",
+    "id": 4,
+    "label": "Alice in Wonderland",
+    "lastplayed": "2026-09-20 14:34:34",
+    "playcount": 55,
+    "rating": 6.638999938964844,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6514,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice in Wonderland",
+    "type": "movie",
+    "year": 2010
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0270/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0271/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0272/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0269&dbid=6&mode=play",
+    "filetype": "file",
+    "id": 6,
+    "label": "Alice Through the Looking Glass",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.561999797821045,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6777,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice Through the Looking Glass",
+    "type": "movie",
+    "year": 2016
+   }
+  ],
+  "limits": {
+   "end": 2,
+   "start": 0,
+   "total": 2
+  }
+ },
+ "error": null,
+ "elapsed_ms": 46,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

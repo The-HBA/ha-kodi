@@ -1,0 +1,39 @@
+{
+ "method": "AudioLibrary.GetSongs",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "zzqxj-no-match"
+  },
+  "properties": [
+   "title",
+   "artist",
+   "album",
+   "duration",
+   "art",
+   "playcount",
+   "file",
+   "track"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 18,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

@@ -1,0 +1,118 @@
+{
+ "method": "AudioLibrary.GetArtists",
+ "params": {
+  "filter": {
+   "field": "artist",
+   "operator": "contains",
+   "value": "the"
+  },
+  "properties": [
+   "art",
+   "genre"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "artists": [
+   {
+    "art": {},
+    "artist": "Artist 9",
+    "artistid": 46,
+    "genre": [],
+    "label": "Artist 9"
+   },
+   {
+    "art": {},
+    "artist": "Artist 10",
+    "artistid": 51,
+    "genre": [],
+    "label": "Artist 10"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0045%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0046/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0045%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0047/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0045%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0048/"
+    },
+    "artist": "Artist 11",
+    "artistid": 80,
+    "genre": [
+     "bubblegum pop",
+     "contemporary r&b",
+     "disco",
+     "funk",
+     "motown",
+     "philly soul",
+     "pop",
+     "pop soul",
+     "quiet storm",
+     "r&b",
+     "soul"
+    ],
+    "label": "Artist 11"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/"
+    },
+    "artist": "Artist 12",
+    "artistid": 65,
+    "genre": [
+     "Rock"
+    ],
+    "label": "Artist 12"
+   },
+   {
+    "art": {
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0023%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0024/"
+    },
+    "artist": "Artist 4",
+    "artistid": 92,
+    "genre": [
+     "alternative rock",
+     "indie rock"
+    ],
+    "label": "Artist 4"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0053%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0054/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0053%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0055/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0053%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0056/"
+    },
+    "artist": "Artist 13",
+    "artistid": 155,
+    "genre": [
+     "hip hop",
+     "uk garage"
+    ],
+    "label": "Artist 13"
+   },
+   {
+    "art": {},
+    "artist": "Artist 14",
+    "artistid": 144,
+    "genre": [],
+    "label": "Artist 14"
+   }
+  ],
+  "limits": {
+   "end": 7,
+   "start": 0,
+   "total": 7
+  }
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

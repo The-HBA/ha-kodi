@@ -1,0 +1,21 @@
+{
+ "method": "XBMC.GetInfoBooleans",
+ "params": {
+  "booleans": [
+   "Player.Caching",
+   "Player.Playing",
+   "Player.Paused",
+   "Player.HasMedia"
+  ]
+ },
+ "result": {
+  "Player.Caching": false,
+  "Player.HasMedia": true,
+  "Player.Paused": true,
+  "Player.Playing": false
+ },
+ "error": null,
+ "elapsed_ms": 40,
+ "recorded": "2026-12-01T18:44:59Z",
+ "state": "paused-film"
+}

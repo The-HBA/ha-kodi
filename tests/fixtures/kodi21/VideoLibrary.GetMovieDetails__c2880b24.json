@@ -1,0 +1,204 @@
+{
+ "method": "VideoLibrary.GetMovieDetails",
+ "params": {
+  "movieid": 249,
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed",
+   "plot",
+   "tagline",
+   "genre",
+   "director",
+   "studio",
+   "mpaa",
+   "trailer",
+   "cast",
+   "streamdetails"
+  ]
+ },
+ "result": {
+  "moviedetails": {
+   "art": {
+    "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0196/",
+    "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0197/",
+    "icon": "image://DefaultVideo.png/",
+    "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0198/",
+    "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/"
+   },
+   "cast": [
+    {
+     "name": "George MacKay",
+     "order": 1,
+     "role": "Lance Corporal Schofield",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0200%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0201%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Dean-Charles Chapman",
+     "order": 2,
+     "role": "Lance Corporal Blake",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0202%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0203%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Mark Strong",
+     "order": 3,
+     "role": "Captain Smith",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0204%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0205%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Andrew Scott",
+     "order": 4,
+     "role": "Lieutenant Leslie",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0206%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0207%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Richard Madden",
+     "order": 5,
+     "role": "Lieutenant Blake",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0208%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0209%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Claire Duburcq",
+     "order": 6,
+     "role": "Lauri",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0210%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0211%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Colin Firth",
+     "order": 7,
+     "role": "General Erinmore",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0212%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0213%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Benedict Cumberbatch",
+     "order": 8,
+     "role": "Colonel MacKenzie",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0214%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0215%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Daniel Mays",
+     "order": 9,
+     "role": "Sergeant Sanders",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0216%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0217%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Adrian Scarborough",
+     "order": 10,
+     "role": "Major Hepburn",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0218%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0219%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Chris Walley",
+     "order": 11,
+     "role": "Private Bullen",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0220%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0221%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Nabhaan Rizwan",
+     "order": 12,
+     "role": "Sepoy Jondalar",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0222%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0223%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Jamie Parker",
+     "order": 13,
+     "role": "Lieutenant Richards",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0224%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0225%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Tommy French",
+     "order": 14,
+     "role": "Private Butler",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0226%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0227%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    },
+    {
+     "name": "Paul Tinto",
+     "order": 15,
+     "role": "NCO Baker",
+     "thumbnail": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0228%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0229%26MaxWidth%3d400%26MaxHeight%3d400%26Index%3d0/"
+    }
+   ],
+   "dateadded": "2025-12-05 12:59:55",
+   "director": [
+    "Sam Mendes"
+   ],
+   "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0195&dbid=249&mode=play",
+   "genre": [
+    "War",
+    "History",
+    "Drama",
+    "Action"
+   ],
+   "label": "1917",
+   "lastplayed": "2026-01-02 01:21:26",
+   "movieid": 249,
+   "mpaa": "R",
+   "playcount": 6,
+   "plot": "At the height of the First World War, two young British soldiers must cross enemy territory and deliver a message that will stop a deadly attack on hundreds of soldiers.",
+   "rating": 7.986000061035156,
+   "resume": {
+    "position": 0.0,
+    "total": 0.0
+   },
+   "runtime": 7139,
+   "streamdetails": {
+    "audio": [
+     {
+      "channels": 8,
+      "codec": "truehd",
+      "language": "eng"
+     },
+     {
+      "channels": 6,
+      "codec": "ac3",
+      "language": "eng"
+     },
+     {
+      "channels": 2,
+      "codec": "ac3",
+      "language": "eng"
+     }
+    ],
+    "subtitle": [
+     {
+      "language": "ara"
+     },
+     {
+      "language": "eng"
+     }
+    ],
+    "video": [
+     {
+      "aspect": 1.7777780294418335,
+      "codec": "hevc",
+      "duration": 7139,
+      "hdrtype": "dolbyvision",
+      "height": 2160,
+      "language": "",
+      "stereomode": "",
+      "width": 3840
+     }
+    ]
+   },
+   "studio": [
+    "DreamWorks Pictures"
+   ],
+   "tagline": "Time is the enemy.",
+   "title": "1917",
+   "trailer": "plugin://plugin.video.youtube/play/?video_id=gZjQROMAh_s",
+   "year": 2019
+  }
+ },
+ "error": null,
+ "elapsed_ms": 20,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

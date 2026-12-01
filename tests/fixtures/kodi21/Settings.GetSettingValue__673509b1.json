@@ -1,0 +1,16 @@
+{
+ "method": "Settings.GetSettingValue",
+ "params": {
+  "setting": "subtitles.languages"
+ },
+ "result": {
+  "value": [
+   "Arabic",
+   "English"
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

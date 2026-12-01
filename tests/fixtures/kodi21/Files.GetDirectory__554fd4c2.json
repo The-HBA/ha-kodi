@@ -1,0 +1,82 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "musicdb://artists/7/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "Album 38",
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0660%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0661/"
+    },
+    "artist": [
+     "Artist 8"
+    ],
+    "dateadded": "2025-09-11 19:13:52",
+    "file": "musicdb://artists/7/716/?artistid=7",
+    "filetype": "directory",
+    "id": 716,
+    "label": "Album 38",
+    "lastplayed": "2026-09-29 11:07:47",
+    "playcount": 5,
+    "rating": 0.0,
+    "title": "Album 38",
+    "type": "album",
+    "year": 0
+   },
+   {
+    "album": "Album 39",
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/"
+    },
+    "artist": [
+     "Artist 8"
+    ],
+    "dateadded": "2025-09-11 19:13:52",
+    "file": "musicdb://artists/7/717/?artistid=7",
+    "filetype": "directory",
+    "id": 717,
+    "label": "Album 39",
+    "lastplayed": "2026-03-24 15:34:44",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Album 39",
+    "type": "album",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 2,
+   "start": 0,
+   "total": 2
+  }
+ },
+ "error": null,
+ "elapsed_ms": 34,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

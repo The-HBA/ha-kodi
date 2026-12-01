@@ -1,0 +1,55 @@
+{
+ "method": "VideoLibrary.GetEpisodes",
+ "params": {
+  "filter": {
+   "or": [
+    {
+     "field": "title",
+     "operator": "contains",
+     "value": "zzqxj-no-match"
+    },
+    {
+     "field": "tvshow",
+     "operator": "contains",
+     "value": "zzqxj-no-match"
+    }
+   ]
+  },
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "episodes": [],
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 11,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}
