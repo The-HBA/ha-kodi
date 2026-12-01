@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi Remote test harness</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      window.createFakeHass = createFakeHass;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>
