@@ -1,0 +1,277 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "musicdb://artists/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultArtist.png/"
+    },
+    "artist": "Artist 8",
+    "dateadded": "",
+    "file": "musicdb://artists/7/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 7,
+    "label": "Artist 8",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0517/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0518/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0519/"
+    },
+    "artist": "Artist 19",
+    "dateadded": "",
+    "file": "musicdb://artists/10/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 10,
+    "label": "Artist 19",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0512/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/"
+    },
+    "artist": "Artist 20",
+    "dateadded": "",
+    "file": "musicdb://artists/42/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 42,
+    "label": "Artist 20",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultArtist.png/"
+    },
+    "artist": "Artist 21",
+    "dateadded": "",
+    "file": "musicdb://artists/43/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 43,
+    "label": "Artist 21",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultArtist.png/"
+    },
+    "artist": "Artist 22",
+    "dateadded": "",
+    "file": "musicdb://artists/44/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 44,
+    "label": "Artist 22",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0521/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0522/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0523/"
+    },
+    "artist": "Artist 23",
+    "dateadded": "",
+    "file": "musicdb://artists/45/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 45,
+    "label": "Artist 23",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultArtist.png/"
+    },
+    "artist": "Artist 9",
+    "dateadded": "",
+    "file": "musicdb://artists/46/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 46,
+    "label": "Artist 9",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0524%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0525/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0524%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0526/"
+    },
+    "artist": "Artist 24",
+    "dateadded": "",
+    "file": "musicdb://artists/47/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 47,
+    "label": "Artist 24",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0528/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0529/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0528/"
+    },
+    "artist": "Artist 25",
+    "dateadded": "",
+    "file": "musicdb://artists/48/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 48,
+    "label": "Artist 25",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0531/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0532/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0533/"
+    },
+    "artist": "Artist 26",
+    "dateadded": "",
+    "file": "musicdb://artists/49/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 49,
+    "label": "Artist 26",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0686%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0687/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0686%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0688/",
+     "icon": "image://DefaultArtist.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0686%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0688/"
+    },
+    "artist": "Artist 27",
+    "dateadded": "",
+    "file": "musicdb://artists/50/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 50,
+    "label": "Artist 27",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://DefaultArtist.png/"
+    },
+    "artist": "Artist 10",
+    "dateadded": "",
+    "file": "musicdb://artists/51/?albumartistsonly=false",
+    "filetype": "directory",
+    "id": 51,
+    "label": "Artist 10",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "",
+    "type": "artist",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 119
+  }
+ },
+ "error": null,
+ "elapsed_ms": 31,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

@@ -1,0 +1,45 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "/storage/backup/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {},
+    "file": "archive://%2fstorage%2fbackup%2f20260918002130.tar/",
+    "filetype": "directory",
+    "label": "20260918002130.tar",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 1,
+   "start": 0,
+   "total": 1
+  }
+ },
+ "error": null,
+ "elapsed_ms": 10401,
+ "recorded": "2026-12-01T18:47:43Z",
+ "state": "idle"
+}

@@ -1,0 +1,313 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "the"
+  },
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 104
+  },
+  "movies": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0270/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0271/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0272/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0269&dbid=6&mode=play",
+    "label": "Alice Through the Looking Glass",
+    "lastplayed": "",
+    "movieid": 6,
+    "playcount": 0,
+    "rating": 6.561999797821045,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6777,
+    "title": "Alice Through the Looking Glass",
+    "year": 2016
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0275/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0276/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0277/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0278/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0278/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0274&dbid=9&mode=play",
+    "label": "Alvin and the Chipmunks",
+    "lastplayed": "2024-08-10 03:37:32",
+    "movieid": 9,
+    "playcount": 2,
+    "rating": 5.809999942779541,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5481,
+    "title": "Alvin and the Chipmunks",
+    "year": 2007
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0280/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0281/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0282/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0283/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0283/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0279&dbid=10&mode=play",
+    "label": "Alvin and the Chipmunks: Chipwrecked",
+    "lastplayed": "2024-10-06 15:22:16",
+    "movieid": 10,
+    "playcount": 0,
+    "rating": 5.701000213623047,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5237,
+    "title": "Alvin and the Chipmunks: Chipwrecked",
+    "year": 2011
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0285/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0286/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0287/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0288/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0288/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0284&dbid=11&mode=play",
+    "label": "Alvin and the Chipmunks: The Road Chip",
+    "lastplayed": "",
+    "movieid": 11,
+    "playcount": 0,
+    "rating": 6.0269999504089355,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5536,
+    "title": "Alvin and the Chipmunks: The Road Chip",
+    "year": 2015
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0289%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0290/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0289%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0291/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0289%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0290/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0289%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0292/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0289%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0292/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0289&dbid=12&mode=play",
+    "label": "Alvin and the Chipmunks: The Squeakquel",
+    "lastplayed": "2024-10-04 16:13:33",
+    "movieid": 12,
+    "playcount": 1,
+    "rating": 5.622000217437744,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5319,
+    "title": "Alvin and the Chipmunks: The Squeakquel",
+    "year": 2009
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0293%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0294/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0293%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0295/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0293%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0296/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0293%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0297/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0247/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0248/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0249/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0293%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0297/"
+    },
+    "dateadded": "2025-05-05 16:36:56",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0293&dbid=31&mode=play",
+    "label": "Avatar: The Way of Water",
+    "lastplayed": "2026-02-20 04:37:57",
+    "movieid": 31,
+    "playcount": 14,
+    "rating": 7.611000061035156,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 11560,
+    "title": "Avatar: The Way of Water",
+    "year": 2022
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0298%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0299/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0298%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0300/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0298%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0301/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0298%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0302/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0298%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0302/"
+    },
+    "dateadded": "2025-04-18 15:46:13",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0298&dbid=35&mode=play",
+    "label": "Back to the Future",
+    "lastplayed": "2024-11-09 14:19:22",
+    "movieid": 35,
+    "playcount": 28,
+    "rating": 8.317999839782715,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6961,
+    "title": "Back to the Future",
+    "year": 1985
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0303%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0304/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0303%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0305/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0303%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0306/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0303%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0307/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0303%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0307/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0303&dbid=36&mode=play",
+    "label": "Back to the Future Part II",
+    "lastplayed": "2024-08-23 21:40:46",
+    "movieid": 36,
+    "playcount": 18,
+    "rating": 7.763999938964844,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6479,
+    "title": "Back to the Future Part II",
+    "year": 1989
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0308%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0309/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0308%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0310/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0308%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0311/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0308%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0312/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0308%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0312/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0308&dbid=37&mode=play",
+    "label": "Back to the Future Part III",
+    "lastplayed": "2024-08-24 14:13:35",
+    "movieid": 37,
+    "playcount": 17,
+    "rating": 7.478000164031982,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7097,
+    "title": "Back to the Future Part III",
+    "year": 1990
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0313%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0314/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0313%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0315/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0313%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0314/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0313%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0316/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0313%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0316/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0313&dbid=39&mode=play",
+    "label": "Beauty and the Beast",
+    "lastplayed": "2024-08-23 22:03:22",
+    "movieid": 39,
+    "playcount": 12,
+    "rating": 7.736000061035156,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5512,
+    "title": "Beauty and the Beast",
+    "year": 1991
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 47,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

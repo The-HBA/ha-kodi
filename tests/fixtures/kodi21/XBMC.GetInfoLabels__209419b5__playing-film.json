@@ -1,0 +1,35 @@
+{
+ "method": "XBMC.GetInfoLabels",
+ "params": {
+  "labels": [
+   "VideoPlayer.VideoResolution",
+   "VideoPlayer.HdrType",
+   "VideoPlayer.VideoCodec",
+   "Player.Process(videodecoder)",
+   "Player.Process(videofps)",
+   "VideoPlayer.AudioCodec",
+   "VideoPlayer.AudioChannels",
+   "Player.Process(audiodecoder)",
+   "System.ScreenResolution",
+   "Player.TimeRemaining",
+   "Player.FinishTime"
+  ]
+ },
+ "result": {
+  "Player.FinishTime": "11:34 PM",
+  "Player.Process(audiodecoder)": "pt-truehd",
+  "Player.Process(videodecoder)": "am-h265",
+  "Player.Process(videofps)": "23.976",
+  "Player.TimeRemaining": "01:49:16",
+  "System.ScreenResolution": "3840x2160 @ 23.98 Hz - Full screen",
+  "VideoPlayer.AudioChannels": "8",
+  "VideoPlayer.AudioCodec": "truehd",
+  "VideoPlayer.HdrType": "hdr10",
+  "VideoPlayer.VideoCodec": "hevc",
+  "VideoPlayer.VideoResolution": "4K"
+ },
+ "error": null,
+ "elapsed_ms": 22,
+ "recorded": "2026-12-01T18:44:57Z",
+ "state": "playing-film"
+}

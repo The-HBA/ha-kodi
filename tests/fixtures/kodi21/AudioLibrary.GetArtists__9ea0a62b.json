@@ -1,0 +1,155 @@
+{
+ "method": "AudioLibrary.GetArtists",
+ "params": {
+  "properties": [
+   "art",
+   "genre"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "artists": [
+   {
+    "art": {},
+    "artist": "Artist 8",
+    "artistid": 7,
+    "genre": [
+     "bored"
+    ],
+    "label": "Artist 8"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0517/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0518/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0516%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0519/"
+    },
+    "artist": "Artist 19",
+    "artistid": 10,
+    "genre": [
+     "alternative rock",
+     "pop rock",
+     "indie pop",
+     "pop",
+     "alternative pop",
+     "electropop",
+     "indietronica",
+     "rock"
+    ],
+    "label": "Artist 19"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0512/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/"
+    },
+    "artist": "Artist 20",
+    "artistid": 42,
+    "genre": [
+     "Electropop",
+     "Pop"
+    ],
+    "label": "Artist 20"
+   },
+   {
+    "art": {},
+    "artist": "Artist 21",
+    "artistid": 43,
+    "genre": [],
+    "label": "Artist 21"
+   },
+   {
+    "art": {},
+    "artist": "Artist 22",
+    "artistid": 44,
+    "genre": [],
+    "label": "Artist 22"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0521/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0522/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0520%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0523/"
+    },
+    "artist": "Artist 23",
+    "artistid": 45,
+    "genre": [],
+    "label": "Artist 23"
+   },
+   {
+    "art": {},
+    "artist": "Artist 9",
+    "artistid": 46,
+    "genre": [],
+    "label": "Artist 9"
+   },
+   {
+    "art": {
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0524%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0525/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0524%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0526/"
+    },
+    "artist": "Artist 24",
+    "artistid": 47,
+    "genre": [
+     "americana",
+     "country",
+     "folk",
+     "folk punk",
+     "bluegrass",
+     "folk rock"
+    ],
+    "label": "Artist 24"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0528/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0529/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0527%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0528/"
+    },
+    "artist": "Artist 25",
+    "artistid": 48,
+    "genre": [
+     "Contemporary R&B",
+     "Country",
+     "Hip Hop",
+     "Pop Rap",
+     "R&B",
+     "Trap",
+     "Cloud Rap",
+     "Alternative R&B"
+    ],
+    "label": "Artist 25"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0531/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0532/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0530%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0533/"
+    },
+    "artist": "Artist 26",
+    "artistid": 49,
+    "genre": [
+     "Ballad",
+     "Blues",
+     "Pop",
+     "Pop Soul",
+     "Soul"
+    ],
+    "label": "Artist 26"
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 119
+  }
+ },
+ "error": null,
+ "elapsed_ms": 12,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

@@ -1,0 +1,27 @@
+{
+ "method": "AudioLibrary.GetArtistDetails",
+ "params": {
+  "artistid": 7,
+  "properties": [
+   "art",
+   "genre"
+  ]
+ },
+ "result": {
+  "artistdetails": {
+   "art": {
+    "icon": "image://DefaultArtist.png/"
+   },
+   "artist": "Artist 8",
+   "artistid": 7,
+   "genre": [
+    "bored"
+   ],
+   "label": "Artist 8"
+  }
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

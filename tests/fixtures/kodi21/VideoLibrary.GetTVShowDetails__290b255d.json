@@ -1,0 +1,42 @@
+{
+ "method": "VideoLibrary.GetTVShowDetails",
+ "params": {
+  "tvshowid": 12,
+  "properties": [
+   "title",
+   "year",
+   "rating",
+   "art",
+   "playcount",
+   "episode",
+   "watchedepisodes",
+   "season"
+  ]
+ },
+ "result": {
+  "tvshowdetails": {
+   "art": {
+    "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+    "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+    "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+    "icon": "image://DefaultFolder.png/",
+    "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+    "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+   },
+   "episode": 18,
+   "label": "Arcane",
+   "playcount": 0,
+   "rating": 8.753000259399414,
+   "season": 2,
+   "title": "Arcane",
+   "tvshowid": 12,
+   "watchedepisodes": 11,
+   "year": 2021
+  }
+ },
+ "error": null,
+ "elapsed_ms": 30,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

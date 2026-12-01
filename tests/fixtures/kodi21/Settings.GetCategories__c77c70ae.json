@@ -1,0 +1,23 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "games"
+ },
+ "result": {
+  "categories": [
+   {
+    "id": "gamesgeneral",
+    "label": "General"
+   },
+   {
+    "id": "gamesachievements",
+    "label": "Achievements"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

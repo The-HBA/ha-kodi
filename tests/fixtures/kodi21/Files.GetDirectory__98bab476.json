@@ -1,0 +1,13 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://service.subtitles.opensubtitles/?action=search&languages=English,Arabic&preferredlanguage=English"
+ },
+ "result": null,
+ "error": {
+  "message": "timeout"
+ },
+ "elapsed_ms": 15015,
+ "recorded": "2026-12-01T18:45:36Z",
+ "state": "playing-film"
+}

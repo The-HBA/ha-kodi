@@ -1,0 +1,102 @@
+{
+ "method": "Player.GetProperties",
+ "params": {
+  "playerid": 1,
+  "properties": [
+   "audiostreams",
+   "cachepercentage",
+   "canseek",
+   "currentaudiostream",
+   "currentsubtitle",
+   "currentvideostream",
+   "live",
+   "percentage",
+   "playlistid",
+   "position",
+   "repeat",
+   "shuffled",
+   "speed",
+   "subtitleenabled",
+   "subtitles",
+   "time",
+   "totaltime",
+   "type",
+   "videostreams"
+  ]
+ },
+ "result": {
+  "audiostreams": [
+   {
+    "bitrate": 194707,
+    "channels": 2,
+    "codec": "aac",
+    "index": 0,
+    "isdefault": true,
+    "isimpaired": false,
+    "isoriginal": false,
+    "language": "und",
+    "name": "AAC-LC stereo",
+    "samplerate": 0
+   }
+  ],
+  "cachepercentage": 46.21284866333008,
+  "canseek": true,
+  "currentaudiostream": {
+   "bitrate": 194707,
+   "channels": 2,
+   "codec": "aac",
+   "index": 0,
+   "isdefault": true,
+   "isimpaired": false,
+   "isoriginal": false,
+   "language": "und",
+   "name": "AAC-LC stereo",
+   "samplerate": 0
+  },
+  "currentsubtitle": {},
+  "currentvideostream": {
+   "codec": "h264",
+   "height": 720,
+   "index": 0,
+   "language": "und",
+   "name": "",
+   "width": 1280
+  },
+  "live": false,
+  "percentage": 17.714933395385742,
+  "playlistid": 1,
+  "position": 0,
+  "repeat": "off",
+  "shuffled": false,
+  "speed": 1,
+  "subtitleenabled": false,
+  "subtitles": [],
+  "time": {
+   "hours": 0,
+   "milliseconds": 444,
+   "minutes": 0,
+   "seconds": 8
+  },
+  "totaltime": {
+   "hours": 0,
+   "milliseconds": 666,
+   "minutes": 0,
+   "seconds": 47
+  },
+  "type": "video",
+  "videostreams": [
+   {
+    "codec": "h264",
+    "height": 720,
+    "index": 0,
+    "language": "und",
+    "name": "",
+    "width": 1280
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:46:05Z",
+ "state": "playing-addon"
+}

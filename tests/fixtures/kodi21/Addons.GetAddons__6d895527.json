@@ -1,0 +1,1108 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "audioencoder.kodi.builtin.aac",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "AAC encoder",
+    "summary": "AAC Audio Encoder",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2faudioencoder.kodi.builtin.aac%2ficon.png/",
+    "type": "kodi.audioencoder",
+    "version": "1.0.2"
+   },
+   {
+    "addonid": "audioencoder.kodi.builtin.wma",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "WMA encoder",
+    "summary": "WMA Audio Encoder",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2faudioencoder.kodi.builtin.wma%2ficon.png/",
+    "type": "kodi.audioencoder",
+    "version": "1.0.2"
+   },
+   {
+    "addonid": "game.controller.default",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Default Controller",
+    "summary": "Default Controller",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fgame.controller.default%2fresources%2ficon.png/",
+    "type": "kodi.game.controller",
+    "version": "1.0.45"
+   },
+   {
+    "addonid": "game.controller.keyboard",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "IBM Model M Keyboard",
+    "summary": "IBM Model M keyboard",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fgame.controller.keyboard%2fresources%2ficon.png/",
+    "type": "kodi.game.controller",
+    "version": "1.1.46"
+   },
+   {
+    "addonid": "game.controller.mouse",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Computer Mouse",
+    "summary": "Computer Mouse",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fgame.controller.mouse%2fresources%2ficon.png/",
+    "type": "kodi.game.controller",
+    "version": "1.0.29"
+   },
+   {
+    "addonid": "game.controller.snes",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "SNES Controller",
+    "summary": "SNES controller",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fgame.controller.snes%2fresources%2ficon.png/",
+    "type": "kodi.game.controller",
+    "version": "1.0.44"
+   },
+   {
+    "addonid": "metadata.album.universal",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Universal Album Scraper",
+    "summary": "Universal Scraper for Albums",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.album.universal%2ficon.png/",
+    "type": "xbmc.metadata.scraper.albums",
+    "version": "3.1.20"
+   },
+   {
+    "addonid": "metadata.artists.universal",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Universal Artist Scraper",
+    "summary": "Universal Scraper for Artists",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.artists.universal%2ficon.png/",
+    "type": "xbmc.metadata.scraper.artists",
+    "version": "4.3.24"
+   },
+   {
+    "addonid": "metadata.common.allmusic.com",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "AllMusic Scraper Library",
+    "summary": "AllMusic Music Scraper Library",
+    "thumbnail": "",
+    "type": "xbmc.metadata.scraper.library",
+    "version": "3.2.2"
+   },
+   {
+    "addonid": "metadata.common.fanart.tv",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "fanart.tv Scraper Library",
+    "summary": "fanart.tv Scraper Library",
+    "thumbnail": "",
+    "type": "xbmc.metadata.scraper.library",
+    "version": "3.6.5"
+   },
+   {
+    "addonid": "metadata.common.musicbrainz.org",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "MusicBrainz Scraper Library",
+    "summary": "MusicBrainz Music Scraper Library",
+    "thumbnail": "",
+    "type": "xbmc.metadata.scraper.library",
+    "version": "2.2.4"
+   },
+   {
+    "addonid": "metadata.common.theaudiodb.com",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "TheAudioDb Scraper Library",
+    "summary": "TheAudioDb Music Scraper Library",
+    "thumbnail": "",
+    "type": "xbmc.metadata.scraper.library",
+    "version": "2.0.3"
+   },
+   {
+    "addonid": "metadata.generic.albums",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "reuselanguageinvoker",
+      "value": "true"
+     }
+    ],
+    "name": "Generic Album Scraper",
+    "summary": "Generic music scraper for albums",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.generic.albums%2fresources%2ficon.png/",
+    "type": "xbmc.metadata.scraper.albums",
+    "version": "1.0.19"
+   },
+   {
+    "addonid": "metadata.generic.artists",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "reuselanguageinvoker",
+      "value": "true"
+     }
+    ],
+    "name": "Generic Artist Scraper",
+    "summary": "Generic music scraper for artists",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.generic.artists%2fresources%2ficon.png/",
+    "type": "xbmc.metadata.scraper.artists",
+    "version": "1.0.19"
+   },
+   {
+    "addonid": "metadata.local",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Local information only",
+    "summary": "Local Information only pseudo-scraper",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fmetadata.local%2ficon.png/",
+    "type": "xbmc.metadata.scraper.albums",
+    "version": "1.0.1"
+   },
+   {
+    "addonid": "metadata.themoviedb.org.python",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "reuselanguageinvoker",
+      "value": "true"
+     }
+    ],
+    "name": "The Movie Database Python",
+    "summary": "Python TMDB Movie Scraper",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.themoviedb.org.python%2fresources%2ficon.png/",
+    "type": "xbmc.metadata.scraper.movies",
+    "version": "3.2.2"
+   },
+   {
+    "addonid": "metadata.tvshows.themoviedb.org.python",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "reuselanguageinvoker",
+      "value": "true"
+     }
+    ],
+    "name": "TMDb TV Shows",
+    "summary": "Fetch TV Show metadata from themoviedb.org",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fmetadata.tvshows.themoviedb.org.python%2fresources%2ficon.png/",
+    "type": "xbmc.metadata.scraper.tvshows",
+    "version": "1.7.9"
+   },
+   {
+    "addonid": "peripheral.joystick",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Joystick Support",
+    "summary": "Kodi Joystick Library",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fperipheral.joystick%2fresources%2ficon.png/",
+    "type": "kodi.peripheral",
+    "version": "21.1.22"
+   },
+   {
+    "addonid": "plugin.program.autocompletion",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "AutoCompletion for virtual keyboard",
+    "summary": "AutoCompletion for the virtual keyboard (needs skin support)",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.program.autocompletion%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.1.3"
+   },
+   {
+    "addonid": "plugin.video.jellyfin",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en"
+     },
+     {
+      "key": "provides",
+      "value": "video audio image"
+     }
+    ],
+    "name": "Jellyfin",
+    "summary": "",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "2.2.0+py3"
+   },
+   {
+    "addonid": "plugin.video.themoviedb.helper",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "video"
+     },
+     {
+      "key": "reuselanguageinvoker",
+      "value": "false"
+     }
+    ],
+    "name": "TMDb Helper",
+    "summary": "TMDb Helper",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "6.17.3"
+   },
+   {
+    "addonid": "repository.coreelec",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "CoreELEC Add-ons",
+    "summary": "CoreELEC Add-ons",
+    "thumbnail": "",
+    "type": "xbmc.addon.repository",
+    "version": "21.2"
+   },
+   {
+    "addonid": "repository.jellyfin.kodi",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Kodi Jellyfin Addons",
+    "summary": "Kodi Jellyfin Addon Repository",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2frepository.jellyfin.kodi%2fresources%2ficon.png/",
+    "type": "xbmc.addon.repository",
+    "version": "1.0.0"
+   },
+   {
+    "addonid": "repository.jurialmunkey",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "jurialmunkey Alpha Repository",
+    "summary": "jurialmunkey Alpha Repository",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2frepository.jurialmunkey%2ficon.png/",
+    "type": "xbmc.addon.repository",
+    "version": "3.5"
+   },
+   {
+    "addonid": "repository.officerkd637",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Officer KD6-3.7's Repository",
+    "summary": "Officer KD6-3.7's Repository",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2frepository.officerkd637%2ficon.jpg/",
+    "type": "xbmc.addon.repository",
+    "version": "1.0"
+   },
+   {
+    "addonid": "repository.signde",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "signde repository",
+    "summary": "signde repository",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2frepository.signde%2fresources%2ficon.png/",
+    "type": "xbmc.addon.repository",
+    "version": "1.2"
+   },
+   {
+    "addonid": "repository.xbmc.org",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Kodi Add-on repository",
+    "summary": "Install Add-ons from Kodi.tv",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2frepository.xbmc.org%2ficon.png/",
+    "type": "xbmc.addon.repository",
+    "version": "9.9.0"
+   },
+   {
+    "addonid": "resource.font.extrafonts",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Extra Fonts",
+    "summary": "Extra fonts",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fresource.font.extrafonts%2ficon.png/",
+    "type": "kodi.resource.font",
+    "version": "0.0.1"
+   },
+   {
+    "addonid": "resource.font.robotocjksc",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Roboto CJKSC",
+    "summary": "Roboto CJKSC fonts",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fresource.font.robotocjksc%2ficon.png/",
+    "type": "kodi.resource.font",
+    "version": "0.0.3"
+   },
+   {
+    "addonid": "resource.images.recordlabels.white",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Recordlabel Icons - White",
+    "summary": "White Recordlabel Icons",
+    "thumbnail": "",
+    "type": "kodi.resource.images",
+    "version": "0.0.7"
+   },
+   {
+    "addonid": "resource.images.studios.coloured",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Studio Icons - Coloured",
+    "summary": "Coloured Studio Icons",
+    "thumbnail": "",
+    "type": "kodi.resource.images",
+    "version": "0.0.24"
+   },
+   {
+    "addonid": "resource.images.studios.white",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Studio Icons - White",
+    "summary": "White Studio Icons",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fresource.images.studios.white%2ficon.png/",
+    "type": "kodi.resource.images",
+    "version": "0.0.34"
+   },
+   {
+    "addonid": "resource.images.weathericons.default",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Weather Icons - Default",
+    "summary": "Default Weather Icons",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fresource.images.weathericons.default%2ficon.png/",
+    "type": "kodi.resource.images",
+    "version": "1.1.9"
+   },
+   {
+    "addonid": "resource.images.weathericons.white",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Weather Icons - White",
+    "summary": "White Weather Icons",
+    "thumbnail": "",
+    "type": "kodi.resource.images",
+    "version": "0.0.6"
+   },
+   {
+    "addonid": "resource.language.ar_xx",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Arabic",
+    "summary": "Arabic language pack",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fresource.language.ar_xx%2ficon.png/",
+    "type": "kodi.resource.language",
+    "version": "11.0.78"
+   },
+   {
+    "addonid": "resource.language.en_gb",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "English",
+    "summary": "English language pack",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fresource.language.en_gb%2ficon.png/",
+    "type": "kodi.resource.language",
+    "version": "2.0.2"
+   },
+   {
+    "addonid": "resource.uisounds.embuary",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Embuary Sounds",
+    "summary": "Embuary Sounds",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fresource.uisounds.embuary%2fresources%2ficon.png/",
+    "type": "kodi.resource.uisounds",
+    "version": "0.0.4"
+   },
+   {
+    "addonid": "resource.uisounds.kodi",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Kodi UI Sounds",
+    "summary": "Kodi GUI sounds",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fresource.uisounds.kodi%2ficon.png/",
+    "type": "kodi.resource.uisounds",
+    "version": "1.0.1"
+   },
+   {
+    "addonid": "screensaver.xbmc.builtin.black",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Black",
+    "summary": "Screensaver that turns your screen black",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fscreensaver.xbmc.builtin.black%2ficon.png/",
+    "type": "xbmc.ui.screensaver",
+    "version": "1.0.34"
+   },
+   {
+    "addonid": "screensaver.xbmc.builtin.dim",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Dim",
+    "summary": "Screensaver that dims your screen",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fscreensaver.xbmc.builtin.dim%2ficon.png/",
+    "type": "xbmc.ui.screensaver",
+    "version": "1.0.66"
+   },
+   {
+    "addonid": "script.cu.lrclyrics",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "CU LRC Lyrics",
+    "summary": "CU LRC Lyrics",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.cu.lrclyrics%2fresources%2ficon.png/",
+    "type": "xbmc.python.lyrics",
+    "version": "6.7.1"
+   },
+   {
+    "addonid": "script.embuary.helper",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Embuary Helper",
+    "summary": "Embuary Helper Script",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.embuary.helper%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.0.8"
+   },
+   {
+    "addonid": "script.embuary.info",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "video"
+     }
+    ],
+    "name": "Embuary Info",
+    "summary": "Embuary Info Script",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.embuary.info%2fresources%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "2.0.8"
+   },
+   {
+    "addonid": "script.globalsearch",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Global Search",
+    "summary": "Search your library.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.globalsearch%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "9.0.7"
+   },
+   {
+    "addonid": "script.kodi.loguploader",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Kodi Logfile Uploader",
+    "summary": "Uploads your kodi.log file.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.kodi.loguploader%2fresources%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.0.5"
+   },
+   {
+    "addonid": "script.module.addon.signals",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Addon Signals",
+    "summary": "Inter-addon signalling",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.addon.signals%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.0.6+matrix.1"
+   },
+   {
+    "addonid": "script.module.arrow",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "arrow",
+    "summary": "Better dates and times for Python",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.arrow%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.2.3"
+   },
+   {
+    "addonid": "script.module.autocompletion",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "AutoCompletion library",
+    "summary": "Module providing some AutoCompletion functions",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.autocompletion%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.1.1"
+   },
+   {
+    "addonid": "script.module.beautifulsoup4",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "beautifulsoup4",
+    "summary": "Screen-scraping library",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.beautifulsoup4%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "4.12.2"
+   },
+   {
+    "addonid": "script.module.certifi",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "certifi",
+    "summary": "Certifi: Python SSL Certificates",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.certifi%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2023.5.7"
+   },
+   {
+    "addonid": "script.module.chardet",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "chardet",
+    "summary": "The Universal Character Encoding Detector",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.chardet%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "5.1.0"
+   },
+   {
+    "addonid": "script.module.dateutil",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "python-dateutil",
+    "summary": "Extensions to the standard Python datetime module",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.dateutil%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.8.2"
+   },
+   {
+    "addonid": "script.module.defusedxml",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "defusedxml",
+    "summary": "defusedxml -- defusing XML bombs and other exploits",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.defusedxml%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.6.0+matrix.1"
+   },
+   {
+    "addonid": "script.module.html5lib",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "html5lib-python",
+    "summary": "Standards-compliant library for parsing and serializing HTML documents and fragments in Python.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.html5lib%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.1.0+matrix.1"
+   },
+   {
+    "addonid": "script.module.idna",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "idna",
+    "summary": "Internationalized Domain Names for Python",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.idna%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "3.10.0"
+   },
+   {
+    "addonid": "script.module.infotagger",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "InfoTagger",
+    "summary": "Python wrapper for setInfo on Nexus InfoTags",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.infotagger%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.0.9"
+   },
+   {
+    "addonid": "script.module.iso8601",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "iso8601",
+    "summary": "Simple module to parse ISO 8601 dates",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.iso8601%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.0.0"
+   },
+   {
+    "addonid": "script.module.jurialmunkey",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "jurialmunkey common",
+    "summary": "",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.jurialmunkey%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.2.35"
+   },
+   {
+    "addonid": "script.module.mutagen",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Mutagen",
+    "summary": "Library to handle audio metadata.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.mutagen%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.47.0"
+   },
+   {
+    "addonid": "script.module.pil",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Python Image Library",
+    "summary": "",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fscript.module.pil%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "5.1.0"
+   },
+   {
+    "addonid": "script.module.pycryptodome",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Python Crypto Library",
+    "summary": "",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fscript.module.pycryptodome%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "3.4.3"
+   },
+   {
+    "addonid": "script.module.pyqrcode",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "pyQRcode",
+    "summary": "A Python interface to generate QR Code",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.pyqrcode%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.2.1+matrix.4"
+   },
+   {
+    "addonid": "script.module.qrcode",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "qrcode",
+    "summary": "QR Code image generator",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.qrcode%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "6.1.0+matrix.3"
+   },
+   {
+    "addonid": "script.module.requests",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "requests",
+    "summary": "Requests is an elegant and simple HTTP library for Python, built for human beings.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.requests%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.31.0"
+   },
+   {
+    "addonid": "script.module.routing",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en_GB"
+     }
+    ],
+    "name": "Plugin routing",
+    "summary": "Routing module for plugins",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.routing%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.2.3+matrix.1"
+   },
+   {
+    "addonid": "script.module.simplecache",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Simple Cache Module",
+    "summary": "Provides a simple file- and memory based cache for Kodi addons",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.simplecache%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.0.2"
+   },
+   {
+    "addonid": "script.module.simpleeval",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Simple Eval",
+    "summary": "Simple Eval",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.simpleeval%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.9.13"
+   },
+   {
+    "addonid": "script.module.six",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "six",
+    "summary": "Python 2 and 3 compatibility utilities",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.six%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.16.0+matrix.1"
+   },
+   {
+    "addonid": "script.module.soupsieve",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "soupsieve",
+    "summary": "A modern CSS selector implementation for Beautiful Soup.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.soupsieve%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.4.1"
+   },
+   {
+    "addonid": "script.module.typing_extensions",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "typing_extensions",
+    "summary": "Backported and Experimental Type Hints for Python 3.7+",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.typing_extensions%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "4.7.1"
+   },
+   {
+    "addonid": "script.module.unidecode",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Unidecode",
+    "summary": "ASCII transliterations of Unicode text",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.unidecode%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.3.6"
+   },
+   {
+    "addonid": "script.module.urllib3",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "urllib3",
+    "summary": "urllib3 is a powerful, user-friendly HTTP client for Python",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.urllib3%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "2.2.3"
+   },
+   {
+    "addonid": "script.module.webencodings",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "webencodings",
+    "summary": "This is a Python implementation of the WHATWG Encoding standard.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.webencodings%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "0.5.1+matrix.2"
+   },
+   {
+    "addonid": "script.module.websocket",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "websocket-client",
+    "summary": "WebSocket client for Python with low level API options",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.websocket%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "1.6.4"
+   },
+   {
+    "addonid": "script.module.yaml",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "PyYAML",
+    "summary": "YAML parser and emitter for Python",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.yaml%2fresources%2ficon.png/",
+    "type": "xbmc.python.module",
+    "version": "6.0.1"
+   },
+   {
+    "addonid": "script.openweathermap.maps",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "OpenWeatherMap Maps",
+    "summary": "Weather maps from openweathermap.org",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.openweathermap.maps%2fresources%2ficon.png/",
+    "type": "xbmc.python.library",
+    "version": "1.0.6"
+   },
+   {
+    "addonid": "script.signde.tinyppi",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "signde PPI (avdvplus / p3i)",
+    "summary": "Displays custom player process information",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.signde.tinyppi%2ficon.jpg/",
+    "type": "xbmc.service",
+    "version": "17.2.7+5"
+   },
+   {
+    "addonid": "script.skinshortcuts",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Skin Shortcuts",
+    "summary": "",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.skinshortcuts%2fresources%2fmedia%2ficon.png/",
+    "type": "xbmc.python.library",
+    "version": "2.0.3"
+   },
+   {
+    "addonid": "script.skinvariables",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Skin Variables",
+    "summary": "Skin Variables helps skinners to construct variables and expressions for multiple containers and listitems using a template",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.skinvariables%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "2.2.4"
+   },
+   {
+    "addonid": "script.speedtester",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en"
+     },
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Speed Tester",
+    "summary": "Test your Internet bandwidth",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.speedtester%2fresources%2fmedia%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.1.3+matrix.1"
+   },
+   {
+    "addonid": "script.texturemaker",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Texture Maker",
+    "summary": "Texture Maker helps skinners build gradient based textures",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.texturemaker%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "0.2.11"
+   },
+   {
+    "addonid": "service.coreelec.settings",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "CoreELEC Configuration",
+    "summary": "CoreELEC Configuration",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fservice.coreelec.settings%2fresources%2fskins%2fDefault%2Fstorage%2Fsource-1%2Fitem.png/",
+    "type": "xbmc.python.script",
+    "version": "21.2"
+   },
+   {
+    "addonid": "service.jellyskip",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Jellyskip",
+    "summary": "Interact with Jellyfin Media Segments",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.jellyskip%2ficon.png/",
+    "type": "xbmc.service",
+    "version": "1.0.0"
+   },
+   {
+    "addonid": "service.subtitles.opensubtitles",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "OpenSubtitles.org",
+    "summary": "OpenSubtitles",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.opensubtitles%2fresources%2fmedia%2fos_logo_512x512.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "5.1.5"
+   },
+   {
+    "addonid": "service.subtitles.opensubtitles-com",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "OpenSubtitles.com",
+    "summary": "OpenSubtitles.com",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.opensubtitles-com%2fresources%2fmedia%2fos_logo_512x512_inverted.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "1.0.90"
+   },
+   {
+    "addonid": "service.subtitles.subsceneplus",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Subscene Subtitles",
+    "summary": "Subscene.com Subtitles",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.subsceneplus%2flogo.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "1.2.9"
+   },
+   {
+    "addonid": "service.upnext",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "executable"
+     }
+    ],
+    "name": "Up Next",
+    "summary": "Propose to play the next episode automatically",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.upnext%2fresources%2fmedia%2ficon.png/",
+    "type": "xbmc.python.script",
+    "version": "1.1.9+matrix.1"
+   },
+   {
+    "addonid": "skin.arctic.fuse.3",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Arctic Fuse 3",
+    "summary": "A minimal row based skin",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fskin.arctic.fuse.3%2ficon.png/",
+    "type": "xbmc.gui.skin",
+    "version": "3.3.1"
+   },
+   {
+    "addonid": "skin.arctic.fuse.mod",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Arctic Fuse Mod 2",
+    "summary": "A minimalist row based skin",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fskin.arctic.fuse.mod%2ficon.png/",
+    "type": "xbmc.gui.skin",
+    "version": "2.0.11"
+   },
+   {
+    "addonid": "skin.arctic.horizon.2",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Arctic Horizon 2",
+    "summary": "Minimal. Classic. Gradients. Widgets.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fskin.arctic.horizon.2%2ficon.png/",
+    "type": "xbmc.gui.skin",
+    "version": "0.8.30~omega"
+   },
+   {
+    "addonid": "skin.embuary-matrix",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Embuary (Matrix)",
+    "summary": "Embuary skin by Sualfred",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fskin.embuary-matrix%2fresources%2ficon.png/",
+    "type": "xbmc.gui.skin",
+    "version": "19.0.1"
+   },
+   {
+    "addonid": "skin.estuary",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Estuary",
+    "summary": "Estuary skin by phil65. (Kodi's default skin)",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fskin.estuary%2fresources%2ficon.png/",
+    "type": "xbmc.gui.skin",
+    "version": "4.0.0"
+   },
+   {
+    "addonid": "vfs.libarchive",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Archive support",
+    "summary": "Multi-format archive and compression addon",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fvfs.libarchive%2fresources%2ficon.png/",
+    "type": "kodi.vfs",
+    "version": "21.0.2+1"
+   },
+   {
+    "addonid": "visualization.goom",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Goom",
+    "summary": "Goom 2k4 Visualization",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fvisualization.goom%2fresources%2ficon.png/",
+    "type": "xbmc.player.musicviz",
+    "version": "21.0.2+1"
+   },
+   {
+    "addonid": "visualization.matrix",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Matrix",
+    "summary": "Matrix inspired visualization for Kodi.",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fvisualization.matrix%2fresources%2ficon.jpg/",
+    "type": "xbmc.player.musicviz",
+    "version": "21.0.2+1"
+   },
+   {
+    "addonid": "visualization.shadertoy",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Shadertoy",
+    "summary": "Visualizations from Shadertoy",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fvisualization.shadertoy%2fresources%2ficon.png/",
+    "type": "xbmc.player.musicviz",
+    "version": "21.0.2+1"
+   },
+   {
+    "addonid": "visualization.waveform",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Waveform",
+    "summary": "Visualisation showing 2 Waveform Graphs on the screen",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fvisualization.waveform%2fresources%2ficon.png/",
+    "type": "xbmc.player.musicviz",
+    "version": "21.0.2+1"
+   },
+   {
+    "addonid": "weather.ha",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en pl"
+     }
+    ],
+    "name": "Home Assistant Weather",
+    "summary": "Weather forecast from Home Assistant",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fweather.ha%2fresources%2ficon.png/",
+    "type": "xbmc.python.weather",
+    "version": "0.0.6.4.1"
+   },
+   {
+    "addonid": "weather.multi",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Multi Weather",
+    "summary": "Weather forecast from several providers",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fweather.multi%2fresources%2ficon.png/",
+    "type": "xbmc.python.weather",
+    "version": "1.1.6"
+   },
+   {
+    "addonid": "webinterface.default",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "CoreELEC web interface - Chorus2",
+    "summary": "Default web interface",
+    "thumbnail": "image://%2fusr%2fshare%2fkodi%2faddons%2fwebinterface.default%2ficon.png/",
+    "type": "xbmc.webinterface",
+    "version": "21.x-1.0.1"
+   }
+  ],
+  "limits": {
+   "end": 100,
+   "start": 0,
+   "total": 100
+  }
+ },
+ "error": null,
+ "elapsed_ms": 132,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

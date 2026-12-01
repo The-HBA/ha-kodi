@@ -1,0 +1,24 @@
+{
+ "method": "GUI.GetProperties",
+ "params": {
+  "properties": [
+   "currentwindow",
+   "currentcontrol",
+   "fullscreen"
+  ]
+ },
+ "result": {
+  "currentcontrol": {
+   "label": "Movies"
+  },
+  "currentwindow": {
+   "id": 10000,
+   "label": "Home"
+  },
+  "fullscreen": false
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:46:09Z",
+ "state": "stopped-addon"
+}

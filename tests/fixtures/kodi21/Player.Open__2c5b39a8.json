@@ -1,0 +1,13 @@
+{
+ "method": "Player.Open",
+ "params": {
+  "item": {
+   "file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=None"
+  }
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 17,
+ "recorded": "2026-12-01T18:45:54Z",
+ "state": "idle"
+}

@@ -1,0 +1,31 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "type": "xbmc.subtitle.module"
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "service.subtitles.opensubtitles",
+    "type": "xbmc.subtitle.module"
+   },
+   {
+    "addonid": "service.subtitles.opensubtitles-com",
+    "type": "xbmc.subtitle.module"
+   },
+   {
+    "addonid": "service.subtitles.subsceneplus",
+    "type": "xbmc.subtitle.module"
+   }
+  ],
+  "limits": {
+   "end": 3,
+   "start": 0,
+   "total": 3
+  }
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:45:21Z",
+ "state": "playing-film"
+}

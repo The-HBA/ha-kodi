@@ -1,0 +1,293 @@
+{
+ "method": "VideoLibrary.GetRecentlyAddedMovies",
+ "params": {
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 25
+  },
+  "movies": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0399%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0400/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0399%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0401/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0399%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0402/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0399%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0403/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0399%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0403/"
+    },
+    "dateadded": "2026-11-29 22:43:55",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0399&dbid=328&mode=play",
+    "label": "Arrival",
+    "lastplayed": "2026-11-30 00:59:03",
+    "movieid": 328,
+    "playcount": 1,
+    "rating": 7.638000011444092,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6992,
+    "title": "Arrival",
+    "year": 2016
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0358/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0359/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0360/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0361/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0357%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0361/"
+    },
+    "dateadded": "2026-11-29 02:53:12",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0357&dbid=327&mode=play",
+    "label": "The Odyssey",
+    "lastplayed": "2026-11-29 06:37:25",
+    "movieid": 327,
+    "playcount": 3,
+    "rating": 8.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 10606,
+    "title": "The Odyssey",
+    "year": 2026
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0404%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0405/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0404%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0405/"
+    },
+    "dateadded": "2026-09-30 11:20:36",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0404&dbid=326&mode=play",
+    "label": "Steins;Gate The Movie - Load Region of Déjà Vu (20213)",
+    "lastplayed": "",
+    "movieid": 326,
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5402,
+    "title": "Steins;Gate The Movie - Load Region of Déjà Vu (20213)",
+    "year": 2021
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0406%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0407/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0406%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0408/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0406%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0409/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0406%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0410/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0406%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0410/"
+    },
+    "dateadded": "2026-09-24 00:46:03",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0406&dbid=324&mode=play",
+    "label": "Captain America: The First Avenger",
+    "lastplayed": "",
+    "movieid": 324,
+    "playcount": 0,
+    "rating": 7.013000011444092,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7451,
+    "title": "Captain America: The First Avenger",
+    "year": 2011
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0411%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0412/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0411%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0413/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0411%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0414/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0411%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0415/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0411%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0415/"
+    },
+    "dateadded": "2026-09-24 00:46:03",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0411&dbid=323&mode=play",
+    "label": "The Avengers",
+    "lastplayed": "",
+    "movieid": 323,
+    "playcount": 0,
+    "rating": 8.07699966430664,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 8575,
+    "title": "The Avengers",
+    "year": 2012
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0418%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0419/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0418%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0420/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0418%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0421/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0418%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0422/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0418%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0422/"
+    },
+    "dateadded": "2026-09-23 23:45:02",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0418&dbid=322&mode=play",
+    "label": "Thor",
+    "lastplayed": "",
+    "movieid": 322,
+    "playcount": 0,
+    "rating": 6.771999835968018,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6888,
+    "title": "Thor",
+    "year": 2011
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0423%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0424/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0423%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0425/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0423%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0426/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0423%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0427/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0429/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0430/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0431/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0432/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0432/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0423%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0427/"
+    },
+    "dateadded": "2026-09-23 01:22:40",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0423&dbid=320&mode=play",
+    "label": "Spider-Man: Homecoming",
+    "lastplayed": "",
+    "movieid": 320,
+    "playcount": 0,
+    "rating": 7.333000183105469,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 8008,
+    "title": "Spider-Man: Homecoming",
+    "year": 2017
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0433%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0434/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0433%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0435/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0433%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0436/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0433%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0437/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0429/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0430/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0431/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0432/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0428%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0432/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0433%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0437/"
+    },
+    "dateadded": "2026-09-23 01:22:40",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0433&dbid=319&mode=play",
+    "label": "Spider-Man: Far From Home",
+    "lastplayed": "",
+    "movieid": 319,
+    "playcount": 0,
+    "rating": 7.392000198364258,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7763,
+    "title": "Spider-Man: Far From Home",
+    "year": 2019
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0438%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0439/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0438%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0440/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0438%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0441/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0438%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0442/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0443%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0444/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0443%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0445/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0443%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0446/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0443%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0447/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0443%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0447/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0438%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0442/"
+    },
+    "dateadded": "2026-09-16 22:58:18",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0438&dbid=318&mode=play",
+    "label": "John Wick: Chapter 4",
+    "lastplayed": "2026-09-22 01:53:18",
+    "movieid": 318,
+    "playcount": 3,
+    "rating": 7.711999893188477,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 10158,
+    "title": "John Wick: Chapter 4",
+    "year": 2023
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0448%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0449/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0448%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0450/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0448%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0451/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0448%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0452/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0453%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0454/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0453%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0455/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0453%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0456/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0453%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0457/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0453%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0457/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0448%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0452/"
+    },
+    "dateadded": "2026-09-15 23:17:07",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.MKV&id=item-0448&dbid=317&mode=play",
+    "label": "The Lord of the Rings: The Two Towers",
+    "lastplayed": "2026-07-14 00:47:10",
+    "movieid": 317,
+    "playcount": 2,
+    "rating": 8.428999900817871,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 14132,
+    "title": "The Lord of the Rings: The Two Towers",
+    "year": 2002
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 39,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

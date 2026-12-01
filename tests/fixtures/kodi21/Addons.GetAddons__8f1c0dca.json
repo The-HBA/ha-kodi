@@ -1,0 +1,81 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "content": "video",
+  "enabled": true,
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "plugin.video.jellyfin",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en"
+     },
+     {
+      "key": "provides",
+      "value": "video audio image"
+     }
+    ],
+    "name": "Jellyfin",
+    "summary": "",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "2.2.0+py3"
+   },
+   {
+    "addonid": "plugin.video.themoviedb.helper",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "video"
+     },
+     {
+      "key": "reuselanguageinvoker",
+      "value": "false"
+     }
+    ],
+    "name": "TMDb Helper",
+    "summary": "TMDb Helper",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "6.17.3"
+   },
+   {
+    "addonid": "script.embuary.info",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "provides",
+      "value": "video"
+     }
+    ],
+    "name": "Embuary Info",
+    "summary": "Embuary Info Script",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fscript.embuary.info%2fresources%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "2.0.8"
+   }
+  ],
+  "limits": {
+   "end": 3,
+   "start": 0,
+   "total": 3
+  }
+ },
+ "error": null,
+ "elapsed_ms": 5,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

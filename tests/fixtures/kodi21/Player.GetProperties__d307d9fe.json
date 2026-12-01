@@ -1,0 +1,16 @@
+{
+ "method": "Player.GetProperties",
+ "params": {
+  "playerid": 1,
+  "properties": [
+   "speed"
+  ]
+ },
+ "result": {
+  "speed": 0
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

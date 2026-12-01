@@ -1,0 +1,24 @@
+{
+ "method": "GUI.GetProperties",
+ "params": {
+  "properties": [
+   "currentwindow",
+   "currentcontrol",
+   "fullscreen"
+  ]
+ },
+ "result": {
+  "currentcontrol": {
+   "label": ""
+  },
+  "currentwindow": {
+   "id": 12005,
+   "label": "Fullscreen video"
+  },
+  "fullscreen": true
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:44:59Z",
+ "state": "paused-film"
+}

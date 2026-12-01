@@ -1,0 +1,377 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/?mode=browse&type=playlists&id=item-0704",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0740%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0741/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0740%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0741/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 20:43:09",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0740&server=None",
+    "filetype": "directory",
+    "label": "Private item 1",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 275,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 1",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 20:43:08",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0742&server=None",
+    "filetype": "directory",
+    "label": "Private item 2",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 2",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0743%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0744/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0743%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0744/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 20:43:09",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0743&server=None",
+    "filetype": "directory",
+    "label": "Private item 3",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 190,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 3",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0745%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0746/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0745%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0746/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-13 15:52:40",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0745&server=None",
+    "filetype": "directory",
+    "label": "Private item 4",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 230,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 4",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0747%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0748/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0747%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0748/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 20:43:13",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0747&server=None",
+    "filetype": "directory",
+    "label": "Private item 5",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1256,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 5",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+     "thumb": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-24 20:43:03",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0749&server=None",
+    "filetype": "directory",
+    "label": "Private item 6",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 6",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0750%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0751/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0750%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0751/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-11 16:58:03",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0750&server=None",
+    "filetype": "directory",
+    "label": "Private item 7",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 675,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 7",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0752%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0753/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0752%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0753/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-11 16:58:02",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0752&server=None",
+    "filetype": "directory",
+    "label": "Album 5",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 288,
+    "season": -1,
+    "showtitle": "",
+    "title": "Album 5",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0754%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0755/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0754%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0755/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-11 16:58:03",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0754&server=None",
+    "filetype": "directory",
+    "label": "Private item 8",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 168,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 8",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0756%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0757/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0756%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0757/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-13 15:52:40",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0756&server=None",
+    "filetype": "directory",
+    "label": "Private item 9",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 3405,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 9",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0758%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0759/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0758%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0759/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-11 16:58:02",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0758&server=None",
+    "filetype": "directory",
+    "label": "Private item 10",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 3074,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 10",
+    "type": "unknown",
+    "year": 2026
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0760%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0761/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0760%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0761/"
+    },
+    "artist": [],
+    "dateadded": "2026-07-11 16:58:02",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0704&mode=browse&type=playlists&folder=item-0760&server=None",
+    "filetype": "directory",
+    "label": "Private item 11",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1686,
+    "season": -1,
+    "showtitle": "",
+    "title": "Private item 11",
+    "type": "unknown",
+    "year": 2026
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 102
+  }
+ },
+ "error": null,
+ "elapsed_ms": 2838,
+ "recorded": "2026-12-01T18:47:32Z",
+ "state": "idle"
+}

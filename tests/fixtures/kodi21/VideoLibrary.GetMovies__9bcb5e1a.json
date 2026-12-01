@@ -1,0 +1,293 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 281
+  },
+  "movies": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0196/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0197/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0198/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/"
+    },
+    "dateadded": "2025-12-05 12:59:55",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0195&dbid=249&mode=play",
+    "label": "1917",
+    "lastplayed": "2026-01-02 01:21:26",
+    "movieid": 249,
+    "playcount": 6,
+    "rating": 7.986000061035156,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7139,
+    "title": "1917",
+    "year": 2019
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0318/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0319/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0320/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/"
+    },
+    "dateadded": "2025-08-24 19:49:29",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0317&dbid=1&mode=play",
+    "label": "2001: A Space Odyssey",
+    "lastplayed": "2026-10-31 13:24:16",
+    "movieid": 1,
+    "playcount": 0,
+    "rating": 8.0649995803833,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 8929,
+    "title": "2001: A Space Odyssey",
+    "year": 1968
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0322%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0323/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0322%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0324/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0322%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0325/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0322%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0326/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0322%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0326/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0322&dbid=20&mode=play",
+    "label": "A Bug's Life",
+    "lastplayed": "2024-08-23 22:03:16",
+    "movieid": 20,
+    "playcount": 5,
+    "rating": 6.9730000495910645,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5731,
+    "title": "A Bug's Life",
+    "year": 1998
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0327%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0328/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0327%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0329/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0327%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0330/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0327%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0331/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0327%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0331/"
+    },
+    "dateadded": "2025-08-24 19:49:29",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0327&dbid=156&mode=play",
+    "label": "A Minecraft Movie",
+    "lastplayed": "",
+    "movieid": 156,
+    "playcount": 0,
+    "rating": 6.39900016784668,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6054,
+    "title": "A Minecraft Movie",
+    "year": 2025
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0332%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0333/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0332%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0334/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0332%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0335/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0332%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0336/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0232/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0233/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0234/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0235/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0235/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0332%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0336/"
+    },
+    "dateadded": "2026-03-24 23:26:17",
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0332&dbid=276&mode=play",
+    "label": "A Quiet Place Part II",
+    "lastplayed": "2026-04-23 15:44:05",
+    "movieid": 276,
+    "playcount": 0,
+    "rating": 7.427999973297119,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5820,
+    "title": "A Quiet Place Part II",
+    "year": 2021
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0339/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0340/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0341/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mp4&id=item-0338&dbid=3&mode=play",
+    "label": "Aladdin",
+    "lastplayed": "2026-10-31 20:30:35",
+    "movieid": 3,
+    "playcount": 5,
+    "rating": 7.6529998779296875,
+    "resume": {
+     "position": 638.0,
+     "total": 5483.0
+    },
+    "runtime": 5483,
+    "title": "Aladdin",
+    "year": 1992
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0344/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0345/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0346/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0343&dbid=4&mode=play",
+    "label": "Alice in Wonderland",
+    "lastplayed": "2026-09-20 14:34:34",
+    "movieid": 4,
+    "playcount": 55,
+    "rating": 6.638999938964844,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6514,
+    "title": "Alice in Wonderland",
+    "year": 2010
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0349/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0351/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0348&dbid=5&mode=play",
+    "label": "Alice in Wonderland",
+    "lastplayed": "2024-09-21 23:53:56",
+    "movieid": 5,
+    "playcount": 0,
+    "rating": 7.197000026702881,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 4540,
+    "title": "Alice in Wonderland",
+    "year": 1951
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0270/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0271/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0272/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0269&dbid=6&mode=play",
+    "label": "Alice Through the Looking Glass",
+    "lastplayed": "",
+    "movieid": 6,
+    "playcount": 0,
+    "rating": 6.561999797821045,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6777,
+    "title": "Alice Through the Looking Glass",
+    "year": 2016
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0353/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0354/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0355/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0356/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0356/"
+    },
+    "dateadded": "2024-10-18 22:47:45",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0352&dbid=7&mode=play",
+    "label": "Alita: Battle Angel",
+    "lastplayed": "2026-04-01 03:21:01",
+    "movieid": 7,
+    "playcount": 3,
+    "rating": 7.199999809265137,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7317,
+    "title": "Alita: Battle Angel",
+    "year": 2019
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 33,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

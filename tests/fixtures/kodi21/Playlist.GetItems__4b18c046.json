@@ -1,0 +1,22 @@
+{
+ "method": "Playlist.GetItems",
+ "params": {
+  "playlistid": 0,
+  "properties": [
+   "title",
+   "file"
+  ]
+ },
+ "result": {
+  "items": [],
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 28,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

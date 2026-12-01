@@ -1,0 +1,401 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.themoviedb.helper/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fmovies.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_movie&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Movies",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2ftv.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_tv&tmdb_type=None",
+    "filetype": "directory",
+    "label": "TV shows",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fcast.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_person&tmdb_type=None",
+    "filetype": "directory",
+    "label": "People",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fsearch.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_multisearch&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Search",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdiscover.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_discover&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Discover",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2frandomise.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_random&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Randomised",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_tmdb&tmdb_type=None",
+    "filetype": "directory",
+    "label": "TheMovieDb",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_tmdb_v4&tmdb_type=None",
+    "filetype": "directory",
+    "label": "User",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fsync%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_sync&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Sync",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2ftrakt%2ftrakt.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_trakt&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Trakt",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2ftrakt%2ftrakt.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_trakt_discover&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Trakt Discover",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2ftvdb%2ftvdb.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_tvdb&tmdb_type=None",
+    "filetype": "directory",
+    "label": "TVDb",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Nodes",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fsettings.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_settings&tmdb_type=None",
+    "filetype": "directory",
+    "label": "Settings",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 14,
+   "start": 0,
+   "total": 14
+  }
+ },
+ "error": null,
+ "elapsed_ms": 503,
+ "recorded": "2026-12-01T18:47:33Z",
+ "state": "idle"
+}

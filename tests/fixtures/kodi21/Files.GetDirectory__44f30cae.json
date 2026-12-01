@@ -1,0 +1,117 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "library://video/jellyfinmoviesitem-0230/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ]
+ },
+ "result": {
+  "files": [
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/all.xml/",
+    "filetype": "directory",
+    "label": "Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/recent.xml/",
+    "filetype": "directory",
+    "label": "Recently Added Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/inprogress.xml/",
+    "filetype": "directory",
+    "label": "In Progress Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/unwatched.xml/",
+    "filetype": "directory",
+    "label": "Unwatched Movies",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/sets.xml/",
+    "filetype": "directory",
+    "label": "Sets",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/genres.xml/",
+    "filetype": "directory",
+    "label": "Genres",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/random.xml/",
+    "filetype": "directory",
+    "label": "Random Items",
+    "title": "",
+    "type": "unknown"
+   },
+   {
+    "art": {
+     "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/"
+    },
+    "file": "library://video/jellyfinmoviesitem-0230/recommended.xml/",
+    "filetype": "directory",
+    "label": "Recommended Items",
+    "title": "",
+    "type": "unknown"
+   }
+  ],
+  "limits": {
+   "end": 8,
+   "start": 0,
+   "total": 8
+  }
+ },
+ "error": null,
+ "elapsed_ms": 12,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

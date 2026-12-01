@@ -1,0 +1,146 @@
+{
+ "method": "Player.GetProperties",
+ "params": {
+  "playerid": 1,
+  "properties": [
+   "audiostreams",
+   "cachepercentage",
+   "canseek",
+   "currentaudiostream",
+   "currentsubtitle",
+   "currentvideostream",
+   "live",
+   "percentage",
+   "playlistid",
+   "position",
+   "repeat",
+   "shuffled",
+   "speed",
+   "subtitleenabled",
+   "subtitles",
+   "time",
+   "totaltime",
+   "type",
+   "videostreams"
+  ]
+ },
+ "result": {
+  "audiostreams": [
+   {
+    "bitrate": 0,
+    "channels": 8,
+    "codec": "truehd",
+    "index": 0,
+    "isdefault": true,
+    "isimpaired": false,
+    "isoriginal": false,
+    "language": "eng",
+    "name": "Dolby TrueHD/Atmos Audio / 7.1 / 48 kHz / 2851 kbps / 16-bit - TrueHD 7.1",
+    "samplerate": 0
+   },
+   {
+    "bitrate": 448000,
+    "channels": 6,
+    "codec": "ac3",
+    "index": 1,
+    "isdefault": false,
+    "isimpaired": false,
+    "isoriginal": false,
+    "language": "eng",
+    "name": "Compatibility Track / Dolby Digital Audio / 5.1 / 48 kHz / 448 kbps - AC3 5.1(side)",
+    "samplerate": 0
+   }
+  ],
+  "cachepercentage": 0.2863520383834839,
+  "canseek": true,
+  "currentaudiostream": {
+   "bitrate": 0,
+   "channels": 8,
+   "codec": "truehd",
+   "index": 0,
+   "isdefault": true,
+   "isimpaired": false,
+   "isoriginal": false,
+   "language": "eng",
+   "name": "Dolby TrueHD/Atmos Audio / 7.1 / 48 kHz / 2851 kbps / 16-bit - TrueHD 7.1",
+   "samplerate": 0
+  },
+  "currentsubtitle": {
+   "index": 0,
+   "isdefault": false,
+   "isforced": false,
+   "isimpaired": false,
+   "language": "eng",
+   "name": "SDH"
+  },
+  "currentvideostream": {
+   "codec": "hevc",
+   "height": 2160,
+   "index": 0,
+   "language": "zxx",
+   "name": "MPEG-H HEVC Video / 58999 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020",
+   "width": 3840
+  },
+  "live": false,
+  "percentage": 0.14938534796237946,
+  "playlistid": 1,
+  "position": 0,
+  "repeat": "off",
+  "shuffled": false,
+  "speed": 1,
+  "subtitleenabled": false,
+  "subtitles": [
+   {
+    "index": 0,
+    "isdefault": false,
+    "isforced": false,
+    "isimpaired": false,
+    "language": "eng",
+    "name": "SDH"
+   },
+   {
+    "index": 1,
+    "isdefault": false,
+    "isforced": false,
+    "isimpaired": false,
+    "language": "fre",
+    "name": ""
+   },
+   {
+    "index": 2,
+    "isdefault": false,
+    "isforced": false,
+    "isimpaired": false,
+    "language": "spa",
+    "name": "Latin American"
+   }
+  ],
+  "time": {
+   "hours": 0,
+   "milliseconds": 809,
+   "minutes": 0,
+   "seconds": 9
+  },
+  "totaltime": {
+   "hours": 1,
+   "milliseconds": 240,
+   "minutes": 49,
+   "seconds": 26
+  },
+  "type": "video",
+  "videostreams": [
+   {
+    "codec": "hevc",
+    "height": 2160,
+    "index": 0,
+    "language": "zxx",
+    "name": "MPEG-H HEVC Video / 58999 kbps / 2160p / 23.976 fps / 16:9 / Main 10 @ Level 5.1 @ High / 10 bits / HDR10 / BT.2020",
+    "width": 3840
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:44:57Z",
+ "state": "playing-film"
+}

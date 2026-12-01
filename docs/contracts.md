@@ -133,7 +133,7 @@ Searches Kodi's database (every library item, whichever add-on synced it) by tit
 }
 ```
 
-- Match: Kodi filter operator `contains`, case-insensitive, on these fields: `movie`, `tvshow`, `musicvideo`, `album`, `song`: `title`; `artist`: `artist`; `episode`: `title` OR `tvshow` (an `or` filter, so episodes also match their show's title). Field names are confirmed against `JSONRPC.Introspect` in the capture (see "Open points").
+- Match: Kodi filter operator `contains`, case-insensitive, on these fields: `movie`, `tvshow`, `musicvideo`, `song`: `title`; `album`: `album` (Kodi refuses `title` for albums); `artist`: `artist`; `episode`: `title` OR `tvshow` (an `or` filter, so episodes also match their show's title). Field names confirmed on the owner's box on 2026-12-01 (see "Open points").
 - Order inside a kind: titles starting with the query first, then by title.
 - `results` and `totals` contain every requested kind, empty when nothing matched.
 - Searching inside an add-on that is not synced to the library goes through the add-on's own search folder and the keyboard (see `subscribe`); this command does not call add-ons.
@@ -481,7 +481,7 @@ A `MediaItem` gives its own ref: `kind` and `id` when `id` is not null, else `fi
 | `playable` | bool | `play` accepts it |
 | `browsable` | bool | `browse` accepts its `path` |
 | `path` | string or null | folder to `browse` (for `tvshow`, `season`, `artist`, `album`, `set`, `genre`, `folder`, `addon`); for library kinds `videodb://tvshows/titles/<id>/`, `videodb://tvshows/titles/<id>/<season>/`, `videodb://movies/sets/<id>/`, `musicdb://artists/<id>/`, `musicdb://albums/<id>/` |
-| `file` | string or null | what Kodi plays |
+| `file` | string or null | what Kodi plays; null for a library item whose file is an `http://` or `https://` address (a synced song can point straight at the media server, with its address and token), which plays by `kind` + `id` instead |
 | `source` | string | `library`, `files`, or the add-on id the entry came from (`plugin.video.jellyfin`) |
 | `show`, `season`, `episode` | string, int, int | episodes and seasons |
 | `artist`, `album` | string | songs, albums, music videos |
@@ -619,14 +619,14 @@ When `state` is `off` or `idle`, every other field is null, 0, false or an empty
 
 Recorded answers of a real Kodi box, used by the tests and the simulator.
 
-- A recording is a folder `<date>-<box>/` with `introspect.json` (the answer of `JSONRPC.Introspect`), `notes.md` (what was playing, which add-ons, what was done) and one file per call: `<Method.Name>__<hash>.json`, where `<hash>` is the first 8 hex digits of the SHA-256 of the canonical JSON of `params` (sorted keys, no spaces).
+- A recording is a folder `<date>-<box>/` with `introspect.json` (the answer of `JSONRPC.Introspect`), `notes.md` (what was playing, which add-ons, what was done) and one file per call: `<Method.Name>__<hash>.json`, where `<hash>` is the first 8 hex digits of the SHA-256 of the canonical JSON of `params` (sorted keys, no spaces). When the same call was recorded in more than one state, the first file keeps this name and the others add the state: `<Method.Name>__<hash>__<state>.json`.
 - One call file:
 
 ```json
-{"method": "Player.GetProperties", "params": {"playerid": 1, "properties": ["speed"]}, "result": {"speed": 1}, "error": null, "elapsed_ms": 18, "recorded": "2026-12-01T21:04:05+03:00", "state": "playing"}
+{"method": "Player.GetProperties", "params": {"playerid": 1, "properties": ["speed"]}, "result": {"speed": 1}, "error": null, "elapsed_ms": 18, "recorded": "2026-12-01T18:04:05Z", "state": "playing"}
 ```
 
-  `state` names the box's situation during the call (`idle`, `playing`, `paused`, ...), so one method can have answers for several situations.
+  Fixtures record `recorded` in UTC (raw captures may keep local time). `state` names the box's situation during the call (`idle`, `playing`, `paused`, ...), so one method can have answers for several situations.
 - Raw recordings hold private data and stay out of this repository. `tools/sanitize_capture.py` turns them into `tests/fixtures/kodi21/`: it replaces IP addresses, host names, server ids, user names, Jellyfin item ids and personal titles (family videos, home folders) with stable placeholders (`192.0.2.10`, `server-1`, `user-1`, `item-0001`, `Family video 1`). `--check <folder>` fails when anything private is left.
 - The simulator (`tools/kodi_sim/`) answers from these fixtures over HTTP JSON-RPC with basic auth on `127.0.0.1`, keeps a small player state (open, play, pause, seek, streams, queue, stop), records every write for the tests to read, serves `/image/`, and can send websocket notifications, including `Input.OnInputRequested`.
 
@@ -652,7 +652,7 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 
 ### Device
 
-One device per Kodi box: identifier `("kodi_remote", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, from Kodi's setting `services.deviceuuid`; the config entry's unique id is the same uuid.
+One device per Kodi box: identifier `("kodi_remote", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, `mac-<address>` from `XBMC.GetInfoLabels ["Network.MacAddress"]` (lower case, no separators; Kodi does not expose `services.deviceuuid` over JSON-RPC, see "Open points"); the config entry's unique id is the same value. A zeroconf discovery whose host and port match a manual entry updates that entry instead of adding a second one.
 
 ### Entities
 
@@ -756,10 +756,25 @@ Codes used in C1 error messages and as translation keys of action errors. Home A
 
 ## Open points for the capture (P1.S2)
 
-Checked on the owner's box before the simulator is built; answers update this file:
+Checked on the owner's box (Kodi 21.2, JSON-RPC 13.5) on 2026-12-01; the recording behind these answers is `tests/fixtures/kodi21/`.
+
 - `Settings.GetSettingValue services.deviceuuid` is readable (manual setup uuid).
+  - **No.** Kodi answers error -32602 "Invalid params", and the setting is not in `Settings.GetSettings` at level `expert`. The C5 manual setup needs another source for `<uuid>`. `XBMC.GetInfoLabels ["Network.MacAddress"]` does answer; zeroconf was not recorded.
 - `Files.GetDirectory` with `videodb://movies/titles/`, `musicdb://` and `library://video/` returns `id` and `type` for library items.
+  - **Yes for items, no for menu folders.** `videodb://` movies, TV shows and episodes, and `musicdb://` artists, albums and songs, carry `id` and `type`. Season and movie set folders carry `id` but `type` `unknown`. The folders of `musicdb://` itself, `library://video/` and library nodes have neither; a node's `all.xml/` lists items with `id` and `type`. The `file` of a synced show is an add-on folder (`plugin://...`), so folder paths are built from `id`. The `file` of a synced song can be an `http://` address of the media server.
 - `XBMC.GetInfoBooleans ["Player.Caching"]` while a film starts (the `buffering` state).
+  - **True, but briefly.** About 0.3 to 0.4 s, and only after the player is already active (film: 2.3 s after the active player appeared, 4.3 s after `Player.Open`; add-on video: 0.2 s after it, 1.8 s after `Player.Open`). Before that, `Player.HasMedia` can be true while `Player.GetActivePlayers` is still empty, for about 1 s. Polling at 1 s will usually miss `buffering` at a start.
 - The title of the open keyboard while polling (window 10103).
+  - `XBMC.GetInfoLabels ["Control.GetLabel(311)"]` gives the heading (recorded: `Title`) while `GUI.GetProperties` shows window 10103 "Virtual keyboard". `Control.GetLabel(312)` was empty with nothing typed; whether it gives typed text is not known. The keyboard was opened from the videos window's filter dialog (window 10152).
 - The search filter field names per kind (`title`, `artist`, `tvshow`) for `VideoLibrary.Get*` and `AudioLibrary.Get*`.
+  - `movie`, `tvshow`, `musicvideo`, `song`: `title`. `artist`: `artist`. `episode`: an `or` of `title` and `tvshow` works. `album`: the field is **`album`**; `title` is refused with error -32602. This replaces `title` for albums in the C1 `kodi_remote/search` match rule.
 - The parameters of `Player.SetAudioDelay` and `Player.SetViewMode` (the survey proved only that `GetAudioDelay` and `GetViewMode` take no `playerid`).
+  - From `JSONRPC.Introspect` (not called on the box): `Player.SetAudioDelay {"playerid": int, "offset": seconds | "increment" | "decrement"}`, offset a multiple of 0.025 within -10 to 10. `Player.SetViewMode {"viewmode": name}` with no `playerid`; the names are the nine in C1, or an object with `zoom`, `pixelratio`, `verticalshift`, `nonlinearstretch`. `Player.GetAudioDelay` answers `{"offset"}`; `Player.GetViewMode` answers `{"viewmode", "zoom", "pixelratio", "verticalshift", "nonlinearstretch"}`.
+
+Also seen in the recording:
+
+- While nothing plays, `VideoPlayer.*` info labels can still hold the last film's values: `tech` must follow the player state, not the labels.
+- Some info labels answer `Busy` the first time (`System.OSVersionInfo`).
+- A subtitle add-on may answer error -32602 instead of an empty list, and another may not answer within 15 s.
+- An add-on item that plays has `type` `unknown` and no `id` in `Player.GetItem`.
+- Fixture file names: when the same method and params were recorded in more than one state, the first has the plain C3 name and the others add `__<state>` (`<Method.Name>__<hash>__<state>.json`).

@@ -1,0 +1,206 @@
+{
+ "method": "AudioLibrary.GetAlbums",
+ "params": {
+  "properties": [
+   "title",
+   "artist",
+   "year",
+   "art",
+   "playcount",
+   "rating",
+   "dateadded"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "albums": [
+   {
+    "albumid": 106,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 30",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Album 30",
+    "year": 0
+   },
+   {
+    "albumid": 107,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 31",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 31",
+    "year": 0
+   },
+   {
+    "albumid": 108,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 32",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 32",
+    "year": 0
+   },
+   {
+    "albumid": 110,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 33",
+    "playcount": 3,
+    "rating": 0.0,
+    "title": "Album 33",
+    "year": 0
+   },
+   {
+    "albumid": 111,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0509%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0510/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 34",
+    "playcount": 5,
+    "rating": 0.0,
+    "title": "Album 34",
+    "year": 0
+   },
+   {
+    "albumid": 112,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 35",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 35",
+    "year": 0
+   },
+   {
+    "albumid": 113,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 36",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 36",
+    "year": 0
+   },
+   {
+    "albumid": 115,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0512/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0511%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0513/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0514%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0515/"
+    },
+    "artist": [
+     "Artist 19",
+     "Artist 20",
+     "Artist 21",
+     "Artist 22",
+     "Artist 23",
+     "Artist 24",
+     "Artist 25",
+     "Artist 26",
+     "Artist 27",
+     "Artist 28",
+     "Artist 29",
+     "Artist 30",
+     "Artist 31",
+     "Artist 32",
+     "Artist 33",
+     "Artist 34",
+     "Artist 35",
+     "Artist 36",
+     "Artist 37",
+     "Artist 38",
+     "Artist 39",
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:00",
+    "label": "Album 37",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 37",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 540
+  }
+ },
+ "error": null,
+ "elapsed_ms": 30,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

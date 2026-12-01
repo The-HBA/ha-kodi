@@ -1,0 +1,22 @@
+{
+ "method": "Addons.GetAddonDetails",
+ "params": {
+  "addonid": "script.xbmcbackup",
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": null,
+ "error": {
+  "code": -32602,
+  "message": "Invalid params."
+ },
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

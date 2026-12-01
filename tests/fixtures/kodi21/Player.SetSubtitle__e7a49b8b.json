@@ -1,0 +1,13 @@
+{
+ "method": "Player.SetSubtitle",
+ "params": {
+  "playerid": 1,
+  "subtitle": 0,
+  "enable": true
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 3,
+ "recorded": "2026-12-01T18:45:17Z",
+ "state": "playing-film"
+}

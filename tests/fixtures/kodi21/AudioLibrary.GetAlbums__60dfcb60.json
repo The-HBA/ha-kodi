@@ -1,0 +1,228 @@
+{
+ "method": "AudioLibrary.GetAlbums",
+ "params": {
+  "filter": {
+   "field": "album",
+   "operator": "contains",
+   "value": "the"
+  },
+  "properties": [
+   "title",
+   "artist",
+   "year",
+   "art",
+   "playcount",
+   "rating",
+   "dateadded"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "albums": [
+   {
+    "albumid": 584,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0004/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0005%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0006/"
+    },
+    "artist": [
+     "Artist 1"
+    ],
+    "dateadded": "2026-02-10 00:01:33",
+    "label": "Album 2",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 2",
+    "year": 1986
+   },
+   {
+    "albumid": 562,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0004/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0007%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0008/"
+    },
+    "artist": [
+     "Artist 1"
+    ],
+    "dateadded": "2026-02-10 00:01:34",
+    "label": "Album 3",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 3",
+    "year": 1986
+   },
+   {
+    "albumid": 596,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0004/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0002/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0001%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0003/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0009%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0010/"
+    },
+    "artist": [
+     "Artist 1"
+    ],
+    "dateadded": "2026-02-10 00:01:33",
+    "label": "Album 4",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 4",
+    "year": 1997
+   },
+   {
+    "albumid": 647,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0011%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0012/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0011%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0013/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0011%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0014/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0011%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0012/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0011%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0013/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0015%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0016/"
+    },
+    "artist": [
+     "Artist 2"
+    ],
+    "dateadded": "2026-07-11 19:58:02",
+    "label": "Album 5",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 5",
+    "year": 2021
+   },
+   {
+    "albumid": 316,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0017%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0018/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0017%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0019/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0017%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0020/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0017%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0018/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0017%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0019/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0021%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0022/"
+    },
+    "artist": [
+     "Artist 3"
+    ],
+    "dateadded": "2026-03-24 23:43:09",
+    "label": "Album 6",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 6",
+    "year": 2016
+   },
+   {
+    "albumid": 411,
+    "art": {
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0023%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0024/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0025%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0026/"
+    },
+    "artist": [
+     "Artist 4"
+    ],
+    "dateadded": "2026-03-24 23:43:12",
+    "label": "Album 7",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 7",
+    "year": 2021
+   },
+   {
+    "albumid": 230,
+    "art": {
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0027%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0028/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0027%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0029/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0027%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0028/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0030%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0031/"
+    },
+    "artist": [
+     "Artist 5"
+    ],
+    "dateadded": "2026-03-24 23:43:08",
+    "label": "Album 8",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 8",
+    "year": 2024
+   },
+   {
+    "albumid": 127,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0032%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0033/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0032%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0034/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0032%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0035/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0032%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0033/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0032%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0034/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0036%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0037/"
+    },
+    "artist": [
+     "Artist 6"
+    ],
+    "dateadded": "2026-03-24 23:43:05",
+    "label": "Album 9",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 9",
+    "year": 2021
+   },
+   {
+    "albumid": 643,
+    "art": {
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0038%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0039/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0038%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0040/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0038%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0039/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0041%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0042/"
+    },
+    "artist": [
+     "Artist 7"
+    ],
+    "dateadded": "2026-04-16 14:51:51",
+    "label": "Album 10",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 10",
+    "year": 2020
+   },
+   {
+    "albumid": 393,
+    "art": {
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0023%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0024/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0043%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0044/"
+    },
+    "artist": [
+     "Artist 4"
+    ],
+    "dateadded": "2026-03-24 23:43:12",
+    "label": "Album 11",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 11",
+    "year": 2024
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 75
+  }
+ },
+ "error": null,
+ "elapsed_ms": 20,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

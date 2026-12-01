@@ -1,0 +1,58 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "type": "xbmc.subtitle.module",
+  "enabled": true,
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "service.subtitles.opensubtitles",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "OpenSubtitles.org",
+    "summary": "OpenSubtitles",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.opensubtitles%2fresources%2fmedia%2fos_logo_512x512.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "5.1.5"
+   },
+   {
+    "addonid": "service.subtitles.opensubtitles-com",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "OpenSubtitles.com",
+    "summary": "OpenSubtitles.com",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.opensubtitles-com%2fresources%2fmedia%2fos_logo_512x512_inverted.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "1.0.90"
+   },
+   {
+    "addonid": "service.subtitles.subsceneplus",
+    "enabled": true,
+    "extrainfo": [],
+    "name": "Subscene Subtitles",
+    "summary": "Subscene.com Subtitles",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fservice.subtitles.subsceneplus%2flogo.png/",
+    "type": "xbmc.subtitle.module",
+    "version": "1.2.9"
+   }
+  ],
+  "limits": {
+   "end": 3,
+   "start": 0,
+   "total": 3
+  }
+ },
+ "error": null,
+ "elapsed_ms": 3,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

@@ -1,0 +1,30 @@
+{
+ "method": "AudioLibrary.GetSongs",
+ "params": {
+  "properties": [
+   "title",
+   "artist",
+   "album",
+   "duration",
+   "art",
+   "playcount",
+   "file",
+   "track"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 3348
+  }
+ },
+ "error": null,
+ "elapsed_ms": 19,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

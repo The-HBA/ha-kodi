@@ -1,0 +1,377 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/?id=item-0699&mode=browse&type=homevideos&folder=item-0699&server=None",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0628%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0629/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0628%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0629/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 1",
+    "lastplayed": "2026-12-01 18:05:41",
+    "playcount": 5,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 47.666667
+    },
+    "runtime": 47,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 1",
+    "type": "unknown",
+    "year": 2021
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0718%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0719/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0718%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0719/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0718&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 2",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 279.296
+    },
+    "runtime": 279,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 2",
+    "type": "unknown",
+    "year": 2007
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0720%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0721/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0720%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0721/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0720&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 3",
+    "lastplayed": "2026-04-09 22:56:09",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 5436.173,
+     "total": 11506.230567
+    },
+    "runtime": 11506,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 3",
+    "type": "unknown",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0722%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0723/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0722%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0723/"
+    },
+    "artist": [],
+    "dateadded": "2025-11-30 20:48:19",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0699&mode=browse&type=homevideos&folder=item-0722&server=None",
+    "filetype": "directory",
+    "label": "Family video 4",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 4",
+    "type": "unknown",
+    "year": 2025
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0724%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0725/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0724%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0725/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0724&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 5",
+    "lastplayed": "2026-08-13 19:57:23",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 12823.654,
+     "total": 15851.413333
+    },
+    "runtime": 15851,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 5",
+    "type": "unknown",
+    "year": 2000
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0726%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0727/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0726%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0727/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0726&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 6",
+    "lastplayed": "2026-05-01 20:00:39",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 25679.893333
+    },
+    "runtime": 25679,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 6",
+    "type": "unknown",
+    "year": 1998
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0728%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0729/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0728%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0729/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0728&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 7",
+    "lastplayed": "2025-01-17 00:42:25",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 2833.0,
+     "total": 28665.6
+    },
+    "runtime": 28665,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 7",
+    "type": "unknown",
+    "year": 1999
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0730%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0731/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0730%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0731/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0730&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 8",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 15626.538667
+    },
+    "runtime": 15626,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 8",
+    "type": "unknown",
+    "year": 2014
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0732%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0733/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0732%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0733/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0732&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 9",
+    "lastplayed": "2025-04-01 23:00:39",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 3378.966667
+    },
+    "runtime": 3378,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 9",
+    "type": "unknown",
+    "year": 2022
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0734%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0735/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0734%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0735/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0734&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 10",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 3014.166667
+    },
+    "runtime": 3014,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 10",
+    "type": "unknown",
+    "year": 2000
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0736%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0737/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0736%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0737/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0736&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 11",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 3881.041667
+    },
+    "runtime": 3881,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 11",
+    "type": "unknown",
+    "year": 2007
+   },
+   {
+    "album": "",
+    "art": {
+     "fanart": "image://%20/",
+     "icon": "image://DefaultVideo.png/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0738%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0739/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0738%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0739/"
+    },
+    "artist": [],
+    "dateadded": "2024-09-28 12:51:32",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0738&mode=play&server=None",
+    "filetype": "file",
+    "label": "Family video 12",
+    "lastplayed": "2026-08-13 19:50:26",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 351.51,
+     "total": 1578.56
+    },
+    "runtime": 1578,
+    "season": -1,
+    "showtitle": "",
+    "title": "Family video 12",
+    "type": "unknown",
+    "year": 2007
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 22
+  }
+ },
+ "error": null,
+ "elapsed_ms": 1976,
+ "recorded": "2026-12-01T18:47:25Z",
+ "state": "idle"
+}

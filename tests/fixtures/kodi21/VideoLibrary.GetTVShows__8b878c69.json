@@ -1,0 +1,178 @@
+{
+ "method": "VideoLibrary.GetTVShows",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "the"
+  },
+  "properties": [
+   "title",
+   "year",
+   "rating",
+   "art",
+   "playcount",
+   "episode",
+   "watchedepisodes",
+   "season"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 7,
+   "start": 0,
+   "total": 7
+  },
+  "tvshows": [
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0459/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0461/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0458%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0460/"
+    },
+    "episode": 73,
+    "label": "Avatar: The Last Airbender",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 4,
+    "title": "Avatar: The Last Airbender",
+    "tvshowid": 2,
+    "watchedepisodes": 55,
+    "year": 2005
+   },
+   {
+    "art": {
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0169/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0168%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0170/"
+    },
+    "episode": 72,
+    "label": "The Beloved (ﷺ)",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 2,
+    "title": "The Beloved (ﷺ)",
+    "tvshowid": 13,
+    "watchedepisodes": 12,
+    "year": 2025
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0175/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0176/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0177/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0178/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0179/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0174%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0179/"
+    },
+    "episode": 279,
+    "label": "The Big Bang Theory",
+    "playcount": 0,
+    "rating": 8.0,
+    "season": 12,
+    "title": "The Big Bang Theory",
+    "tvshowid": 18,
+    "watchedepisodes": 32,
+    "year": 2007
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0130/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0131/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0132/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0129%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0133/"
+    },
+    "episode": 52,
+    "label": "Courage the Cowardly Dog",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 4,
+    "title": "Courage the Cowardly Dog",
+    "tvshowid": 5,
+    "watchedepisodes": 3,
+    "year": 1999
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0463/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0464/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0465/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0466/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0467/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0462%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0467/"
+    },
+    "episode": 182,
+    "label": "The Flash (2014)",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 9,
+    "title": "The Flash (2014)",
+    "tvshowid": 6,
+    "watchedepisodes": 8,
+    "year": 2014
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0469/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0470/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0471/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0472/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0473/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0468%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0473/"
+    },
+    "episode": 57,
+    "label": "The Legend of Korra",
+    "playcount": 0,
+    "rating": 0.0,
+    "season": 6,
+    "title": "The Legend of Korra",
+    "tvshowid": 9,
+    "watchedepisodes": 19,
+    "year": 2012
+   },
+   {
+    "art": {
+     "banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0144/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0145/",
+     "icon": "image://DefaultFolder.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0146/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0143%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0147/"
+    },
+    "episode": 185,
+    "label": "The Office (US)",
+    "playcount": 0,
+    "rating": 8.5,
+    "season": 9,
+    "title": "The Office (US)",
+    "tvshowid": 10,
+    "watchedepisodes": 183,
+    "year": 2005
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 44,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

@@ -1,0 +1,47 @@
+{
+ "method": "Addons.GetAddons",
+ "params": {
+  "content": "image",
+  "enabled": true,
+  "properties": [
+   "name",
+   "version",
+   "enabled",
+   "summary",
+   "thumbnail",
+   "extrainfo"
+  ]
+ },
+ "result": {
+  "addons": [
+   {
+    "addonid": "plugin.video.jellyfin",
+    "enabled": true,
+    "extrainfo": [
+     {
+      "key": "language",
+      "value": "en"
+     },
+     {
+      "key": "provides",
+      "value": "video audio image"
+     }
+    ],
+    "name": "Jellyfin",
+    "summary": "",
+    "thumbnail": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.jellyfin%2fresources%2ficon.png/",
+    "type": "xbmc.python.pluginsource",
+    "version": "2.2.0+py3"
+   }
+  ],
+  "limits": {
+   "end": 1,
+   "start": 0,
+   "total": 1
+  }
+ },
+ "error": null,
+ "elapsed_ms": 4,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

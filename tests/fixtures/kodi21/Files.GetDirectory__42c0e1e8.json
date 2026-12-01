@@ -1,0 +1,425 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.jellyfin/?id=item-0474&mode=browse&type=episodes&folder=item-0600&server=None",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2025-11-10 17:01:49",
+    "episode": 49,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0602&mode=play&server=None",
+    "filetype": "file",
+    "label": "―Special Omnibus― 7th Night ～Footsteps of the End～",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 0,
+    "showtitle": "Attack on Titan",
+    "title": "―Special Omnibus― 7th Night ～Footsteps of the End～",
+    "type": "episode",
+    "year": 2023
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2025-11-10 17:01:49",
+    "episode": 50,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0603&mode=play&server=None",
+    "filetype": "file",
+    "label": "Attack on Titan: THE LAST ATTACK",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 0,
+    "showtitle": "Attack on Titan",
+    "title": "Attack on Titan: THE LAST ATTACK",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2025-11-10 17:01:49",
+    "episode": 51,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0604&mode=play&server=None",
+    "filetype": "file",
+    "label": "Attack on Titan The Final Season SPECIAL EVENT 2022",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": 0,
+    "showtitle": "Attack on Titan",
+    "title": "Attack on Titan The Final Season SPECIAL EVENT 2022",
+    "type": "episode",
+    "year": 2022
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0605%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0606/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 1,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0605&mode=play&server=None",
+    "filetype": "file",
+    "label": "The Other Side of the Sea",
+    "lastplayed": "2025-06-24 12:27:40",
+    "playcount": 2,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "The Other Side of the Sea",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0607%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0608/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 2,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0607&mode=play&server=None",
+    "filetype": "file",
+    "label": "Midnight Train",
+    "lastplayed": "2025-06-27 00:07:59",
+    "playcount": 3,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Midnight Train",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0609%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0610/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 3,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0609&mode=play&server=None",
+    "filetype": "file",
+    "label": "The Door of Hope",
+    "lastplayed": "2025-07-02 03:13:50",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "The Door of Hope",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0611%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0612/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 4,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0611&mode=play&server=None",
+    "filetype": "file",
+    "label": "From One Hand to Another",
+    "lastplayed": "2025-07-02 23:04:18",
+    "playcount": 4,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "From One Hand to Another",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0613%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0614/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 5,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0613&mode=play&server=None",
+    "filetype": "file",
+    "label": "Declaration of War",
+    "lastplayed": "2025-07-03 18:17:45",
+    "playcount": 1,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Declaration of War",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0615%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0616/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 6,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0615&mode=play&server=None",
+    "filetype": "file",
+    "label": "The War Hammer Titan",
+    "lastplayed": "2025-07-05 00:16:20",
+    "playcount": 2,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1436.935
+    },
+    "runtime": 1436,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "The War Hammer Titan",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0617%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0618/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 7,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0617&mode=play&server=None",
+    "filetype": "file",
+    "label": "Assault",
+    "lastplayed": "2025-07-10 00:09:13",
+    "playcount": 2,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Assault",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0619%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0620/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 8,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0619&mode=play&server=None",
+    "filetype": "file",
+    "label": "Assassin's Bullet",
+    "lastplayed": "2025-07-10 00:23:32",
+    "playcount": 4,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1437.024
+    },
+    "runtime": 1437,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Assassin's Bullet",
+    "type": "episode",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0477/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0621%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0622/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0475/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0474%2fImages%2fThumb%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [],
+    "dateadded": "2024-11-15 16:20:46",
+    "episode": 9,
+    "file": "plugin://plugin.video.jellyfin/?id=item-0621&mode=play&server=None",
+    "filetype": "file",
+    "label": "Brave Volunteers",
+    "lastplayed": "2025-07-12 11:25:12",
+    "playcount": 4,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 1436.992
+    },
+    "runtime": 1436,
+    "season": 4,
+    "showtitle": "Attack on Titan",
+    "title": "Brave Volunteers",
+    "type": "episode",
+    "year": 2024
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 33
+  }
+ },
+ "error": null,
+ "elapsed_ms": 1448,
+ "recorded": "2026-12-01T18:43:34Z",
+ "state": "idle"
+}

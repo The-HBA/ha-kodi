@@ -1,0 +1,21 @@
+{
+ "method": "XBMC.GetInfoLabels",
+ "params": {
+  "labels": [
+   "System.FriendlyName",
+   "System.BuildVersion",
+   "System.OSVersionInfo",
+   "System.ScreenResolution"
+  ]
+ },
+ "result": {
+  "System.BuildVersion": "21.2 (21.2.0) Git:6a53643cc41723a81104acb7ad796d4035627a3a",
+  "System.FriendlyName": "Kodi (kodi-box)",
+  "System.OSVersionInfo": "Busy",
+  "System.ScreenResolution": "1920x1080 @ 60.00 Hz - Full screen"
+ },
+ "error": null,
+ "elapsed_ms": 19,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

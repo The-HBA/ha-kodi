@@ -1,0 +1,21 @@
+{
+ "method": "XBMC.GetInfoBooleans",
+ "params": {
+  "booleans": [
+   "Player.Caching",
+   "Player.Playing",
+   "Player.Paused",
+   "Player.HasMedia"
+  ]
+ },
+ "result": {
+  "Player.Caching": false,
+  "Player.HasMedia": true,
+  "Player.Paused": false,
+  "Player.Playing": true
+ },
+ "error": null,
+ "elapsed_ms": 0,
+ "recorded": "2026-12-01T18:45:56Z",
+ "state": "started-addon"
+}

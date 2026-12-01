@@ -1,0 +1,9 @@
+{
+ "method": "Player.GetActivePlayers",
+ "params": {},
+ "result": [],
+ "error": null,
+ "elapsed_ms": 21,
+ "recorded": "2026-12-01T18:46:09Z",
+ "state": "stopped-addon"
+}

@@ -1,0 +1,40 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "media"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category provides access to the windows for source management and library management facilities",
+    "id": "library",
+    "label": "Library"
+   },
+   {
+    "help": "This category contains the settings for how media lists are displayed.",
+    "id": "filelists",
+    "label": "General"
+   },
+   {
+    "help": "This category contains the settings for how information for videos is collected, stored, shown, and navigated",
+    "id": "video",
+    "label": "Videos"
+   },
+   {
+    "help": "This category contains the settings for how information for music is collected, stored, shown, and navigated",
+    "id": "music",
+    "label": "Music"
+   },
+   {
+    "help": "This category contains the settings for how information for pictures is shown and navigated",
+    "id": "pictures",
+    "label": "Pictures"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

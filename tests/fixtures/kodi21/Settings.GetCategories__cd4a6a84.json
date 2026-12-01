@@ -1,0 +1,55 @@
+{
+ "method": "Settings.GetCategories",
+ "params": {
+  "level": "expert",
+  "section": "services"
+ },
+ "result": {
+  "categories": [
+   {
+    "help": "This category contains the settings used for all services.",
+    "id": "general",
+    "label": "General"
+   },
+   {
+    "help": "This category contains the settings for how the web server service and the application control service is handled.",
+    "id": "control",
+    "label": "Control"
+   },
+   {
+    "help": "This category contains the settings for how the UPnP service is handled. UPnP is also called DLNA on most consumer electronics.",
+    "id": "upnp",
+    "label": "UPnP / DLNA"
+   },
+   {
+    "help": "This category contains the settings for how the AirPlay service is handled.",
+    "id": "airplay",
+    "label": "AirPlay"
+   },
+   {
+    "help": "This category contains the settings for how the SMB client (Samba) service is handled.",
+    "id": "smb",
+    "label": "SMB client"
+   },
+   {
+    "help": "This category contains the settings for how the NFS client is handled.",
+    "id": "nfs",
+    "label": "NFS Client"
+   },
+   {
+    "help": "This category contains settings that configure caching of local and network files, and internet streams.",
+    "id": "filecache",
+    "label": "Caching"
+   },
+   {
+    "help": "This category contains the settings for how the weather service is handled.",
+    "id": "weather",
+    "label": "Weather"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

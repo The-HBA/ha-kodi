@@ -1,0 +1,24 @@
+{
+ "method": "GUI.GetProperties",
+ "params": {
+  "properties": [
+   "currentwindow",
+   "currentcontrol",
+   "fullscreen"
+  ]
+ },
+ "result": {
+  "currentcontrol": {
+   "label": ""
+  },
+  "currentwindow": {
+   "id": 10103,
+   "label": "Virtual keyboard"
+  },
+  "fullscreen": false
+ },
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:44:32Z",
+ "state": "keyboard"
+}

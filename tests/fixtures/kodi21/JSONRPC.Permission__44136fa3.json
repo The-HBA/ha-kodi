@@ -1,0 +1,23 @@
+{
+ "method": "JSONRPC.Permission",
+ "params": {},
+ "result": {
+  "ControlGUI": true,
+  "ControlNotify": true,
+  "ControlPVR": true,
+  "ControlPlayback": true,
+  "ControlPower": true,
+  "ControlSystem": true,
+  "ExecuteAddon": true,
+  "ManageAddon": true,
+  "Navigate": true,
+  "ReadData": true,
+  "RemoveData": true,
+  "UpdateData": true,
+  "WriteFile": true
+ },
+ "error": null,
+ "elapsed_ms": 8,
+ "recorded": "2026-12-01T18:43:29Z",
+ "state": "idle"
+}

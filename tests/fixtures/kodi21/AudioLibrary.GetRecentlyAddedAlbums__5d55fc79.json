@@ -1,0 +1,194 @@
+{
+ "method": "AudioLibrary.GetRecentlyAddedAlbums",
+ "params": {
+  "properties": [
+   "title",
+   "artist",
+   "year",
+   "art",
+   "playcount",
+   "rating",
+   "dateadded"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "albums": [
+   {
+    "albumid": 734,
+    "art": {
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0057%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0058/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0057%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0059/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0057%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0060/",
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0061%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0062/"
+    },
+    "artist": [
+     "Artist 15"
+    ],
+    "dateadded": "2026-09-30 23:32:46",
+    "label": "Album 12",
+    "playcount": 11,
+    "rating": 0.0,
+    "title": "Album 12",
+    "year": 2022
+   },
+   {
+    "albumid": 702,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0063%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0064/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 13",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 13",
+    "year": 2012
+   },
+   {
+    "albumid": 701,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0065%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0066/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 14",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 14",
+    "year": 2013
+   },
+   {
+    "albumid": 700,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0067%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0068/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 15",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 15",
+    "year": 2022
+   },
+   {
+    "albumid": 699,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0069%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0070/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 16",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 16",
+    "year": 2021
+   },
+   {
+    "albumid": 698,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0071%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0072/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 17",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 17",
+    "year": 2019
+   },
+   {
+    "albumid": 697,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0073%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0074/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 18",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 18",
+    "year": 2021
+   },
+   {
+    "albumid": 696,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0075%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0076/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 19",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 19",
+    "year": 2012
+   },
+   {
+    "albumid": 695,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0077%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0078/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 20",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Album 20",
+    "year": 2014
+   },
+   {
+    "albumid": 694,
+    "art": {
+     "icon": "image://DefaultAlbumCover.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0079%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0080/"
+    },
+    "artist": [
+     "Artist 16"
+    ],
+    "dateadded": "2026-07-13 18:52:40",
+    "label": "Album 21",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Album 21",
+    "year": 2021
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 25
+  }
+ },
+ "error": null,
+ "elapsed_ms": 24,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

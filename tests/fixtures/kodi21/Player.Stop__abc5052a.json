@@ -1,0 +1,11 @@
+{
+ "method": "Player.Stop",
+ "params": {
+  "playerid": 1
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 2,
+ "recorded": "2026-12-01T18:45:45Z",
+ "state": "playing-film"
+}

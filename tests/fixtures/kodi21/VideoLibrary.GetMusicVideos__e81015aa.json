@@ -1,0 +1,41 @@
+{
+ "method": "VideoLibrary.GetMusicVideos",
+ "params": {
+  "filter": {
+   "field": "title",
+   "operator": "contains",
+   "value": "zzqxj-no-match"
+  },
+  "properties": [
+   "title",
+   "artist",
+   "album",
+   "year",
+   "runtime",
+   "art",
+   "resume",
+   "playcount",
+   "file"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  },
+  "musicvideos": []
+ },
+ "error": null,
+ "elapsed_ms": 7,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

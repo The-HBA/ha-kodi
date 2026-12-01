@@ -1,0 +1,12 @@
+{
+ "method": "Player.SetAudioStream",
+ "params": {
+  "playerid": 1,
+  "stream": 1
+ },
+ "result": "OK",
+ "error": null,
+ "elapsed_ms": 62,
+ "recorded": "2026-12-01T18:45:07Z",
+ "state": "playing-film"
+}

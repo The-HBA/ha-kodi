@@ -1,0 +1,135 @@
+{
+ "method": "VideoLibrary.GetMovies",
+ "params": {
+  "filter": {
+   "field": "inprogress",
+   "operator": "true",
+   "value": ""
+  },
+  "properties": [
+   "title",
+   "year",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 4,
+   "start": 0,
+   "total": 4
+  },
+  "movies": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0339/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0340/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0341/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mp4&id=item-0338&dbid=3&mode=play",
+    "label": "Aladdin",
+    "lastplayed": "2026-10-31 20:30:35",
+    "movieid": 3,
+    "playcount": 5,
+    "rating": 7.6529998779296875,
+    "resume": {
+     "position": 638.0,
+     "total": 5483.0
+    },
+    "runtime": 5483,
+    "title": "Aladdin",
+    "year": 1992
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0362%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0363/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0362%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0364/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0362%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0365/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0362%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0366/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0362%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0366/"
+    },
+    "dateadded": "2025-08-24 19:52:41",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0362&dbid=64&mode=play",
+    "label": "Flow",
+    "lastplayed": "2026-04-09 15:57:55",
+    "movieid": 64,
+    "playcount": 0,
+    "rating": 8.156999588012695,
+    "resume": {
+     "position": 2690.0,
+     "total": 5122.0
+    },
+    "runtime": 5122,
+    "title": "Flow",
+    "year": 2024
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0367%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0368/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0367%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0369/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0367%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0370/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0367%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0371/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0367%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0371/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0367&dbid=83&mode=play",
+    "label": "Hercules",
+    "lastplayed": "2026-11-30 03:27:59",
+    "movieid": 83,
+    "playcount": 0,
+    "rating": 7.506999969482422,
+    "resume": {
+     "position": 1141.0,
+     "total": 5608.0
+    },
+    "runtime": 5608,
+    "title": "Hercules",
+    "year": 1997
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0372%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0373/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0372%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0374/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0372%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0375/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0372%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0376/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0372%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0376/"
+    },
+    "dateadded": "2024-10-06 00:54:20",
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0372&dbid=173&mode=play",
+    "label": "Peter Pan",
+    "lastplayed": "2026-11-30 05:47:51",
+    "movieid": 173,
+    "playcount": 0,
+    "rating": 7.218999862670898,
+    "resume": {
+     "position": 3825.0,
+     "total": 4658.0
+    },
+    "runtime": 4658,
+    "title": "Peter Pan",
+    "year": 1953
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 30,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

@@ -1,0 +1,17 @@
+{
+ "method": "XBMC.GetInfoBooleans",
+ "params": {
+  "booleans": [
+   "Window.IsActive(virtualkeyboard)",
+   "Window.IsVisible(10103)"
+  ]
+ },
+ "result": {
+  "Window.IsActive(virtualkeyboard)": true,
+  "Window.IsVisible(10103)": true
+ },
+ "error": null,
+ "elapsed_ms": 16,
+ "recorded": "2026-12-01T18:44:32Z",
+ "state": "keyboard"
+}

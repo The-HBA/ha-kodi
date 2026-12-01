@@ -1,0 +1,30 @@
+{
+ "method": "Playlist.GetItems",
+ "params": {
+  "playlistid": 1,
+  "properties": [
+   "title",
+   "file"
+  ]
+ },
+ "result": {
+  "items": [
+   {
+    "file": "plugin://plugin.video.jellyfin/item-0337/?filename=item.mkv&id=item-0623&dbid=268&mode=play",
+    "id": 268,
+    "label": "Five Nights at Freddy's",
+    "title": "Five Nights at Freddy's",
+    "type": "movie"
+   }
+  ],
+  "limits": {
+   "end": 1,
+   "start": 0,
+   "total": 1
+  }
+ },
+ "error": null,
+ "elapsed_ms": 51,
+ "recorded": "2026-12-01T18:44:57Z",
+ "state": "playing-film"
+}

@@ -1,0 +1,353 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "plugin://plugin.video.themoviedb.helper/?info=dir_movie&tmdb_type=None",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fsearch.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=dir_search&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Search",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fpopular.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Popular",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2ftoprated.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=top_rated&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Top Rated",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fupcoming.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=upcoming&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Upcoming",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fupcoming.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=trending_day&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Trending Today",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fupcoming.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Trending This Week",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fintheatres.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=now_playing&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "In Theatres",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fgenre.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=genres&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Genres",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fairing.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=watch_providers&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Providers",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=revenue_movies&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Highest Revenue",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Most Voted",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   },
+   {
+    "album": "",
+    "art": {
+     "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+     "landscape": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2ffanart.jpg/"
+    },
+    "artist": [],
+    "dateadded": "",
+    "episode": -1,
+    "file": "plugin://plugin.video.themoviedb.helper/?info=all_studios&tmdb_type=movie",
+    "filetype": "directory",
+    "label": "Studios",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "",
+    "type": "unknown",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 40
+  }
+ },
+ "error": null,
+ "elapsed_ms": 489,
+ "recorded": "2026-12-01T18:47:33Z",
+ "state": "idle"
+}

@@ -1,0 +1,32 @@
+{
+ "method": "VideoLibrary.GetMusicVideos",
+ "params": {
+  "properties": [
+   "title",
+   "artist",
+   "album",
+   "year",
+   "runtime",
+   "art",
+   "resume",
+   "playcount",
+   "file"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  },
+  "musicvideos": []
+ },
+ "error": null,
+ "elapsed_ms": 19,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

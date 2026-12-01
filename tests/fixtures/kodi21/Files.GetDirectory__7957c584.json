@@ -1,0 +1,36 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://movies/no-such-folder/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": null,
+ "error": {
+  "code": -32602,
+  "message": "Invalid params."
+ },
+ "elapsed_ms": 3,
+ "recorded": "2026-12-01T18:47:43Z",
+ "state": "idle"
+}

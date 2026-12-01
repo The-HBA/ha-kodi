@@ -1,0 +1,413 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "musicdb://songs/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0647/stream.wav?static=true",
+    "filetype": "file",
+    "id": 713,
+    "label": "Song 9",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Song 9",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0648/stream.wav?static=true",
+    "filetype": "file",
+    "id": 714,
+    "label": "Song 10",
+    "lastplayed": "2025-02-18 17:10:34",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Song 10",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0649/stream.wav?static=true",
+    "filetype": "file",
+    "id": 715,
+    "label": "Song 11",
+    "lastplayed": "2025-02-21 22:16:13",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Song 11",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0650/stream.wav?static=true",
+    "filetype": "file",
+    "id": 716,
+    "label": "Song 12",
+    "lastplayed": "2025-02-21 22:19:44",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Song 12",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0651/stream.wav?static=true",
+    "filetype": "file",
+    "id": 717,
+    "label": "Song 13",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "title": "Song 13",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0652/stream.wav?static=true",
+    "filetype": "file",
+    "id": 718,
+    "label": "Song 14",
+    "lastplayed": "2025-02-21 22:21:05",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Song 14",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0653/stream.wav?static=true",
+    "filetype": "file",
+    "id": 719,
+    "label": "Song 15",
+    "lastplayed": "2025-03-31 03:31:27",
+    "playcount": 5,
+    "rating": 0.0,
+    "title": "Song 15",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0654/stream.wav?static=true",
+    "filetype": "file",
+    "id": 720,
+    "label": "Song 16",
+    "lastplayed": "2025-02-18 17:10:30",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Song 16",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0655/stream.wav?static=true",
+    "filetype": "file",
+    "id": 721,
+    "label": "Song 17",
+    "lastplayed": "2025-02-21 22:24:44",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Song 17",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 32",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0646%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0656/stream.wav?static=true",
+    "filetype": "file",
+    "id": 722,
+    "label": "Song 18",
+    "lastplayed": "2025-02-21 22:25:50",
+    "playcount": 1,
+    "rating": 0.0,
+    "title": "Song 18",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 35",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0657%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0658/stream.wav?static=true",
+    "filetype": "file",
+    "id": 723,
+    "label": "Song 19",
+    "lastplayed": "2025-06-07 22:45:20",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Song 19",
+    "type": "song",
+    "year": 0
+   },
+   {
+    "album": "Album 35",
+    "art": {
+     "album.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "album.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "albumartist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "albumartist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "artist.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "artist.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "artist.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0052/",
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0050/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0049%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0051/",
+     "icon": "image://DefaultAudio.png/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0657%2fImages%2fPrimary%2f0%3fFormat%3doriginal/"
+    },
+    "artist": [
+     "Artist 12"
+    ],
+    "dateadded": "2026-01-06 21:23:01",
+    "file": "http://192.0.2.10:8000/Audio/item-0659/stream.wav?static=true",
+    "filetype": "file",
+    "id": 724,
+    "label": "Song 20",
+    "lastplayed": "2026-11-13 22:22:14",
+    "playcount": 2,
+    "rating": 0.0,
+    "title": "Song 20",
+    "type": "song",
+    "year": 0
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 3232
+  }
+ },
+ "error": null,
+ "elapsed_ms": 307,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

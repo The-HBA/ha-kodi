@@ -1,0 +1,39 @@
+{
+ "method": "VideoLibrary.GetSeasonDetails",
+ "params": {
+  "seasonid": 97,
+  "properties": [
+   "season",
+   "showtitle",
+   "episode",
+   "watchedepisodes",
+   "art",
+   "tvshowid"
+  ]
+ },
+ "result": {
+  "seasondetails": {
+   "art": {
+    "icon": "image://DefaultFolder.png/",
+    "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0588%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0589/",
+    "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0588%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0589/",
+    "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0483/",
+    "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0484/",
+    "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0485/",
+    "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0486/",
+    "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/",
+    "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0482%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0487/"
+   },
+   "episode": 9,
+   "label": "Season 1",
+   "season": 1,
+   "seasonid": 97,
+   "showtitle": "Arcane",
+   "tvshowid": 12
+  }
+ },
+ "error": null,
+ "elapsed_ms": 40,
+ "recorded": "2026-12-01T18:43:31Z",
+ "state": "idle"
+}

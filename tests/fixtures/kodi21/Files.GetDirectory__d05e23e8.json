@@ -1,0 +1,386 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "videodb://movies/sets/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/1/?setid=1",
+    "filetype": "directory",
+    "id": 1,
+    "label": "Alice in Wonderland Collection",
+    "lastplayed": "2026-09-20 14:34:34",
+    "playcount": 0,
+    "rating": 6.600500106811523,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice in Wonderland Collection",
+    "type": "unknown",
+    "year": 2016
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/2/?setid=2",
+    "filetype": "directory",
+    "id": 2,
+    "label": "Alvin and the Chipmunks Collection",
+    "lastplayed": "2024-10-06 15:22:16",
+    "playcount": 0,
+    "rating": 5.789999961853027,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alvin and the Chipmunks Collection",
+    "type": "unknown",
+    "year": 2015
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0247/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0248/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0249/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-05 16:36:56",
+    "episode": -1,
+    "file": "videodb://movies/sets/3/?setid=3",
+    "filetype": "directory",
+    "id": 3,
+    "label": "Avatar Collection",
+    "lastplayed": "2026-03-07 02:35:02",
+    "playcount": 14,
+    "rating": 7.605500221252441,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Avatar Collection",
+    "type": "unknown",
+    "year": 2022
+   },
+   {
+    "album": "",
+    "art": {
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0416%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0417/"
+    },
+    "artist": [],
+    "dateadded": "2026-09-24 00:46:03",
+    "episode": -1,
+    "file": "videodb://movies/sets/4/?setid=4",
+    "filetype": "directory",
+    "id": 4,
+    "label": "The Avengers Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 7.673999786376953,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Avengers Collection",
+    "type": "unknown",
+    "year": 2015
+   },
+   {
+    "album": "",
+    "art": {},
+    "artist": [],
+    "dateadded": "2025-04-18 15:46:13",
+    "episode": -1,
+    "file": "videodb://movies/sets/6/?setid=6",
+    "filetype": "directory",
+    "id": 6,
+    "label": "Back to the Future Collection",
+    "lastplayed": "2024-11-09 14:19:22",
+    "playcount": 21,
+    "rating": 7.853333950042725,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Back to the Future Collection",
+    "type": "unknown",
+    "year": 1990
+   },
+   {
+    "album": "",
+    "art": {
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0639%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0640/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0639%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0640/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/7/?setid=7",
+    "filetype": "directory",
+    "id": 7,
+    "label": "The Boss Baby Collection",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.9105000495910645,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Boss Baby Collection",
+    "type": "unknown",
+    "year": 2021
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0642/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0643/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0644/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0645/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0641%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0645/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/9/?setid=9",
+    "filetype": "directory",
+    "id": 9,
+    "label": "The Dark Knight Collection",
+    "lastplayed": "2024-08-22 01:27:24",
+    "playcount": 3,
+    "rating": 7.998666286468506,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Dark Knight Collection",
+    "type": "unknown",
+    "year": 2012
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0253/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0254/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/"
+    },
+    "artist": [],
+    "dateadded": "2025-08-24 19:49:29",
+    "episode": -1,
+    "file": "videodb://movies/sets/10/?setid=10",
+    "filetype": "directory",
+    "id": 10,
+    "label": "Despicable Me Collection",
+    "lastplayed": "2025-09-16 17:52:37",
+    "playcount": 0,
+    "rating": 6.915999889373779,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Despicable Me Collection",
+    "type": "unknown",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0256/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0257/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0258/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-15 20:29:21",
+    "episode": -1,
+    "file": "videodb://movies/sets/11/?setid=11",
+    "filetype": "directory",
+    "id": 11,
+    "label": "Divergent Collection",
+    "lastplayed": "2025-06-01 01:35:01",
+    "playcount": 0,
+    "rating": 6.4730000495910645,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Divergent Collection",
+    "type": "unknown",
+    "year": 2016
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0261/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0261/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/"
+    },
+    "artist": [],
+    "dateadded": "2026-03-09 16:56:10",
+    "episode": -1,
+    "file": "videodb://movies/sets/12/?setid=12",
+    "filetype": "directory",
+    "id": 12,
+    "label": "Dune Collection",
+    "lastplayed": "2026-03-19 03:57:12",
+    "playcount": 18,
+    "rating": 7.956500053405762,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Dune Collection",
+    "type": "unknown",
+    "year": 2024
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0264/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0265/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0264/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0266/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0266/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/14/?setid=14",
+    "filetype": "directory",
+    "id": 14,
+    "label": "Fantastic Beasts Collection",
+    "lastplayed": "2025-08-31 14:48:08",
+    "playcount": 6,
+    "rating": 6.946333408355713,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Fantastic Beasts Collection",
+    "type": "unknown",
+    "year": 2022
+   },
+   {
+    "album": "",
+    "art": {
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0267%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0268/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0267%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0268/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "videodb://movies/sets/15/?setid=15",
+    "filetype": "directory",
+    "id": 15,
+    "label": "Frozen Collection",
+    "lastplayed": "2024-07-14 00:04:34",
+    "playcount": 0,
+    "rating": 7.251500129699707,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 0,
+    "season": -1,
+    "showtitle": "",
+    "title": "Frozen Collection",
+    "type": "unknown",
+    "year": 2019
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 54
+  }
+ },
+ "error": null,
+ "elapsed_ms": 80,
+ "recorded": "2026-12-01T18:47:14Z",
+ "state": "idle"
+}

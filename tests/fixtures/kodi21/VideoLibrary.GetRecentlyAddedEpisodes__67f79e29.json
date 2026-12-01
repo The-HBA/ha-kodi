@@ -1,0 +1,358 @@
+{
+ "method": "VideoLibrary.GetRecentlyAddedEpisodes",
+ "params": {
+  "properties": [
+   "title",
+   "showtitle",
+   "season",
+   "episode",
+   "runtime",
+   "rating",
+   "art",
+   "resume",
+   "playcount",
+   "file",
+   "tvshowid",
+   "dateadded",
+   "lastplayed",
+   "firstaired"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "episodes": [
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0379%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0380/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": -1,
+    "episodeid": 2784,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0379&dbid=2784&mode=play",
+    "firstaired": "",
+    "label": "Steins;Gate - Creditless OP",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 95,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "Steins;Gate - Creditless OP",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0381%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0382/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": -1,
+    "episodeid": 2783,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0381&dbid=2783&mode=play",
+    "firstaired": "",
+    "label": "Steins;Gate - Creditless ED",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 92,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "Steins;Gate - Creditless ED",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0383%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0384/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 4,
+    "episodeid": 2782,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0383&dbid=2782&mode=play",
+    "firstaired": "2014-11-04",
+    "label": "S04. The Sagacious Wisdom of Cognitive Computing: Fashion Chapter",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 266,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "The Sagacious Wisdom of Cognitive Computing: Fashion Chapter",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0385%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0386/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": -1,
+    "episodeid": 2781,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0385&dbid=2781&mode=play",
+    "firstaired": "",
+    "label": "Steins;Gate - 23 β - Open the Missing Link",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 0.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1422,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "Steins;Gate - 23 β - Open the Missing Link",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0387%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0388/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 3,
+    "episodeid": 2780,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0387&dbid=2780&mode=play",
+    "firstaired": "2014-10-21",
+    "label": "S03. The Sagacious Wisdom of Cognitive Computing: Navigation Chapter",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 5.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 234,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "The Sagacious Wisdom of Cognitive Computing: Navigation Chapter",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0389%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0390/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 2,
+    "episodeid": 2779,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0389&dbid=2779&mode=play",
+    "firstaired": "2014-10-14",
+    "label": "S02. The Sagacious Wisdom of Cognitive Computing: Cooking Chapter",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 5.0,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 197,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "The Sagacious Wisdom of Cognitive Computing: Cooking Chapter",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0377%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0378/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0391%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0392/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 1,
+    "episodeid": 2778,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0391&dbid=2778&mode=play",
+    "firstaired": "2012-02-22",
+    "label": "S01. Egoistic Poriomania",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.800000190734863,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 231,
+    "season": 0,
+    "showtitle": "Steins;Gate",
+    "title": "Egoistic Poriomania",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0393%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0394/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 6,
+    "episodeid": 2777,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0393&dbid=2777&mode=play",
+    "firstaired": "2011-05-11",
+    "label": "1x06. Butterfly Effect's Divergence",
+    "lastplayed": "2026-10-06 22:58:53",
+    "playcount": 1,
+    "rating": 7.099999904632568,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1436,
+    "season": 1,
+    "showtitle": "Steins;Gate",
+    "title": "Butterfly Effect's Divergence",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0395%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0396/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 9,
+    "episodeid": 2776,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0395&dbid=2776&mode=play",
+    "firstaired": "2011-06-01",
+    "label": "1x09. Chaos Theory Homeostasis II",
+    "lastplayed": "2026-10-09 20:36:53",
+    "playcount": 4,
+    "rating": 7.400000095367432,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1436,
+    "season": 1,
+    "showtitle": "Steins;Gate",
+    "title": "Chaos Theory Homeostasis II",
+    "tvshowid": 20
+   },
+   {
+    "art": {
+     "icon": "image://DefaultVideo.png/",
+     "season.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "season.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0185%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0186/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0397%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0398/",
+     "tvshow.banner": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBanner%2f0%3fFormat%3doriginal%26Tag%3ditem-0190/",
+     "tvshow.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0191/",
+     "tvshow.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0192/",
+     "tvshow.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0193/",
+     "tvshow.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/",
+     "tvshow.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0189%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0194/"
+    },
+    "dateadded": "2026-09-30 11:20:34",
+    "episode": 8,
+    "episodeid": 2775,
+    "file": "plugin://plugin.video.jellyfin/item-0171/item-0189/?filename=item.mkv&id=item-0397&dbid=2775&mode=play",
+    "firstaired": "2011-05-25",
+    "label": "1x08. Chaos Theory Homeostasis I",
+    "lastplayed": "2026-10-07 00:03:43",
+    "playcount": 2,
+    "rating": 7.099999904632568,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 1437,
+    "season": 1,
+    "showtitle": "Steins;Gate",
+    "title": "Chaos Theory Homeostasis I",
+    "tvshowid": 20
+   }
+  ],
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 25
+  }
+ },
+ "error": null,
+ "elapsed_ms": 61,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

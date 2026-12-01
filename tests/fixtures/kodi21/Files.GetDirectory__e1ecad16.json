@@ -1,0 +1,443 @@
+{
+ "method": "Files.GetDirectory",
+ "params": {
+  "directory": "library://video/jellyfinmoviesitem-0230/all.xml/",
+  "media": "files",
+  "properties": [
+   "title",
+   "art",
+   "year",
+   "runtime",
+   "rating",
+   "resume",
+   "playcount",
+   "file",
+   "showtitle",
+   "season",
+   "episode",
+   "artist",
+   "album",
+   "dateadded",
+   "lastplayed"
+  ],
+  "limits": {
+   "start": 0,
+   "end": 12
+  }
+ },
+ "result": {
+  "files": [
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0196/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0197/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0198/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0195%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0199/"
+    },
+    "artist": [],
+    "dateadded": "2025-12-05 12:59:55",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0195&dbid=249&mode=play",
+    "filetype": "file",
+    "id": 249,
+    "label": "1917",
+    "lastplayed": "2026-01-02 01:21:26",
+    "playcount": 6,
+    "rating": 7.986000061035156,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7139,
+    "season": -1,
+    "showtitle": "",
+    "title": "1917",
+    "type": "movie",
+    "year": 2019
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0318/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0319/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0320/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0317%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0321/"
+    },
+    "artist": [],
+    "dateadded": "2025-08-24 19:49:29",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0317&dbid=1&mode=play",
+    "filetype": "file",
+    "id": 1,
+    "label": "2001: A Space Odyssey",
+    "lastplayed": "2026-10-31 13:24:16",
+    "playcount": 0,
+    "rating": 8.0649995803833,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 8929,
+    "season": -1,
+    "showtitle": "",
+    "title": "2001: A Space Odyssey",
+    "type": "movie",
+    "year": 1968
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0630%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0631/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0630%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0632/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0630%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0633/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0630%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0632/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0630%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0632/"
+    },
+    "artist": [],
+    "dateadded": "2025-04-07 17:49:26",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0630&dbid=2&mode=play",
+    "filetype": "file",
+    "id": 2,
+    "label": "The Adventures of Tintin",
+    "lastplayed": "2026-10-31 20:08:20",
+    "playcount": 27,
+    "rating": 6.8979997634887695,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6411,
+    "season": -1,
+    "showtitle": "",
+    "title": "The Adventures of Tintin",
+    "type": "movie",
+    "year": 2011
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0339/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0340/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0341/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0338%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0342/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mp4&id=item-0338&dbid=3&mode=play",
+    "filetype": "file",
+    "id": 3,
+    "label": "Aladdin",
+    "lastplayed": "2026-10-31 20:30:35",
+    "playcount": 5,
+    "rating": 7.6529998779296875,
+    "resume": {
+     "position": 638.0,
+     "total": 5483.0
+    },
+    "runtime": 5483,
+    "season": -1,
+    "showtitle": "",
+    "title": "Aladdin",
+    "type": "movie",
+    "year": 1992
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0344/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0345/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0346/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0343%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0347/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0343&dbid=4&mode=play",
+    "filetype": "file",
+    "id": 4,
+    "label": "Alice in Wonderland",
+    "lastplayed": "2026-09-20 14:34:34",
+    "playcount": 55,
+    "rating": 6.638999938964844,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6514,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice in Wonderland",
+    "type": "movie",
+    "year": 2010
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0349/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0351/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0348%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0350/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0348&dbid=5&mode=play",
+    "filetype": "file",
+    "id": 5,
+    "label": "Alice in Wonderland",
+    "lastplayed": "2024-09-21 23:53:56",
+    "playcount": 0,
+    "rating": 7.197000026702881,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 4540,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice in Wonderland",
+    "type": "movie",
+    "year": 1951
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0270/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0271/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0272/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0269%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0273/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0269&dbid=6&mode=play",
+    "filetype": "file",
+    "id": 6,
+    "label": "Alice Through the Looking Glass",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.561999797821045,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 6777,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alice Through the Looking Glass",
+    "type": "movie",
+    "year": 2016
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0353/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0354/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0355/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0356/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0352%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0356/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-18 22:47:45",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0352&dbid=7&mode=play",
+    "filetype": "file",
+    "id": 7,
+    "label": "Alita: Battle Angel",
+    "lastplayed": "2026-04-01 03:21:01",
+    "playcount": 3,
+    "rating": 7.199999809265137,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7317,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alita: Battle Angel",
+    "type": "movie",
+    "year": 2019
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0634%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0635/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0634%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0636/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0634%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0637/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0634%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0638/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0256/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0257/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0258/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0634%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0638/"
+    },
+    "artist": [],
+    "dateadded": "2025-05-15 20:29:21",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0634&dbid=8&mode=play",
+    "filetype": "file",
+    "id": 8,
+    "label": "Allegiant",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.104000091552734,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 7233,
+    "season": -1,
+    "showtitle": "",
+    "title": "Allegiant",
+    "type": "movie",
+    "year": 2016
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0275/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0276/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0277/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0278/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0274%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0278/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0274&dbid=9&mode=play",
+    "filetype": "file",
+    "id": 9,
+    "label": "Alvin and the Chipmunks",
+    "lastplayed": "2024-08-10 03:37:32",
+    "playcount": 2,
+    "rating": 5.809999942779541,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5481,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alvin and the Chipmunks",
+    "type": "movie",
+    "year": 2007
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0280/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0281/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0282/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0283/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0279%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0283/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0279&dbid=10&mode=play",
+    "filetype": "file",
+    "id": 10,
+    "label": "Alvin and the Chipmunks: Chipwrecked",
+    "lastplayed": "2024-10-06 15:22:16",
+    "playcount": 0,
+    "rating": 5.701000213623047,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5237,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alvin and the Chipmunks: Chipwrecked",
+    "type": "movie",
+    "year": 2011
+   },
+   {
+    "album": "",
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0285/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0286/",
+     "icon": "image://DefaultVideo.png/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0287/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0288/",
+     "set.clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "set.fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "set.landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "set.poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "set.thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0284%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0288/"
+    },
+    "artist": [],
+    "dateadded": "2024-10-06 00:54:20",
+    "episode": -1,
+    "file": "plugin://plugin.video.jellyfin/item-0230/?filename=item.mkv&id=item-0284&dbid=11&mode=play",
+    "filetype": "file",
+    "id": 11,
+    "label": "Alvin and the Chipmunks: The Road Chip",
+    "lastplayed": "",
+    "playcount": 0,
+    "rating": 6.0269999504089355,
+    "resume": {
+     "position": 0.0,
+     "total": 0.0
+    },
+    "runtime": 5536,
+    "season": -1,
+    "showtitle": "",
+    "title": "Alvin and the Chipmunks: The Road Chip",
+    "type": "movie",
+    "year": 2015
+   }
+  ],
+  "limits": {
+   "end": 12,
+   "start": 0,
+   "total": 262
+  }
+ },
+ "error": null,
+ "elapsed_ms": 104,
+ "recorded": "2026-12-01T18:47:15Z",
+ "state": "idle"
+}

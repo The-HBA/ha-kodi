@@ -1,0 +1,38 @@
+{
+ "method": "AudioLibrary.GetAlbums",
+ "params": {
+  "filter": {
+   "field": "album",
+   "operator": "contains",
+   "value": "zzqxj-no-match"
+  },
+  "properties": [
+   "title",
+   "artist",
+   "year",
+   "art",
+   "playcount",
+   "rating",
+   "dateadded"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 0,
+   "start": 0,
+   "total": 0
+  }
+ },
+ "error": null,
+ "elapsed_ms": 11,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}

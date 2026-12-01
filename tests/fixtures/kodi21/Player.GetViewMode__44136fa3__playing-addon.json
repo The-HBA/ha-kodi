@@ -1,0 +1,15 @@
+{
+ "method": "Player.GetViewMode",
+ "params": {},
+ "result": {
+  "nonlinearstretch": false,
+  "pixelratio": 1.0,
+  "verticalshift": 0.0,
+  "viewmode": "normal",
+  "zoom": 1.0
+ },
+ "error": null,
+ "elapsed_ms": 1,
+ "recorded": "2026-12-01T18:46:05Z",
+ "state": "playing-addon"
+}

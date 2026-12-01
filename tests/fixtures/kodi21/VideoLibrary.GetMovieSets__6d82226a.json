@@ -1,0 +1,141 @@
+{
+ "method": "VideoLibrary.GetMovieSets",
+ "params": {
+  "properties": [
+   "title",
+   "art"
+  ],
+  "sort": {
+   "method": "title",
+   "order": "ascending"
+  },
+  "limits": {
+   "start": 0,
+   "end": 10
+  }
+ },
+ "result": {
+  "limits": {
+   "end": 10,
+   "start": 0,
+   "total": 56
+  },
+  "sets": [
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0232/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0233/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0234/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0235/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0231%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0235/"
+    },
+    "label": "A Quiet Place Collection",
+    "setid": 61,
+    "title": "A Quiet Place Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0237/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0238/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0239/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0236%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0240/"
+    },
+    "label": "Alice in Wonderland Collection",
+    "setid": 1,
+    "title": "Alice in Wonderland Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0242/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0243/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0244/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0241%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0245/"
+    },
+    "label": "Alvin and the Chipmunks Collection",
+    "setid": 2,
+    "title": "Alvin and the Chipmunks Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0247/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0248/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0249/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0246%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0250/"
+    },
+    "label": "Avatar Collection",
+    "setid": 3,
+    "title": "Avatar Collection"
+   },
+   {
+    "art": {},
+    "label": "Back to the Future Collection",
+    "setid": 6,
+    "title": "Back to the Future Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0253/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0254/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0251%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0252/"
+    },
+    "label": "Despicable Me Collection",
+    "setid": 10,
+    "title": "Despicable Me Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0256/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0257/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0258/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0255%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0259/"
+    },
+    "label": "Divergent Collection",
+    "setid": 11,
+    "title": "Divergent Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0261/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0261/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0260%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0262/"
+    },
+    "label": "Dune Collection",
+    "setid": 12,
+    "title": "Dune Collection"
+   },
+   {
+    "art": {
+     "clearlogo": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fLogo%2f0%3fFormat%3doriginal%26Tag%3ditem-0264/",
+     "fanart": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fBackdrop%2f0%3fFormat%3doriginal%26Tag%3ditem-0265/",
+     "landscape": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fThumb%2f0%3fFormat%3doriginal%26Tag%3ditem-0264/",
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0266/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0263%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0266/"
+    },
+    "label": "Fantastic Beasts Collection",
+    "setid": 14,
+    "title": "Fantastic Beasts Collection"
+   },
+   {
+    "art": {
+     "poster": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0267%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0268/",
+     "thumb": "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-0267%2fImages%2fPrimary%2f0%3fFormat%3doriginal%26Tag%3ditem-0268/"
+    },
+    "label": "Frozen Collection",
+    "setid": 15,
+    "title": "Frozen Collection"
+   }
+  ]
+ },
+ "error": null,
+ "elapsed_ms": 64,
+ "recorded": "2026-12-01T18:43:30Z",
+ "state": "idle"
+}
