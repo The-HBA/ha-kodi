@@ -168,7 +168,7 @@ Lists one folder, paged. The integration fetches the whole folder from Kodi once
 
 - `parent`: the path one level up, or null at a top level.
 - Errors: `not_found` for an unknown `kodi_remote://` path or a folder Kodi reports missing; `unauthorized` for `special://` and file-system paths from a non-administrator; `kodi_error` when Kodi refuses the path; `timeout` after 30 s for a `plugin://` folder, 10 s otherwise.
-- `total`: number of items after the filter, before paging.
+- `total`: number of items after the filter, before paging. Folders are read up to 5000 items; when Kodi reports more, the answer adds the optional `kodi_total` (Kodi's own count).
 - `items`: folders and playable entries, all as `MediaItem` (C2). A folder has `browsable: true` and a `path`; a playable entry has `playable: true` and, when it is not a library item, a `file`.
 - Library folders (`videodb://`, `musicdb://`, `library://`) return library items with their database `id`, so `item`, `play` with resume and `watched` work on them.
 - Entries that only run an add-on action (Jellyfin's "Add server", "Settings", "Reset database", ...) are returned with `kind: "action"`, `browsable: false`, `playable: false`, so a card can hide them.
@@ -340,7 +340,7 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 {"subtitle": 42, "path": "/storage/.kodi/userdata/addon_data/service.subtitles.opensubtitles-com/temp/TempSubtitle.123.arabic.srt"}
 ```
 
-- `download` must start with `plugin://<id>/` of an installed subtitle add-on, else `invalid_format`.
+- `download` must start with `plugin://<id>/` of an installed subtitle add-on, else `invalid_format`, and must be a `download` value that an earlier `subtitles/search` on this box returned (the last 2000 are remembered), else `invalid_format`.
 - The integration calls `Files.GetDirectory(download)`, takes the one file it returns (its path as the add-on gives it, passed on unchanged), loads it with `Player.AddSubtitle`, switches to it and switches subtitles on. `subtitle` is its new index.
 - Answers `no_player` when no video plays, `download_failed` when the add-on returns no file.
 
