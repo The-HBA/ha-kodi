@@ -100,6 +100,8 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
             always_update=False,
         )
         self.auth_failed = False
+        #: Device model and Kodi version, read once at setup (`entity.fetch_details`).
+        self.details: dict[str, str | None] = {}
         self._subscribers = 0
         self._push: KodiPush | None = None
         self._push_up = False

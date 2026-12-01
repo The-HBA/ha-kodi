@@ -80,5 +80,220 @@
         }
       }
     }
+  },
+  "entity": {
+    "media_player": {
+      "player": {
+        "name": "Player"
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Remote"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "turn_on": "{entity_name} was requested to turn on",
+      "turn_off": "{entity_name} was requested to turn off"
+    }
+  },
+  "exceptions": {
+    "invalid_format": {
+      "message": "Not valid: {message}"
+    },
+    "not_found": {
+      "message": "Not found: {message}"
+    },
+    "unauthorized": {
+      "message": "Not allowed: {message}"
+    },
+    "kodi_unreachable": {
+      "message": "Kodi does not answer: {message}"
+    },
+    "kodi_auth": {
+      "message": "Kodi refused the login: {message}"
+    },
+    "kodi_error": {
+      "message": "Kodi gave an error: {message}"
+    },
+    "timeout": {
+      "message": "Kodi did not answer in time: {message}"
+    },
+    "no_player": {
+      "message": "Nothing is playing: {message}"
+    },
+    "not_playable": {
+      "message": "Kodi cannot play this: {message}"
+    },
+    "not_supported": {
+      "message": "This Kodi cannot do that: {message}"
+    },
+    "setting_rejected": {
+      "message": "Kodi kept another value: {message}"
+    },
+    "download_failed": {
+      "message": "The subtitle add-on gave no file: {message}"
+    },
+    "conflict": {
+      "message": "Changed meanwhile: {message}"
+    }
+  },
+  "services": {
+    "call_method": {
+      "name": "Call method",
+      "description": "Runs any JSON-RPC method of Kodi and returns its answer. Administrators only. Every field other than the ones below is sent to Kodi as a parameter.",
+      "fields": {
+        "method": {
+          "name": "Method",
+          "description": "The method, for example Player.GetActivePlayers."
+        },
+        "params": {
+          "name": "Parameters",
+          "description": "The parameters of the method, as an object."
+        }
+      }
+    },
+    "play_item": {
+      "name": "Play item",
+      "description": "Plays a library item, a file or a folder. Give kind and id, or file, or path.",
+      "fields": {
+        "kind": {
+          "name": "Kind",
+          "description": "The kind of library item."
+        },
+        "id": {
+          "name": "Id",
+          "description": "The database id of the library item."
+        },
+        "file": {
+          "name": "File",
+          "description": "A playable file or add-on entry."
+        },
+        "path": {
+          "name": "Folder",
+          "description": "A folder to play, all of it, in order."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Replace what plays (now), play after the current item (next), or add to the end of the queue (queue)."
+        },
+        "resume": {
+          "name": "Resume",
+          "description": "Continue from the resume point (on) or start over (off). Leave unset to let Kodi decide."
+        }
+      }
+    },
+    "add_to_playlist": {
+      "name": "Add to playlist",
+      "description": "Adds a library item, a file or a folder to the queue.",
+      "fields": {
+        "kind": {
+          "name": "Kind",
+          "description": "The kind of library item."
+        },
+        "id": {
+          "name": "Id",
+          "description": "The database id of the library item."
+        },
+        "file": {
+          "name": "File",
+          "description": "A playable file or add-on entry."
+        },
+        "path": {
+          "name": "Folder",
+          "description": "A folder to add."
+        },
+        "position": {
+          "name": "Position",
+          "description": "After the current item (next) or at the end (end)."
+        }
+      }
+    },
+    "send_text": {
+      "name": "Send text",
+      "description": "Types into the keyboard that Kodi shows on screen.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "What to type."
+        },
+        "done": {
+          "name": "Done",
+          "description": "Close the keyboard after typing."
+        }
+      }
+    },
+    "execute_action": {
+      "name": "Execute action",
+      "description": "Sends a Kodi action by name, for example screenshot or togglewatched.",
+      "fields": {
+        "action": {
+          "name": "Action",
+          "description": "The name of the Kodi action."
+        }
+      }
+    },
+    "activate_window": {
+      "name": "Activate window",
+      "description": "Opens a window of Kodi's interface.",
+      "fields": {
+        "window": {
+          "name": "Window",
+          "description": "The window name, for example videos or settings."
+        },
+        "parameters": {
+          "name": "Parameters",
+          "description": "Parameters for the window, such as a folder."
+        }
+      }
+    },
+    "search": {
+      "name": "Search",
+      "description": "Searches Kodi's library by title and returns what it found.",
+      "fields": {
+        "query": {
+          "name": "Query",
+          "description": "The text to look for."
+        },
+        "kinds": {
+          "name": "Kinds",
+          "description": "Limit the search to these kinds."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "The most results per kind."
+        }
+      }
+    },
+    "search_subtitles": {
+      "name": "Search subtitles",
+      "description": "Asks every subtitle add-on for subtitles of the playing video and returns the results.",
+      "fields": {
+        "languages": {
+          "name": "Languages",
+          "description": "Language names, for example English."
+        },
+        "addons": {
+          "name": "Add-ons",
+          "description": "Only ask these subtitle add-ons."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Seconds to wait for each add-on."
+        }
+      }
+    },
+    "load_subtitle": {
+      "name": "Load subtitle",
+      "description": "Loads one result of the subtitle search into the player and switches it on.",
+      "fields": {
+        "download": {
+          "name": "Download",
+          "description": "The download address of a result."
+        }
+      }
+    }
   }
 }
