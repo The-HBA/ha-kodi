@@ -14,8 +14,11 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN
 from .frontend import async_register_frontend
+from .coordinator import KodiCoordinator
+from .image_view import KodiImageView
 from .lib.client import KodiClient
 from .lib.exceptions import KodiAuthError, KodiError
+from .websocket import async_register_commands
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -45,6 +48,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the integration once, before any Kodi box is added."""
     hass.data.setdefault(DOMAIN, {})
     await async_register_frontend(hass)
+    async_register_commands(hass)
+    hass.http.register_view(KodiImageView())
     return True
 
 
@@ -58,6 +63,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool
     except KodiError as err:
         raise ConfigEntryNotReady(str(err)) from err
     entry.runtime_data = client
+    coordinator = KodiCoordinator(hass, entry, client)
+    await coordinator.async_start()  # raises ConfigEntryAuthFailed when Kodi refuses the login
+    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     entry.async_on_unload(entry.add_update_listener(_reload))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
@@ -69,4 +77,7 @@ async def _reload(hass: HomeAssistant, entry: KodiConfigEntry) -> None:
 
 async def async_unload_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool:
     """Unload one Kodi box."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded and (coordinator := hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)):
+        await coordinator.async_stop()
+    return unloaded

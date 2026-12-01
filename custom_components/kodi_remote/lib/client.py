@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 
 DEFAULT_TIMEOUT: Final = 10.0
 HTTP_UNAUTHORIZED: Final = 401
+HTTP_NOT_FOUND: Final = 404
 
 type Call = tuple[str, dict[str, Any] | None]
 
@@ -35,6 +36,12 @@ def _rpc_error(error: Any) -> KodiRpcError:
         rpc_code=error.get("code"),
         data=error.get("data"),
     )
+
+
+class KodiPayloadTooLarge(KodiError):  # noqa: N818
+    """A file from Kodi is larger than the limit."""
+
+    code = "invalid_format"
 
 
 class KodiClient:
@@ -143,6 +150,38 @@ class KodiClient:
                 raise outcome
             results.append(outcome)
         return results
+
+    async def get_bytes(
+        self, path: str, *, max_bytes: int, timeout: float | None = None
+    ) -> tuple[bytes, str] | None:
+        """Fetch a file from the web server (a picture): ``(body, content type)``.
+
+        Returns None when Kodi answers 404. Raises `KodiPayloadTooLarge` when the body passes
+        ``max_bytes`` (the body is not read past that).
+        """
+        try:
+            async with asyncio.timeout(self.timeout if timeout is None else timeout):
+                response = await self._session.get(self.url + path, headers=self._headers)
+                async with response:
+                    if response.status == HTTP_UNAUTHORIZED:
+                        raise KodiAuthError("Kodi refused the user name or password")
+                    if response.status == HTTP_NOT_FOUND:
+                        return None
+                    if response.status >= 400:  # noqa: PLR2004
+                        raise KodiConnectionError(f"HTTP {response.status}")
+                    declared = response.content_length
+                    if declared is not None and declared > max_bytes:
+                        raise KodiPayloadTooLarge("picture too large")
+                    body = bytearray()
+                    async for chunk in response.content.iter_chunked(65536):
+                        body += chunk
+                        if len(body) > max_bytes:
+                            raise KodiPayloadTooLarge("picture too large")
+                    return bytes(body), response.headers.get("Content-Type", "")
+        except TimeoutError as err:
+            raise KodiTimeoutError("Kodi did not answer in time") from err
+        except aiohttp.ClientError as err:
+            raise KodiConnectionError(str(err) or type(err).__name__) from err
 
     # --- calls the config flow and diagnostics need ------------------------------------
 
