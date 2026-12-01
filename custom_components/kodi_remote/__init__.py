@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from homeassistant.const import Platform
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -15,10 +16,12 @@ from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
 from .coordinator import KodiCoordinator
+from .entity import fetch_details
 from .frontend import async_register_frontend
 from .image_view import KodiImageView
 from .lib.client import KodiClient
 from .lib.exceptions import KodiAuthError, KodiError
+from .services import async_register_services
 from .websocket import HOME_STORE_VERSION, async_register_commands
 
 if TYPE_CHECKING:
@@ -30,7 +33,7 @@ if TYPE_CHECKING:
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-PLATFORMS: list[str] = []
+PLATFORMS: list[Platform] = [Platform.MEDIA_PLAYER, Platform.REMOTE]
 
 
 def client_from_data(hass: HomeAssistant, data: dict) -> KodiClient:
@@ -51,6 +54,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await async_register_frontend(hass)
     async_register_commands(hass)
     hass.http.register_view(KodiImageView())
+    async_register_services(hass)
     return True
 
 
@@ -68,6 +72,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool
     await coordinator.async_start()  # raises ConfigEntryAuthFailed when Kodi refuses the login
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     try:
+        coordinator.details = await fetch_details(client)
         entry.async_on_unload(entry.add_update_listener(_reload))
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     except BaseException:

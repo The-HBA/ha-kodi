@@ -61,3 +61,30 @@ LIBRARY_PREFIXES = ("VideoLibrary.", "AudioLibrary.", "Files.", "Addons.", "Play
 def library_calls(sim):
     """The Kodi calls a library command made (the box's own polling is left out)."""
     return [c for c in sim.calls if c.method.startswith(LIBRARY_PREFIXES)]
+
+
+async def settle(test, timeout=4.0):  # noqa: ASYNC109
+    """Wait until ``test()`` is true (the box's state follows a command a moment later)."""
+    async with asyncio.timeout(timeout):
+        while not test():  # noqa: ASYNC110
+            await asyncio.sleep(0.05)
+
+
+def entity_id(hass, entry, domain, key):
+    """The entity id of one entity of a box, found by its unique id (`<uuid>_<key>`)."""
+    from homeassistant.helpers import entity_registry as er  # noqa: PLC0415
+
+    found = er.async_get(hass).async_get_entity_id(
+        domain, "kodi_remote", f"{entry.unique_id}_{key}"
+    )
+    assert found, f"no {domain} entity {key}"
+    return found
+
+
+async def plain_user(hass, name="plain"):
+    """A user who is not an administrator but may control every entity."""
+    from homeassistant.auth import const  # noqa: PLC0415
+
+    if await hass.auth.async_get_owner() is None:  # the first user created becomes the owner
+        await hass.auth.async_create_user("owner", group_ids=[const.GROUP_ID_ADMIN])
+    return await hass.auth.async_create_user(name, group_ids=[const.GROUP_ID_USER])

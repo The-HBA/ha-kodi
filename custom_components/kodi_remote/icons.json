@@ -1,0 +1,43 @@
+{
+  "entity": {
+    "media_player": {
+      "player": {
+        "default": "mdi:kodi"
+      }
+    },
+    "remote": {
+      "remote": {
+        "default": "mdi:remote"
+      }
+    }
+  },
+  "services": {
+    "call_method": {
+      "service": "mdi:code-braces"
+    },
+    "play_item": {
+      "service": "mdi:play-box"
+    },
+    "add_to_playlist": {
+      "service": "mdi:playlist-plus"
+    },
+    "send_text": {
+      "service": "mdi:keyboard"
+    },
+    "execute_action": {
+      "service": "mdi:gesture-tap-button"
+    },
+    "activate_window": {
+      "service": "mdi:window-open-variant"
+    },
+    "search": {
+      "service": "mdi:magnify"
+    },
+    "search_subtitles": {
+      "service": "mdi:subtitles-outline"
+    },
+    "load_subtitle": {
+      "service": "mdi:subtitles"
+    }
+  }
+}

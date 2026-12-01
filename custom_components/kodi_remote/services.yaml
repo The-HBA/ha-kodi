@@ -1,0 +1,151 @@
+call_method:
+  target: &target
+    entity:
+      integration: kodi_remote
+      domain: media_player
+  fields:
+    method:
+      required: true
+      example: "Player.GetActivePlayers"
+      selector:
+        text:
+    params:
+      example: '{"playerid": 1}'
+      selector:
+        object:
+
+play_item:
+  target: *target
+  fields:
+    kind:
+      selector:
+        select:
+          options: [movie, tvshow, season, episode, musicvideo, artist, album, song, set]
+    id:
+      example: 268
+      selector:
+        number:
+          min: 0
+          max: 2147483647
+          mode: box
+    file:
+      example: "plugin://plugin.video.jellyfin/?id=item-0628&mode=play"
+      selector:
+        text:
+    path:
+      example: "videodb://tvshows/titles/5/"
+      selector:
+        text:
+    mode:
+      default: now
+      selector:
+        select:
+          options: [now, next, queue]
+    resume:
+      selector:
+        boolean:
+
+add_to_playlist:
+  target: *target
+  fields:
+    kind:
+      selector:
+        select:
+          options: [movie, tvshow, season, episode, musicvideo, artist, album, song, set]
+    id:
+      example: 268
+      selector:
+        number:
+          min: 0
+          max: 2147483647
+          mode: box
+    file:
+      selector:
+        text:
+    path:
+      selector:
+        text:
+    position:
+      default: end
+      selector:
+        select:
+          options: [next, end]
+
+send_text:
+  target: *target
+  fields:
+    text:
+      required: true
+      example: "The Odyssey"
+      selector:
+        text:
+    done:
+      default: true
+      selector:
+        boolean:
+
+execute_action:
+  target: *target
+  fields:
+    action:
+      required: true
+      example: "screenshot"
+      selector:
+        text:
+
+activate_window:
+  target: *target
+  fields:
+    window:
+      required: true
+      example: "videos"
+      selector:
+        text:
+    parameters:
+      selector:
+        object:
+
+search:
+  target: *target
+  fields:
+    query:
+      required: true
+      example: "odyssey"
+      selector:
+        text:
+    kinds:
+      selector:
+        select:
+          multiple: true
+          options: [movie, tvshow, episode, musicvideo, artist, album, song]
+    limit:
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+
+search_subtitles:
+  target: *target
+  fields:
+    languages:
+      example: '["English", "Arabic"]'
+      selector:
+        object:
+    addons:
+      selector:
+        object:
+    timeout:
+      selector:
+        number:
+          min: 5
+          max: 60
+          unit_of_measurement: s
+
+load_subtitle:
+  target: *target
+  fields:
+    download:
+      required: true
+      selector:
+        text:
