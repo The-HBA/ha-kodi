@@ -178,6 +178,9 @@ class Core:
         self.typed: list[str] = []
         self.caching = False
         self.settings: dict[str, Any] = {}
+        #: Add-ons a test installs (Addons.GetAddons shape) and enabled flags that were changed.
+        self.extra_addons: list[dict[str, Any]] = []
+        self.addon_enabled: dict[str, bool] = {}
         #: Changes made through VideoLibrary.Set*Details: (kind, id) -> properties.
         self.edits: dict[tuple[str, int], dict[str, Any]] = {}
         #: How long a recorded call that timed out on the box hangs here, in seconds.
