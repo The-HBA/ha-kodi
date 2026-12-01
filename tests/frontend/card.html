@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi card test page</title>
+    <link rel="stylesheet" href="ha-theme-standin.css" />
+    <style>body { margin: 0; padding: 8px; background: var(--primary-background-color); font-family: Roboto, "Noto Sans", sans-serif; }</style>
+  </head>
+  <body class="t-light">
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      import * as fixtures from "./kodi-fixtures.js";
+      import "/custom_components/kodi_remote/www/kodi-media-card.js";
+
+      const ENTITY = "media_player.living_room_kodi";
+      // Mount one card on a fake hass; `handlers` extend the websocket fakes; returns the hass.
+      window.mountCard = async ({ state, dark = false, handlers = {}, config = {}, append = false } = {}) => {
+        document.body.className = dark ? "t-dark" : "t-light";
+        const hass = createFakeHass({
+          states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
+          handlers: {
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/subtitles/search": () => fixtures.searchAnswer,
+            "kodi_remote/subtitles/load": () => ({ subtitle: 4, path: "/x.srt" }),
+            ...handlers,
+          },
+        });
+        const card = document.createElement("kodi-media-card");
+        card.setConfig({ type: "custom:kodi-media-card", entity: ENTITY, ...config });
+        card.hass = hass;
+        const root = document.getElementById("root");
+        if (!append) root.replaceChildren();
+        root.append(card);
+        window.hass = hass;
+        window.card = card;
+        if (state) hass.push("kodi_remote/subscribe", { state });
+        return true;
+      };
+      window.fixtures = fixtures;
+      window.createFakeHass = createFakeHass;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>

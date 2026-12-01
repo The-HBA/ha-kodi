@@ -1,0 +1,28 @@
+/* Stand-in for Home Assistant's default light and dark themes, for mockups, the gallery and Playwright tests only.
+   The cards never ship this: in Home Assistant the real theme supplies these variables. */
+.t-light {
+  --primary-color:#009ac7; --accent-color:#ff9800; --text-primary-color:#fff;
+  --primary-background-color:#fafafa; --secondary-background-color:#e5e5e5;
+  --card-background-color:#fff; --primary-text-color:#212121; --secondary-text-color:#727272;
+  --disabled-color:#bdbdbd; --disabled-text-color:#bdbdbd; --divider-color:rgba(0,0,0,.12);
+  --app-header-background-color:#fafafa; --app-header-text-color:#212121;
+  --error-color:#db4437; --warning-color:#ffa600; --success-color:#43a047; --info-color:#039be5;
+  --sidebar-background-color:#fff; --sidebar-text-color:#212121; --sidebar-icon-color:#727272;
+  --sidebar-selected-icon-color:var(--primary-color); --sidebar-selected-text-color:var(--primary-color);
+  --ha-card-border-radius:12px; --ha-card-box-shadow:none; --ha-card-border-width:1px;
+  --mdc-text-field-fill-color:#f5f5f5;
+  color-scheme:light;
+}
+.t-dark {
+  --primary-color:#009ac7; --accent-color:#ff9800; --text-primary-color:#fff;
+  --primary-background-color:#111111; --secondary-background-color:#282828;
+  --card-background-color:#1c1c1c; --primary-text-color:#e1e1e1; --secondary-text-color:#9b9b9b;
+  --disabled-color:#6f6f6f; --disabled-text-color:#6f6f6f; --divider-color:rgba(225,225,225,.12);
+  --app-header-background-color:#111111; --app-header-text-color:#e1e1e1;
+  --error-color:#ef5350; --warning-color:#ffa600; --success-color:#66bb6a; --info-color:#039be5;
+  --sidebar-background-color:#1c1c1c; --sidebar-text-color:#e1e1e1; --sidebar-icon-color:#9b9b9b;
+  --sidebar-selected-icon-color:var(--primary-color); --sidebar-selected-text-color:var(--primary-color);
+  --ha-card-border-radius:12px; --ha-card-box-shadow:none; --ha-card-border-width:1px;
+  --mdc-text-field-fill-color:#2a2a2a;
+  color-scheme:dark;
+}

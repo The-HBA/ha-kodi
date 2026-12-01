@@ -1,15 +1,27 @@
 {
   "domain": "kodi_remote",
   "name": "Kodi Remote",
-  "codeowners": ["@The-HBA"],
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@The-HBA"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/The-HBA/ha-kodi-remote",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/The-HBA/ha-kodi-remote/issues",
-  "loggers": ["custom_components.kodi_remote"],
+  "loggers": [
+    "custom_components.kodi_remote"
+  ],
   "requirements": [],
   "version": "0.0.1",
-  "zeroconf": [{"type": "_xbmc-jsonrpc-h._tcp.local."}]
+  "zeroconf": [
+    {
+      "type": "_xbmc-jsonrpc-h._tcp.local."
+    }
+  ]
 }

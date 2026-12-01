@@ -13,6 +13,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN
+from .frontend import async_register_frontend
 from .lib.client import KodiClient
 from .lib.exceptions import KodiAuthError, KodiError
 
@@ -43,6 +44,7 @@ def client_from_data(hass: HomeAssistant, data: dict) -> KodiClient:
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the integration once, before any Kodi box is added."""
     hass.data.setdefault(DOMAIN, {})
+    await async_register_frontend(hass)
     return True
 
 

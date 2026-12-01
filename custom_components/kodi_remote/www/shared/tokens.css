@@ -1,0 +1,59 @@
+/* Kodi remote: design tokens (DESIGN.md, locked 2026-12-01, direction A Native).
+   Copy into www/shared/tokens.css. Every colour comes from a Home Assistant theme variable;
+   hex values appear only as fallbacks. Nothing else belongs in this file. */
+/* Defined on the card or panel root (not :root), so they resolve against the theme where the component sits. */
+:host, .ks {
+  /* Colour roles (Home Assistant) */
+  --kr-accent: var(--primary-color, #009ac7);
+  --kr-on-accent: var(--text-primary-color, #fff);
+  --kr-text: var(--primary-text-color, #212121);
+  --kr-text-2: var(--secondary-text-color, #727272);
+  --kr-card: var(--ha-card-background, var(--card-background-color, #fff));
+  --kr-page: var(--primary-background-color, #fafafa);
+  --kr-line: var(--divider-color, rgba(0, 0, 0, .12));
+  --kr-error: var(--error-color, #db4437);
+  --kr-warning: var(--warning-color, #ffa600);
+  --kr-success: var(--success-color, #43a047);
+  --kr-field: var(--mdc-text-field-fill-color, color-mix(in srgb, var(--kr-text) 5%, transparent));
+
+  /* Derived fills (mixed from the theme, so they follow light and dark) */
+  --kr-ctl: color-mix(in srgb, var(--disabled-color, #bdbdbd) 22%, transparent);   /* control fill */
+  --kr-hover: color-mix(in srgb, var(--kr-text) 8%, transparent);
+  --kr-press: color-mix(in srgb, var(--kr-text) 14%, transparent);
+  --kr-sel: color-mix(in srgb, var(--kr-accent) 18%, transparent);                 /* selected fill */
+  --kr-scrim: color-mix(in srgb, #000 55%, transparent);                            /* over artwork and behind sheets */
+
+  /* Shape */
+  --kr-r: var(--ha-card-border-radius, 12px);        /* cards, groups, tab bar */
+  --kr-ir: calc(var(--kr-r) - 4px);                   /* controls inside a group: 8 px by default */
+  --kr-r-sheet: 28px;                                 /* bottom sheet top corners */
+  --kr-r-pill: 999px;                                 /* chips, text buttons, round icon buttons */
+
+  /* Spacing (4 px grid) */
+  --kr-s1: 4px; --kr-s2: 8px; --kr-s3: 12px; --kr-s4: 16px; --kr-s6: 24px;
+
+  /* Type: font from Home Assistant; 6 sizes, 2 weights, tabular figures */
+  --kr-font: var(--ha-font-family-body, Roboto, "Noto Sans", sans-serif);
+  --kr-t-xs: 12px;   /* meta, captions, badges, times */
+  --kr-t-s: 13px;    /* dense options, list second lines */
+  --kr-t-m: 14px;    /* body, group titles, buttons */
+  --kr-t-l: 16px;    /* card name, now-playing title, panel group titles */
+  --kr-t-xl: 20px;   /* panel title */
+  --kr-t-xxl: 24px;  /* detail sheet title */
+  --kr-w-regular: 400; --kr-w-medium: 500;
+
+  /* Sizes */
+  --kr-target: 44px;      /* every control: tabs, options, keys, icon buttons */
+  --kr-play: 56px;        /* play/pause */
+  --kr-pad: 212px;        /* D-pad diameter on a phone */
+  --kr-pad-key: 64px;     /* D-pad arrow hit area */
+  --kr-pad-ok: 90px;      /* D-pad OK */
+  --kr-poster-row: 140px; /* poster tile width in dashboard rows */
+  --kr-land-row: 220px;   /* landscape tile width in dashboard rows */
+  --kr-side-col: 372px;   /* dashboard right column (the two cards) */
+  --kr-sheet-w: 600px;    /* dashboard side sheet */
+
+  /* Motion: 2 durations, one easing; none under prefers-reduced-motion */
+  --kr-fast: 120ms; --kr-slow: 240ms; --kr-ease: cubic-bezier(.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) { :host, .ks { --kr-fast: 0ms; --kr-slow: 0ms; } }
