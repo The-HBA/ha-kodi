@@ -1,0 +1,4 @@
+# Lint and tests (Linux only: the Home Assistant test harness does not run on Windows).
+# 0.13.375 = Home Assistant 2026.10.4; it pins pytest, pytest-asyncio and pytest-cov itself.
+pytest-homeassistant-custom-component==0.13.375
+ruff==0.17.6

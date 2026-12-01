@@ -1,2 +1,37 @@
-# ha-kodi-remote
-Home Assistant remote card and sidebar dashboard for Kodi: search, browse and control Kodi (Jellyfin library included) from Home Assistant
+# Kodi Remote for Home Assistant
+
+A Home Assistant integration for Kodi, with a media player card, a remote card and a sidebar dashboard: search, browse and control Kodi from your phone, tablet or laptop, including the folders of any Kodi add-on (Jellyfin, Plex, YouTube, ...).
+
+> **Status: early development.** Nothing to install yet. The planned interfaces are in [docs/contracts.md](docs/contracts.md).
+
+## What it will do
+
+- **Media player** with playing, paused, buffering, idle and off states, Home Assistant's media browser (library, add-on folders and sources) and media search.
+- **Remote** entity with Kodi's navigation keys and any Kodi action.
+- **Audio track and subtitle** selects, and subtitle search through whichever subtitle add-ons Kodi has installed.
+- **Sensors** for what plays ("4K Dolby Vision HEVC 23.976", "DTS-HD MA 5.1 passthrough") and library counts; buttons for library scans and reboot; notifications on the TV.
+- **`kodi_remote.call_method`** that returns Kodi's answer to the caller.
+- **Cards and a sidebar dashboard** that every Home Assistant user can use, with a customisable home of library rows and pinned add-on folders.
+
+Everything goes through Kodi itself (its web server, with your Kodi login). No media server address or API key is needed, so it works with whatever add-ons your Kodi uses. It runs beside Home Assistant's built-in Kodi integration.
+
+## Requirements
+
+- Home Assistant 2026.9 or newer.
+- Kodi 19 or newer (JSON-RPC 13+) with "Allow remote control via HTTP" on and a user name and password set (Settings, Services, Control).
+- Optional: "Allow remote control from applications on other systems" for instant updates over Kodi's port 9090; without it the integration polls.
+
+## Development
+
+```bash
+# Lint and the Python tests (Linux: the Home Assistant test harness needs it)
+pip install -r requirements_test.txt
+ruff check . && ruff format --check . && python -m pytest -q
+
+# Browser tests of the cards against a fake Home Assistant
+cd tests/frontend && npm ci && npx playwright install chromium && npx playwright test
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Kodi is a trademark of the XBMC Foundation; this project is not affiliated with it.

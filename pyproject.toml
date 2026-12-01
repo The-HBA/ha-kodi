@@ -1,0 +1,50 @@
+[project]
+name = "ha-kodi-remote"
+version = "0.0.1"
+description = "Home Assistant integration, cards and sidebar dashboard for Kodi"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["tests/frontend/node_modules"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "ANN401",  # Any in **kwargs signatures required by Home Assistant
+  "COM812",  # handled by the formatter
+  "CPY001",  # no per-file copyright headers; LICENSE covers the repository
+  "D203",    # conflicts with D211
+  "D213",    # conflicts with D212
+  "EM101",   # exception message literals
+  "EM102",   # exception message f-strings
+  "FBT001",  # boolean positional arguments are part of Home Assistant entity APIs
+  "FBT002",
+  "INP001",  # custom_components is a namespace package
+  "ISC001",  # handled by the formatter
+  "PLR0913", # Home Assistant constructors take many arguments
+  "TRY003",  # long exception messages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "SLF001", "ARG001", "ARG002", "ANN", "D", "PT011", "TC001", "TC002", "TC003"]
+"custom_components/kodi_remote/*.py" = ["ARG001"]  # hass and entry arguments are part of the HA API
+"tools/**" = ["T201", "INP001", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["custom_components.kodi_remote"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = ["tests/frontend", "node_modules"]
