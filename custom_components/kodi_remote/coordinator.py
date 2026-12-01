@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from datetime import datetime, timedelta
 import logging
+import time
 from typing import TYPE_CHECKING, Any, Final
 
 from homeassistant.exceptions import ConfigEntryAuthFailed
@@ -43,6 +45,9 @@ POSITION_TOLERANCE: Final = 2.0
 #: Notifications after which the position must be sent again.
 FORCE_METHODS: Final = frozenset({"Player.OnSeek", "Player.OnPlay", "Player.OnStop"})
 KEEP_ALIVE: Final = "keep-alive"
+#: Picture URLs remembered per box, and how long a signed path is reused (signed for 24 h).
+MAX_ISSUED: Final = 4096
+SIGN_REUSE: Final = 23 * 3600
 
 
 def _without_clock(state: KodiState) -> dict[str, Any]:
@@ -80,6 +85,9 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
         """Create the coordinator; `async_start` makes it run."""
         self.client = client
         self.pictures = PictureCache()
+        #: Kodi picture URLs this integration handed out -> (sign time, signed path); only
+        #: these are served by the picture proxy. Least recently used go first.
+        self._issued: OrderedDict[str, tuple[float, str]] = OrderedDict()
         options = entry.options
         self._active = float(options.get(CONF_SCAN_INTERVAL_ACTIVE, DEFAULT_SCAN_INTERVAL_ACTIVE))
         self._idle = float(options.get(CONF_SCAN_INTERVAL_IDLE, DEFAULT_SCAN_INTERVAL_IDLE))
@@ -91,6 +99,7 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
             update_interval=timedelta(seconds=self._idle),
             always_update=False,
         )
+        self.auth_failed = False
         self._subscribers = 0
         self._push: KodiPush | None = None
         self._push_up = False
@@ -99,6 +108,34 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
         self._dirty = False
         self._force = False
         self._keep_alive: Callable[[], None] | None = None
+
+    # --- pictures the proxy may serve --------------------------------------------------
+
+    def register_picture(self, kodi_url: str) -> None:
+        """Remember a Kodi picture URL that was handed to a client (browse and search call this)."""
+        if kodi_url in self._issued:
+            self._issued.move_to_end(kodi_url)
+            return
+        self._issued[kodi_url] = (0.0, "")
+        while len(self._issued) > MAX_ISSUED:
+            self._issued.popitem(last=False)
+
+    def is_issued(self, kodi_url: str) -> bool:
+        """Whether this integration handed out the URL."""
+        if kodi_url in self._issued:
+            self._issued.move_to_end(kodi_url)
+            return True
+        return False
+
+    def signed_picture(self, kodi_url: str, sign: Callable[[], str]) -> str:
+        """Return the signed path of an issued URL, signing again only near its expiry."""
+        self.register_picture(kodi_url)
+        signed_at, signed = self._issued[kodi_url]
+        if signed and time.monotonic() - signed_at < SIGN_REUSE:
+            return signed
+        signed = sign()
+        self._issued[kodi_url] = (time.monotonic(), signed)
+        return signed
 
     # --- life cycle --------------------------------------------------------------------
 
@@ -176,8 +213,7 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
 
     def _on_push_connection(self, up: bool) -> None:
         self._push_up = up
-        if not up:
-            self._push_keyboard = None
+        self._push_keyboard = None  # a keyboard seen on an earlier socket may be gone
         self._force = True
         self._kick()
 
@@ -228,7 +264,7 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
             fresh = offline_state(now)
         if fresh.available:
             fresh.connection = "websocket" if self._push_up else "polling"
-            if self._push_up:
+            if self._push_up and self._push_keyboard is not None:
                 fresh.keyboard = self._push_keyboard
         force, self._force = self._force, False
         old = self.data

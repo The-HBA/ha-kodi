@@ -10,6 +10,7 @@ import asyncio
 
 from homeassistant.helpers import device_registry as dr
 import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from tools.kodi_sim import KodiSim
 
@@ -309,3 +310,43 @@ async def test_every_user_may_subscribe(
     ws = await hass_ws_client(hass, token) if token else await hass_ws_client(hass)
     _, state = await subscribe(ws, kodi_entry)
     assert state["available"] is True
+
+
+async def test_a_polled_keyboard_is_kept_when_push_has_none(hass, kodi_entry, kodi_sim):
+    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
+    async with asyncio.timeout(3):
+        while not coordinator.push_connected:  # noqa: ASYNC110
+            await asyncio.sleep(0.02)
+    coordinator._push_keyboard = None
+    kodi_sim.show_keyboard("Search", "keyboard", "")  # no notification flushed to Kodi's socket
+    await coordinator.async_refresh()
+    assert coordinator.data.keyboard is not None
+    assert coordinator.data.keyboard["title"] == "Search"
+    # A reconnect forgets what an earlier socket said.
+    coordinator._push_keyboard = {"title": "old", "type": "keyboard", "value": ""}
+    coordinator._on_push_connection(up=True)
+    assert coordinator._push_keyboard is None
+
+
+async def test_a_failed_setup_stops_the_coordinator(hass, kodi_sim, monkeypatch):
+    async def boom(*args, **kwargs):
+        raise RuntimeError("platform failed")
+
+    monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", boom)
+    entry = MockConfigEntry(
+        domain="kodi_remote",
+        unique_id="mac-1",
+        data={
+            "host": kodi_sim.host,
+            "port": kodi_sim.port,
+            "username": kodi_sim.username,
+            "password": kodi_sim.password,
+            "ws_port": kodi_sim.ws_port,
+        },
+    )
+    entry.add_to_hass(hass)
+    assert not await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.entry_id not in hass.data["kodi_remote"]
+    async with asyncio.timeout(2):
+        while kodi_sim.sockets:  # noqa: ASYNC110
+            await asyncio.sleep(0.02)

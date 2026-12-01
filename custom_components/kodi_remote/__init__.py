@@ -66,8 +66,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool
     coordinator = KodiCoordinator(hass, entry, client)
     await coordinator.async_start()  # raises ConfigEntryAuthFailed when Kodi refuses the login
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
-    entry.async_on_unload(entry.add_update_listener(_reload))
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        entry.async_on_unload(entry.add_update_listener(_reload))
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except BaseException:
+        hass.data[DOMAIN].pop(entry.entry_id, None)
+        await coordinator.async_stop()
+        raise
     return True
 
 

@@ -161,13 +161,15 @@ class KodiClient:
         """
         try:
             async with asyncio.timeout(self.timeout if timeout is None else timeout):
-                response = await self._session.get(self.url + path, headers=self._headers)
+                response = await self._session.get(
+                    self.url + path, headers=self._headers, allow_redirects=False
+                )
                 async with response:
                     if response.status == HTTP_UNAUTHORIZED:
                         raise KodiAuthError("Kodi refused the user name or password")
                     if response.status == HTTP_NOT_FOUND:
                         return None
-                    if response.status >= 400:  # noqa: PLR2004
+                    if response.status >= 300:  # noqa: PLR2004
                         raise KodiConnectionError(f"HTTP {response.status}")
                     declared = response.content_length
                     if declared is not None and declared > max_bytes:

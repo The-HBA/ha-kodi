@@ -16,7 +16,7 @@ from yarl import URL
 from .const import DOMAIN
 from .lib import image_path
 from .lib.client import KodiPayloadTooLarge
-from .lib.exceptions import KodiError, KodiTimeoutError
+from .lib.exceptions import KodiAuthError, KodiError, KodiTimeoutError
 from .lib.pictures import MAX_PICTURE_BYTES, Picture
 
 if TYPE_CHECKING:
@@ -44,14 +44,19 @@ def is_kodi_image(url: Any) -> bool:
 
 def signed_picture_url(hass: HomeAssistant, entry_id: str, kodi_url: str | None) -> str | None:
     """Return the signed proxy path of a Kodi picture, or None when it is not one."""
-    if not is_kodi_image(kodi_url):
+    coordinator = hass.data.get(DOMAIN, {}).get(entry_id)
+    if coordinator is None or not is_kodi_image(kodi_url):
         return None
     quoted = quote(str(kodi_url), safe="")
-    signed = async_sign_path(hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR)
-    # Home Assistant rebuilds the query with yarl, which leaves a "%3a" inside the Kodi URL
-    # unescaped and so breaks the signature. Keep its signature, write the query ourselves.
-    signature = URL(signed).query["authSig"]
-    return f"{IMAGE_PATH}{entry_id}?u={quoted}&authSig={signature}"
+
+    def sign() -> str:
+        signed = async_sign_path(hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR)
+        # Home Assistant rebuilds the query with yarl, which leaves a "%3a" inside the Kodi URL
+        # unescaped and so breaks the signature. Keep its signature, write the query ourselves.
+        return f"{IMAGE_PATH}{entry_id}?u={quoted}&authSig={URL(signed).query['authSig']}"
+
+    # Signing registers the URL: the proxy serves only URLs this integration handed out.
+    return coordinator.signed_picture(str(kodi_url), sign)
 
 
 def sign_state_art(hass: HomeAssistant, entry_id: str, state: dict[str, Any]) -> dict[str, Any]:
@@ -76,6 +81,9 @@ async def _load(coordinator: Any, kodi_url: str) -> Picture | HTTPStatus:  # noq
         return HTTPStatus.REQUEST_ENTITY_TOO_LARGE
     except KodiTimeoutError:
         return HTTPStatus.GATEWAY_TIMEOUT
+    except KodiAuthError:
+        coordinator.auth_failed = True
+        return HTTPStatus.BAD_GATEWAY
     except KodiError:
         return HTTPStatus.BAD_GATEWAY
     if fetched is None:
@@ -106,7 +114,12 @@ class KodiImageView(HomeAssistantView):
         kodi_url = request.query.get("u")
         if kodi_url is None or not is_kodi_image(kodi_url):
             return web.Response(status=HTTPStatus.BAD_REQUEST, text="not a Kodi image URL")
+        if not coordinator.is_issued(kodi_url):  # Kodi's image:// wraps any address
+            return web.Response(status=HTTPStatus.NOT_FOUND)
         picture = await _load(coordinator, kodi_url)
+        if coordinator.auth_failed:
+            coordinator.auth_failed = False
+            entry.async_start_reauth(hass)
         if isinstance(picture, HTTPStatus):
             return web.Response(status=picture)
         return web.Response(body=picture.body, content_type=picture.content_type, headers=HEADERS)
