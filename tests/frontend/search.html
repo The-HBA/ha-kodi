@@ -42,6 +42,14 @@
       };
       window.releaseSearch = (query) => holds[query]?.release();
       window.failNext = null;
+      // holdBrowse(path): every browse of that path waits; releaseBrowse(path) lets the newest go first, then the older ones.
+      const browseHolds = {};
+      window.holdBrowse = (path) => (browseHolds[path] = []);
+      window.releaseBrowse = (path) => {
+        const list = browseHolds[path] || [];
+        delete browseHolds[path];
+        for (const release of list.reverse()) release();
+      };
 
       const search = async (msg) => {
         const q = msg.query.toLowerCase();
@@ -95,7 +103,7 @@
         return { path, title: path === "kodi_remote://continue" ? "Continue watching" : path.includes("jellyfin/?mode=browse") ? "Calibration & Tests" : path.includes("9/1/") ? "Season 1" : path.includes("9/") ? "Odyssey 5" : "Folder", parent: null, items: items.slice(start, start + (msg.limit || 100)), start, total: items.length };
       };
 
-      window.mountCard = async ({ state, dark = false, shortcuts = SHORTCUTS, extra = {} } = {}) => {
+      window.mountCard = async ({ state, dark = false, shortcuts = SHORTCUTS, extra = {}, append = false } = {}) => {
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
@@ -104,7 +112,12 @@
             "kodi_remote/control": () => ({}),
             "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
             "kodi_remote/search": search,
-            "kodi_remote/browse": browse,
+            "kodi_remote/browse": async (msg) => {
+              const held = browseHolds[msg.path];
+              const answer = browse(msg);
+              if (held) await new Promise((release) => held.push(release));
+              return answer;
+            },
             "kodi_remote/play": () => ({ playlist: 1, position: 0 }),
             ...extra,
           },
@@ -113,8 +126,9 @@
         card.setConfig({ type: "custom:kodi-remote-card", entity: ENTITY });
         card.hass = hass;
         const root = document.getElementById("root");
-        root.replaceChildren();
+        if (!append) root.replaceChildren();
         root.append(card);
+        (window.hasses ||= []).push(hass);
         window.hass = hass;
         window.card = card;
         if (state) hass.push("kodi_remote/subscribe", { state });

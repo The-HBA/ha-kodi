@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 
 const SHOTS = "screenshots-out";
 const shot = (page, name) => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+const errors = [];
 const KEYBOARD = { title: "Enter search string", type: "keyboard", value: "" };
 
-async function mount(page, { kind = "playing", dark = false, keyboard = null, tab = "search", shortcuts } = {}) {
+async function mount(page, { kind = "playing", dark = false, keyboard = null, tab = "search", shortcuts, storage } = {}) {
   await page.goto("/tests/frontend/search.html");
   await expect(page.locator("body")).toHaveAttribute("data-ready", "true");
-  page.on("pageerror", (err) => {
-    throw err;
-  });
+  page.on("pageerror", (err) => errors.push(err.message));
+  if (storage !== undefined) await page.evaluate((v) => localStorage.setItem("kodi_remote.recent_searches", v), storage);
   await page.evaluate(
     ([k, kb, d, s]) => window.mountCard({ state: { ...window.fixtures.kodiState(k), keyboard: kb }, dark: d, ...(s ? { shortcuts: s } : {}) }),
     [kind, keyboard, dark, shortcuts || null],
@@ -25,6 +25,13 @@ const calls = (page, type) => page.evaluate((t) => window.hass.calls.filter((c) 
 const searches = (page) => calls(page, "search");
 const rowTitles = (card, scope = ".kc-search-search") => card.locator(`${scope} [data-row] .tx b`).allTextContents();
 const type = (card, text) => card.locator(".kc-search-input").pressSequentially(text, { delay: 15 });
+
+test.beforeEach(() => {
+  errors.length = 0;
+});
+test.afterEach(() => {
+  expect(errors).toEqual([]);
+});
 
 test("typing waits for a 300 ms pause, then sends one search with all kinds", async ({ page }) => {
   const card = await mount(page);
@@ -207,14 +214,22 @@ test("an old answer never replaces a newer one", async ({ page }) => {
   expect((await searches(page)).map((c) => c.query)).toEqual(["slow", "fast"]);
 });
 
-test("a late answer after the card is removed does nothing", async ({ page }) => {
+test("a late answer after the card is removed changes nothing and sends nothing", async ({ page }) => {
   const card = await mount(page);
   await page.evaluate(() => window.holdSearch("slow"));
   await type(card, "slow");
   await expect.poll(async () => (await searches(page)).length).toBe(1);
-  await page.evaluate(() => document.querySelector("kodi-remote-card").remove());
+  const before = (await page.evaluate(() => window.hass.calls.length));
+  await page.evaluate(() => {
+    window.__root = document.querySelector("kodi-remote-card").shadowRoot;
+    document.querySelector("kodi-remote-card").remove();
+  });
   await page.evaluate(() => window.releaseSearch("slow"));
-  await page.evaluate(() => new Promise((r) => setTimeout(r, 50)));
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
+  expect(await page.evaluate(() => window.__root.querySelectorAll(".kc-search-results, [data-row]").length)).toBe(0);
+  expect(await page.evaluate(() => window.hass.calls.length)).toBe(before);
+  expect(await page.evaluate(() => window.hass.unsubscribed)).toBe(1);
+  expect(await page.evaluate(() => localStorage.getItem("kodi_remote.recent_searches"))).toBeNull();
 });
 
 test("Kodi-provided text is escaped: titles, subtitles and picture addresses stay inert", async ({ page }) => {
@@ -313,7 +328,9 @@ test("recent searches: kept in this browser, tap to search again, Clear forgets 
   expect(await page.evaluate(() => localStorage.getItem("kodi_remote.recent_searches"))).toBe("[]");
 });
 
-test("fits 390 x 844; the list scrolls inside the card, not the page; scrolling plays nothing", async ({ page }) => {
+test.describe("touch", () => {
+  test.use({ hasTouch: true });
+  test("fits 390 x 844; the list scrolls inside the card, not the page; scrolling plays nothing", async ({ page }) => {
   const card = await mount(page, { tab: "library" });
   await card.getByRole("button", { name: /Calibration/ }).click();
   await expect(card.locator(".kc-search-library [data-row]")).toHaveCount(49);
@@ -324,9 +341,22 @@ test("fits 390 x 844; the list scrolls inside the card, not the page; scrolling 
     return { page: document.documentElement.scrollHeight <= window.innerHeight, bottom: r.bottom <= window.innerHeight, inner: sc.scrollHeight > sc.clientHeight + 200, wide: document.documentElement.scrollWidth <= window.innerWidth };
   });
   expect(m).toEqual({ page: true, bottom: true, inner: true, wide: true });
-  await page.mouse.move(195, 600);
-  await page.mouse.wheel(0, 600);
+  // A real touch scroll gesture (Chromium synthesizes touch events) that starts on a Play button.
+  const play = await card.locator(".kc-search-library [data-act=play]").first().boundingBox();
+  const client = await page.context().newCDPSession(page);
+  const x = play.x + play.width / 2;
+  const y = play.y + play.height / 2;
+  const touch = (type, dy = 0) => client.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y: y + dy, id: 1 }] });
+  await touch("touchStart");
+  for (let dy = -40; dy >= -400; dy -= 40) await touch("touchMove", dy);
+  await touch("touchEnd");
   await expect.poll(() => page.evaluate(() => document.querySelector("kodi-remote-card").shadowRoot.querySelector(".kc-search-library .kc-search-scroll").scrollTop)).toBeGreaterThan(100);
+  expect((await calls(page, "play")).length).toBe(0);
+  // A touch press cancelled by the browser (a scroll took over) acts on nothing either.
+  await page.evaluate(() => {
+    const b = document.querySelector("kodi-remote-card").shadowRoot.querySelector(".kc-search-library [data-act=play]");
+    for (const t of ["pointerdown", "pointercancel"]) b.dispatchEvent(new PointerEvent(t, { pointerType: "touch", pointerId: 3, bubbles: true, composed: true }));
+  });
   expect((await calls(page, "play")).length).toBe(0);
   const bad = [];
   for (const b of await card.locator(".kc-search-library button:visible").all()) {
@@ -335,17 +365,31 @@ test("fits 390 x 844; the list scrolls inside the card, not the page; scrolling 
   }
   expect(bad).toEqual([]);
 });
+});
 
-test("search tab fits with the keyboard prompt open", async ({ page }) => {
-  const card = await mount(page, { keyboard: KEYBOARD });
-  await expect(card.locator(".kc-keyboard")).toBeVisible();
+test("with the keyboard prompt open the card keeps its height and the list still scrolls inside it", async ({ page }) => {
+  const card = await mount(page);
   await type(card, "odyssey");
   await expect(card.locator(".kc-search-results")).toBeVisible();
-  const fits = await page.evaluate(() => {
-    const r = document.querySelector("kodi-remote-card").shadowRoot.querySelector(".krc-card").getBoundingClientRect();
-    return r.bottom <= window.innerHeight + 1 || document.documentElement.scrollHeight <= window.innerHeight + 1;
-  });
-  expect(fits).toBe(true);
+  const measure = () =>
+    page.evaluate(() => {
+      const root = document.querySelector("kodi-remote-card").shadowRoot;
+      const c = root.querySelector(".krc-card").getBoundingClientRect();
+      const sc = root.querySelector(".kc-search-search .kc-search-scroll");
+      const kb = root.querySelector(".kc-keyboard")?.getBoundingClientRect();
+      return { height: Math.round(c.height), bottom: c.bottom, list: sc.clientHeight, canScroll: sc.scrollHeight > sc.clientHeight, kbInside: kb ? kb.top >= c.top && kb.bottom <= c.bottom : null, page: document.documentElement.scrollHeight };
+    });
+  const closed = await measure();
+  await page.evaluate((kb) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
+  await expect(card.locator(".kc-keyboard")).toBeVisible();
+  const open = await measure();
+  expect(open.height).toBe(closed.height);
+  expect(open.bottom).toBeLessThanOrEqual(844);
+  expect(open.page).toBeLessThanOrEqual(844);
+  expect(open.kbInside).toBe(true);
+  expect(open.list).toBeGreaterThanOrEqual(120);
+  expect(open.list).toBeLessThan(closed.list);
+  expect(open.canScroll).toBe(true);
   await shot(page, "search-keyboard");
 });
 
@@ -369,4 +413,162 @@ test("off: tabs still work, results dim", async ({ page }) => {
   await expect(card.locator(".krc-tabs")).toBeVisible();
   await card.locator("[data-tab=remote]").click();
   await expect(card.locator("[data-tab=search]")).toBeEnabled();
+});
+
+const active = (page) =>
+  page.evaluate(() => {
+    const el = document.querySelector("kodi-remote-card").shadowRoot.activeElement;
+    return el ? `${el.dataset.tab || ""}|${el.dataset.act || ""}|${el.dataset.i || ""}` : "";
+  });
+
+test("keyboard: a tab chosen with the arrow keys, Enter or Space keeps focus", async ({ page }) => {
+  const card = await mount(page, { tab: "remote" });
+  const tabs = card.locator(".krc-tabs [role=tab]");
+  await tabs.nth(0).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-controls", "krc-panel-search");
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(2)).toBeFocused();
+  await tabs.nth(0).focus();
+  await page.keyboard.press("Enter");
+  await expect(tabs.nth(0)).toBeFocused();
+  await tabs.nth(1).focus();
+  await page.keyboard.press("Space");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await tabs.nth(2).click();
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(card.locator("#krc-panel-library")).toHaveAttribute("role", "tabpanel");
+});
+
+test("keyboard: the menu, Play next, Add to queue and Load more keep focus after the list repaints", async ({ page }) => {
+  const card = await mount(page);
+  await type(card, "odyssey");
+  const rows = card.locator(".kc-search-results [data-row]");
+  await expect(rows).toHaveCount(4);
+  const menu = rows.nth(1).locator("[data-act=menu]");
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await expect(menu).toBeFocused();
+  await rows.nth(1).locator("[data-act=next]").focus();
+  await page.keyboard.press("Enter");
+  await expect(card.locator(".kc-search-search .kc-search-msg")).toHaveText("Plays next: 2001: A Space Odyssey");
+  await expect(menu).toBeFocused();
+  await page.keyboard.press("Enter");
+  await rows.nth(1).locator("[data-act=queue]").focus();
+  await page.keyboard.press("Space");
+  await expect(card.locator(".kc-search-search .kc-search-msg")).toHaveText("Added to the queue: 2001: A Space Odyssey");
+  await expect(menu).toBeFocused();
+  expect((await calls(page, "play")).map((c) => c.mode)).toEqual(["next", "queue"]);
+  const lib = await mount(page, { tab: "library" });
+  await lib.getByRole("button", { name: /Calibration/ }).click();
+  const more = lib.locator("[data-act=more]");
+  await expect(more).toBeVisible();
+  await more.focus();
+  await page.keyboard.press("Enter");
+  await expect(lib.locator("[data-row]")).toHaveCount(99);
+  await expect(more).toBeFocused();
+  expect(await active(page)).toBe("|more|");
+});
+
+test("two cards on one page keep separate searches, folders and calls", async ({ page }) => {
+  await mount(page);
+  const one = page.locator("kodi-remote-card").first();
+  await page.evaluate(() => window.mountCard({ state: window.fixtures.kodiState("idle"), append: true }));
+  const two = page.locator("kodi-remote-card").nth(1);
+  await two.locator("[data-tab=search]").click();
+  await type(one, "odyssey");
+  await two.locator(".kc-search-input").pressSequentially("fast", { delay: 15 });
+  await expect(one.locator(".kc-search-results [data-row]")).toHaveCount(4);
+  await expect(two.locator(".kc-search-results [data-row] .tx b")).toHaveText("Fast result");
+  await expect(two.locator(".kc-search-results [data-row] .ks-badge")).toHaveCount(0);
+  const queries = await page.evaluate(() => window.hasses.map((h) => h.calls.filter((c) => c.type === "kodi_remote/search").map((c) => c.query)));
+  expect(queries).toEqual([["odyssey"], ["fast"]]);
+  await two.locator("[data-tab=library]").click();
+  await two.getByRole("button", { name: /Calibration/ }).click();
+  await expect(two.locator(".kc-search-library .kc-search-title")).toHaveText("Calibration & Tests");
+  await expect(one.locator(".kc-search-search .kc-search-results")).toBeVisible();
+  await expect(one.locator(".kc-search-library .kc-search-ftop")).toBeHidden();
+});
+
+test("malformed recent-search storage is ignored, and the good entries survive", async ({ page }) => {
+  for (const bad of ["not json", '{"a":1}', "null", "42"]) {
+    const card = await mount(page, { storage: bad });
+    await expect(card.locator(".kc-search-input")).toBeVisible();
+    await expect(card.locator(".kc-search-recent")).toHaveCount(0);
+  }
+  const card = await mount(page, { storage: '[1,"fine",null,{"x":1},"also"]' });
+  await expect(card.locator(".kc-search-recent .ks-chip")).toHaveText(["fine", "also"]);
+  await type(card, "fast");
+  await expect(card.locator(".kc-search-results")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("kodi_remote.recent_searches"))).toBe('["fast","fine","also"]');
+});
+
+const PATH = "plugin://plugin.video.jellyfin/?mode=browse&id=9";
+const browses = (page) => calls(page, "browse").then((l) => l.filter((c) => c.path === PATH));
+
+test("a folder answer that arrives after Back is ignored", async ({ page }) => {
+  const card = await mount(page, { tab: "library" });
+  const lib = card.locator(".kc-search-library");
+  await page.evaluate((p) => window.holdBrowse(p), PATH);
+  await lib.getByRole("button", { name: /Calibration/ }).click();
+  await expect.poll(async () => (await browses(page)).length).toBe(1);
+  await lib.locator("[data-act=back]").click();
+  await expect(lib.locator(".kc-search-fixed")).toBeVisible();
+  await page.evaluate((p) => window.releaseBrowse(p), PATH);
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
+  await expect(lib.locator(".kc-search-fixed")).toBeVisible();
+  await expect(lib.locator("[data-row]")).toHaveCount(0);
+  await expect(lib.locator(".kc-search-ftop")).toBeHidden();
+});
+
+test("an older filtered folder answer never replaces a newer one", async ({ page }) => {
+  const card = await mount(page, { tab: "library" });
+  const lib = card.locator(".kc-search-library");
+  await lib.getByRole("button", { name: /Calibration/ }).click();
+  await expect(lib.locator("[data-row]")).toHaveCount(49);
+  await page.evaluate((p) => window.holdBrowse(p), PATH);
+  await lib.locator(".kc-search-filter").fill("pattern 11");
+  await expect.poll(async () => (await browses(page)).filter((c) => c.filter).length).toBe(1);
+  await lib.locator(".kc-search-filter").fill("pattern 12");
+  await expect.poll(async () => (await browses(page)).filter((c) => c.filter).length).toBe(2);
+  await page.evaluate((p) => window.releaseBrowse(p), PATH);
+  await expect(lib.locator(".kc-search-count")).toHaveText("2");
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
+  await expect(lib.locator(".kc-search-count")).toHaveText("2");
+  expect(await rowTitles(card, ".kc-search-library")).toEqual(["Test pattern 12", "Test pattern 120"]);
+});
+
+test("a folder answer that arrives after the box changed is ignored", async ({ page }) => {
+  const card = await mount(page, { tab: "library" });
+  const lib = card.locator(".kc-search-library");
+  await page.evaluate((p) => window.holdBrowse(p), PATH);
+  await lib.getByRole("button", { name: /Calibration/ }).click();
+  await expect.poll(async () => (await browses(page)).length).toBe(1);
+  await page.evaluate(() => {
+    window.hass.entities["media_player.living_room_kodi"].device_id = "dev2";
+    window.card.hass = window.hass;
+  });
+  await page.evaluate((p) => window.releaseBrowse(p), PATH);
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
+  await page.evaluate(() => window.hass.push("kodi_remote/subscribe", { state: window.fixtures.kodiState("playing") }));
+  await expect(lib.locator(".kc-search-fixed")).toBeVisible();
+  await expect(lib.locator("[data-row]")).toHaveCount(0);
+  await expect(lib.locator(".kc-search-ftop")).toBeHidden();
+});
+
+test("switching tabs while a search is in flight: the answer lands in its own tab", async ({ page }) => {
+  const card = await mount(page);
+  await page.evaluate(() => window.holdSearch("slow"));
+  await type(card, "slow");
+  await expect.poll(async () => (await searches(page)).length).toBe(1);
+  await card.locator("[data-tab=library]").click();
+  await card.locator("[data-tab=remote]").click();
+  await page.evaluate(() => window.releaseSearch("slow"));
+  await card.locator("[data-tab=search]").click();
+  await expect(card.locator(".kc-search-search .kc-search-results [data-row] .tx b")).toHaveText("Slow result");
+  await expect(card.locator(".kc-search-library [data-row]")).toHaveCount(0);
+  expect((await searches(page)).length).toBe(1);
 });

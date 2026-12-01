@@ -50,7 +50,7 @@ button.kc-search-main { min-height:52px; }
 .kc-search-poster img { width:100%; height:100%; object-fit:cover; }
 .kc-search-poster.sq { aspect-ratio:1; height:40px; }
 .kc-search-acts { display:flex; align-items:center; gap:var(--kr-s1); flex:none; }
-.kc-search-more { flex-basis:100%; display:flex; gap:var(--kr-s2); flex-wrap:wrap; padding:0 0 var(--kr-s2) 52px; }
+.kc-search-more { flex-basis:100%; display:flex; gap:var(--kr-s2); flex-wrap:wrap; padding:0 0 var(--kr-s2); padding-inline-start:52px; }
 .kc-search-more .ks-btn { height:36px; padding:0 var(--kr-s3); font-size:var(--kr-t-s); }
 .kc-search-chips { display:flex; flex-wrap:wrap; gap:var(--kr-s2); }
 .kc-search-msg { min-height:0; }
@@ -82,8 +82,9 @@ function writeRecent(list) {
 const safeUrl = (u) => (typeof u === "string" && /^(\/|data:image\/|https?:)/i.test(u) ? u : "");
 
 /** The ref `kodi_remote/play` takes for an item (C2 MediaRef rules). */
+const REF_KINDS = new Set(["movie", "tvshow", "season", "episode", "musicvideo", "artist", "album", "song", "set"]);
 export function refOf(item) {
-  if (item.id != null && item.kind) return { kind: item.kind, id: item.id };
+  if (item.id != null && REF_KINDS.has(item.kind)) return { kind: item.kind, id: item.id };
   if (item.playable && item.file) return { file: item.file };
   if (item.path) return { path: item.path };
   return null;
@@ -139,6 +140,8 @@ export class SearchTab {
     this._trail = [];
     this._folder = null;
     this._open = null;
+    this._refocus = "";
+    this._refocusTries = 0;
     this._addons = null;
     this._playingKey = "";
     this._recent = readRecent();
@@ -213,6 +216,8 @@ export class SearchTab {
   _click(event) {
     const el = event.target.closest("[data-act], [data-type], [data-chip], [data-addon]");
     if (!el || !this._root.contains(el)) return;
+    this._refocus = "";
+    this._refocusTries = 0;
     if (el.dataset.type) {
       this._type = el.dataset.type;
       this._root.querySelectorAll("[data-type]").forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
@@ -268,7 +273,7 @@ export class SearchTab {
         break;
       case "next":
       case "queue":
-        if (item) this._play(item, el.dataset.act, undefined);
+        if (item) this._play(item, el.dataset.act, undefined, el.dataset.i);
         break;
       default:
     }
@@ -404,7 +409,7 @@ export class SearchTab {
 
   // ---------- play ----------
 
-  async _play(item, mode, resume) {
+  async _play(item, mode, resume, at) {
     const ref = refOf(item);
     if (!ref || !this._view.target) return;
     try {
@@ -417,6 +422,7 @@ export class SearchTab {
     else if (mode === "queue") this._say(`Added to the queue: ${item.title}`);
     if (mode !== "now") {
       this._open = null;
+      this._refocus = JSON.stringify(["menu", String(at), null, null, null]); // the menu closes: focus goes back to its button
       this._paint();
     }
   }
@@ -446,9 +452,20 @@ export class SearchTab {
     const html = folder ? this._folderHtml(folder) : this._mode === "search" ? this._searchHtml() : this._libraryHtml();
     const at = this._scroll.scrollTop;
     if (html !== this._html) {
+      // Repainting replaces the buttons: remember which one had focus and focus its twin.
+      const active = this._root.getRootNode().activeElement;
+      if (!this._refocus && active && this._content.contains(active)) this._refocus = focusKey(active);
       this._html = html;
       this._content.innerHTML = html;
       this._scroll.scrollTop = at;
+      if (this._refocus) {
+        const twin = [...this._content.querySelectorAll("button")].find((b) => !b.disabled && focusKey(b) === this._refocus);
+        if (twin) {
+          twin.focus({ preventScroll: true });
+          this._refocus = "";
+        } else if (this._refocusTries++ > 0) this._refocus = "";
+        else this._refocusTries = 1;
+      }
     }
   }
 
@@ -456,7 +473,7 @@ export class SearchTab {
     const state = this._view.state;
     const playing = isPlaying(state, item);
     const browsable = !!item.browsable && !!item.path;
-    const canPlay = !!item.playable || (browsable && item.id != null);
+    const canPlay = !!refOf(item) && (!!item.playable || (browsable && item.id != null));
     const url = safeUrl(item.art?.poster) || safeUrl(item.art?.thumb);
     const square = ["album", "song", "artist", "folder", "addon", "genre"].includes(item.kind);
     const poster = `<span class="kc-search-poster${square ? " sq" : ""}">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : ic(iconFor(item), 20)}</span>`;
@@ -553,6 +570,8 @@ export class SearchTab {
     return `${this._listHtml(folder.items)}${more}`;
   }
 }
+
+const focusKey = (el) => JSON.stringify(["act", "i", "chip", "addon", "path"].map((k) => el.dataset[k] ?? null));
 
 function iconFor(item) {
   if (item.kind === "song" || item.kind === "album" || item.kind === "artist") return "musicNote";

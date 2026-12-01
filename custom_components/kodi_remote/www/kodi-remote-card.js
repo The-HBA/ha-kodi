@@ -177,8 +177,8 @@ class KodiRemoteCard extends HTMLElement {
     root.innerHTML = `<div class="ks ks-card krc-card"><div class="ks-head krc-head"></div>
       <div class="ks-tabs krc-tabs" role="tablist" hidden></div>
       <div class="ks-pane krc-pane"><div class="krc-status"></div><div class="krc-body" hidden>
-        <div class="krc-kb"></div><div class="krc-remote-pane"><div class="krc-short"></div><div class="krc-pad"></div><div class="krc-vol"></div></div>
-        <div class="krc-panel krc-search" hidden></div><div class="krc-panel krc-library" hidden></div></div></div></div>`;
+        <div class="krc-kb"></div><div class="krc-remote-pane" id="krc-panel-remote" role="tabpanel" aria-labelledby="krc-tab-remote"><div class="krc-short"></div><div class="krc-pad"></div><div class="krc-vol"></div></div>
+        <div class="krc-panel krc-search" id="krc-panel-search" role="tabpanel" aria-labelledby="krc-tab-search" hidden></div><div class="krc-panel krc-library" id="krc-panel-library" role="tabpanel" aria-labelledby="krc-tab-library" hidden></div></div></div></div>`;
     this._tabs = {};
     this._el = root.firstElementChild;
     this._slots = Object.fromEntries(["status", "kb", "short", "pad", "vol", "body", "remote-pane"].map((n) => [n, this._el.querySelector(`.krc-${n}`)]));
@@ -271,13 +271,15 @@ class KodiRemoteCard extends HTMLElement {
     el.innerHTML = html;
   }
 
+  // The buttons are built once and only their attributes change, so a tab chosen by key or tap keeps its focus.
   _fillTabs(tabs) {
-    const html = TABS.map(
-      ([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${id === this._tab}" tabindex="${id === this._tab ? 0 : -1}">${label}</button>`,
-    ).join("");
-    if (html !== tabs._html) {
-      tabs._html = html;
-      tabs.innerHTML = html;
+    if (!tabs.children.length) {
+      tabs.innerHTML = TABS.map(([id, label]) => `<button role="tab" id="krc-tab-${id}" data-tab="${id}" aria-controls="krc-panel-${id}">${label}</button>`).join("");
+    }
+    for (const button of tabs.children) {
+      const on = button.dataset.tab === this._tab;
+      button.setAttribute("aria-selected", String(on));
+      button.tabIndex = on ? 0 : -1;
     }
   }
 
