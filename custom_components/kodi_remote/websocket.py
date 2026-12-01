@@ -10,16 +10,26 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
+import weakref
 
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import device_registry as dr
 import voluptuous as vol
 
-from .const import CONF_OPEN_ADMIN, DOMAIN
-from .image_view import sign_state_art
+from .const import CONF_OPEN_ADMIN, CONF_SUBTITLE_TIMEOUT, DEFAULT_SUBTITLE_TIMEOUT, DOMAIN
+from .image_view import sign_state_art, signed_picture_url
 from .lib.control import ACTIONS, perform
 from .lib.exceptions import KodiAuthError, KodiError
+from .lib.library import (
+    PLAY_MODES,
+    SEARCH_KINDS,
+    SORT_FIELDS,
+    Library,
+    LibraryError,
+    is_system_path,
+)
+from .lib.models import MediaRef
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -191,3 +201,229 @@ async def control(
     finally:
         coordinator.async_kick()
     connection.send_result(msg["id"], {})
+
+
+# --- search, browse, play (P2.S3) ------------------------------------------------------
+
+_LIBRARIES: weakref.WeakKeyDictionary[Any, Library] = weakref.WeakKeyDictionary()
+SORT: Final = vol.Schema(
+    {
+        vol.Required("by"): vol.In(SORT_FIELDS),
+        vol.Optional("order", default="asc"): vol.In(("asc", "desc")),
+    }
+)
+BROWSE_FILTER: Final = vol.Schema(
+    {vol.Optional("text"): str, vol.Optional("watched"): bool}, extra=vol.PREVENT_EXTRA
+)
+
+
+def library_of(hass: HomeAssistant, entry: ConfigEntry) -> Library:
+    """Return the library of one box (it holds the 60 s folder copies)."""
+    coordinator = coordinator_of(hass, entry)
+    if (library := _LIBRARIES.get(coordinator)) is None:
+        library = _LIBRARIES[coordinator] = Library(coordinator.client)
+    return library
+
+
+def _ref(raw: dict[str, Any]) -> MediaRef:
+    """Return the `MediaRef` of a message, or raise `invalid_format`."""
+    try:
+        return MediaRef.from_dict(raw)
+    except ValueError as err:
+        raise LibraryError("invalid_format", str(err)) from err
+
+
+def _sign(hass: HomeAssistant, entry_id: str, items: list[dict[str, Any]]) -> None:
+    """Replace the Kodi picture URLs of item dicts by signed proxy paths (in place).
+
+    Signing also registers each URL with the coordinator, so the picture proxy serves it.
+    """
+    for item_dict in items:
+        item_dict["art"] = {
+            k: signed_picture_url(hass, entry_id, v) for k, v in item_dict["art"].items()
+        }
+        for cast in item_dict.get("cast") or ():
+            cast["thumb"] = signed_picture_url(hass, entry_id, cast.get("thumb"))
+
+
+def _listing(hass: HomeAssistant, entry: ConfigEntry, answer: dict[str, Any]) -> dict[str, Any]:
+    """Turn the `MediaItem`s of a folder or queue answer into signed dicts."""
+    answer["items"] = [i.to_dict() for i in answer["items"]]
+    _sign(hass, entry.entry_id, answer["items"])
+    return answer
+
+
+def _one(hass: HomeAssistant, entry: ConfigEntry, found: Any) -> dict[str, Any]:
+    payload = {"item": found.to_dict()}
+    _sign(hass, entry.entry_id, [payload["item"]])
+    return payload
+
+
+@command(
+    "kodi_remote/search",
+    {
+        vol.Required("query"): vol.All(str, vol.Strip, vol.Length(min=1, max=100)),
+        vol.Optional("kinds"): [vol.In(SEARCH_KINDS)],
+        vol.Optional("limit", default=20): vol.All(int, vol.Range(min=1, max=100)),
+    },
+)
+async def search(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Search the library by title; every kind in one Kodi batch."""
+    answer = await library_of(hass, entry).search(msg["query"], msg.get("kinds"), msg["limit"])
+    results = {k: [i.to_dict() for i in v] for k, v in answer["results"].items()}
+    for found in results.values():
+        _sign(hass, entry.entry_id, found)
+    connection.send_result(msg["id"], {**answer, "results": results})
+
+
+@command(
+    "kodi_remote/browse",
+    {
+        vol.Optional("path", default=None): vol.Any(None, str),
+        vol.Optional("start", default=0): vol.All(int, vol.Range(min=0)),
+        vol.Optional("limit", default=100): vol.All(int, vol.Range(min=1, max=500)),
+        vol.Optional("sort"): SORT,
+        vol.Optional("filter"): BROWSE_FILTER,
+        vol.Optional("refresh", default=False): bool,
+    },
+)
+async def browse(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """List one folder (library, add-on, source or our own list), paged."""
+    path = msg["path"]
+    if path is not None and is_system_path(path) and not is_allowed(connection, entry, ADMIN):
+        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+    answer = await library_of(hass, entry).browse(
+        path,
+        start=msg["start"],
+        limit=msg["limit"],
+        sort=msg.get("sort"),
+        filter_=msg.get("filter"),
+        refresh=msg["refresh"],
+    )
+    connection.send_result(msg["id"], _listing(hass, entry, answer))
+
+
+@command("kodi_remote/item", {vol.Required("item"): dict})
+async def item(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Details of one item, for the detail sheet."""
+    ref = _ref(msg["item"])
+    if (
+        ref.path is not None
+        and is_system_path(ref.path)
+        and not is_allowed(connection, entry, ADMIN)
+    ):
+        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+    found = await library_of(hass, entry).item(ref)
+    connection.send_result(msg["id"], _one(hass, entry, found))
+
+
+@command(
+    "kodi_remote/play",
+    {
+        vol.Required("item"): dict,
+        vol.Optional("mode", default="now"): vol.In(PLAY_MODES),
+        vol.Optional("resume", default=None): vol.Any(None, bool),
+    },
+)
+async def play(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Play now, next or at the end of the queue."""
+    ref = _ref(msg["item"])
+    if (
+        ref.path is not None
+        and is_system_path(ref.path)
+        and not is_allowed(connection, entry, ADMIN)
+    ):
+        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+    try:
+        answer = await library_of(hass, entry).play(ref, msg["mode"], msg["resume"])
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], answer)
+
+
+@command("kodi_remote/queue")
+async def queue(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Return the current play queue."""
+    answer = await library_of(hass, entry).queue()
+    connection.send_result(msg["id"], _listing(hass, entry, answer))
+
+
+@command("kodi_remote/watched", {vol.Required("item"): dict, vol.Required("watched"): bool})
+async def watched(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Mark a library item watched or not watched."""
+    try:
+        found = await library_of(hass, entry).set_watched(_ref(msg["item"]), watched=msg["watched"])
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], _one(hass, entry, found))
+
+
+@command(
+    "kodi_remote/subtitles/search",
+    {
+        vol.Optional("languages"): [vol.All(str, vol.Length(min=1, max=40))],
+        vol.Optional("addons"): [str],
+        vol.Optional("timeout"): vol.All(vol.Coerce(int), vol.Range(min=5, max=60)),
+    },
+)
+async def subtitles_search(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Search every installed subtitle add-on for the playing video."""
+    timeout = msg.get("timeout") or entry.options.get(CONF_SUBTITLE_TIMEOUT)
+    answer = await library_of(hass, entry).subtitles_search(
+        msg.get("languages") or None,
+        msg.get("addons"),
+        float(timeout or DEFAULT_SUBTITLE_TIMEOUT),
+    )
+    connection.send_result(msg["id"], answer)
+
+
+@command(
+    "kodi_remote/subtitles/load", {vol.Required("download"): vol.All(str, vol.Length(max=2048))}
+)
+async def subtitles_load(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    entry: ConfigEntry,
+) -> None:
+    """Download one subtitle result and switch to it."""
+    try:
+        answer = await library_of(hass, entry).subtitles_load(msg["download"])
+    finally:
+        coordinator_of(hass, entry).async_kick()
+    connection.send_result(msg["id"], answer)

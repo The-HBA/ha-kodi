@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from .core import Core, RpcError, failed, invalid_params
+from .core import Core, RpcError, failed, invalid_params, rpc
 from .store import copy, project, search
 
 if TYPE_CHECKING:
@@ -108,7 +108,33 @@ class LibraryMixin(Core):
             for key, value in item.items():
                 entry.setdefault(key, copy(value))
             entry.setdefault("label", item.get("title", ""))
+        for number, entry in merged.items():
+            entry.update(copy(self.edits.get((kind, number), {})))
         return list(merged.values())
+
+    @rpc(
+        "VideoLibrary.SetMovieDetails",
+        "VideoLibrary.SetEpisodeDetails",
+        "VideoLibrary.SetMusicVideoDetails",
+    )
+    def set_video_details(self, params: dict[str, Any]) -> str:
+        """Keep the changes (play count, resume point) so later reads show them.
+
+        Guess: real Kodi also updates `lastplayed` and the show's counts; this does not.
+        """
+        for kind, (id_field, _sources) in SOURCES.items():
+            if id_field in params and kind in ("movie", "episode", "musicvideo"):
+                if not self.find_item(kind, params[id_field]):
+                    raise self.unknown_id(f"VideoLibrary.Set{kind.title()}Details")
+                changes = {k: v for k, v in params.items() if k != id_field}
+                self.edits.setdefault((kind, params[id_field]), {}).update(copy(changes))
+                return "OK"
+        raise invalid_params()
+
+    def apply_edits(self, kind: str, item: dict[str, Any]) -> None:
+        """Show what `VideoLibrary.Set*Details` changed on an item of a recorded answer."""
+        number = item.get(SOURCES[kind][0], item.get("id"))
+        item.update(copy(self.edits.get((kind, number), {})))
 
     def find_item(self, kind: str, number: int) -> dict[str, Any] | None:
         return next((i for i in self.library_items(kind) if i["id"] == number), None)
@@ -119,7 +145,11 @@ class LibraryMixin(Core):
         """A library list: the recorded answer when the call was recorded, else a search."""
         recorded = self.store.exact(method, params, self.states())
         if recorded:
-            return self.entry_result(recorded)
+            result = self.entry_result(recorded)
+            kind, key = LISTS[method], next(k for m, k in SOURCES[LISTS[method]][1] if m == method)
+            for item in result.get(key, []):
+                self.apply_edits(kind, item)
+            return result
         kind = LISTS[method]
         key = next(k for m, k in SOURCES[kind][1] if m == method)
         pool = [
@@ -127,15 +157,19 @@ class LibraryMixin(Core):
         ]
         if method.endswith(("Episodes", "Movies", "Albums")) and "Recently" in method:
             pool.reverse()
-        if not pool:
-            raise failed()
+        if not pool:  # Kodi answers an empty library with no key and a zero total
+            return {"limits": {"start": 0, "end": 0, "total": 0}}
         items, limits = search(pool, params, params.get("properties", []))
         return {key: items, "limits": limits}
 
     def detail_answer(self, method: str, params: dict[str, Any]) -> Any:
         recorded = self.store.exact(method, params, self.states())
         if recorded:
-            return self.entry_result(recorded)
+            result = self.entry_result(recorded)
+            kind, key = DETAILS[method]
+            if isinstance(result, dict) and isinstance(result.get(key), dict):
+                self.apply_edits(kind, result[key])
+            return result
         kind, key = DETAILS[method]
         id_field = SOURCES[kind][0]
         item = self.find_item(kind, params.get(id_field, -1))
@@ -146,7 +180,9 @@ class LibraryMixin(Core):
     @staticmethod
     def entry_result(entry: Any) -> Any:
         if entry.error:
-            raise RpcError(entry.error["code"], entry.error["message"], entry.error.get("data"))
+            raise RpcError(
+                entry.error.get("code", -32000), entry.error["message"], entry.error.get("data")
+            )
         return copy(entry.result)
 
     def unknown_id(self, method: str) -> RpcError:
