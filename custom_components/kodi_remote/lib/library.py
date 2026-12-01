@@ -29,6 +29,9 @@ INVALID_PARAMS: Final = -32602
 PLUGIN_TIMEOUT: Final = 30.0
 COPY_SECONDS: Final = 60.0
 MAX_COPIES: Final = 64
+MAX_OFFERED: Final = 2000
+#: One folder is fetched up to this many entries (a library of 3,000 songs fits); the real total
+#: that Kodi reports is passed on as `kodi_total` when it is larger.
 MAX_FOLDER_ITEMS: Final = 5000
 MAX_SEARCH_FETCH: Final = 100
 EPISODE_BATCH: Final = 50
@@ -54,8 +57,6 @@ _TAGS = re.compile(r"\[/?(?:B|I|UPPERCASE|LOWERCASE|CAPITALIZE|LIGHT|COLOR[^\]]*
 _BREAKS = re.compile(r"\[CR\]", re.IGNORECASE)
 _AUDIO_EXT = frozenset({"mp3", "flac", "m4a", "aac", "ogg", "opus", "wav", "wma", "ape", "dts"})
 _PICTURE_EXT = frozenset({"jpg", "jpeg", "png", "gif", "bmp", "webp", "tif", "tiff"})
-#: Paths on the box's own file system: administrators only (contracts, C1 "Access").
-_SYSTEM_PREFIXES: Final = ("special://", "file://", "archive://", "/")
 
 DIR_PROPS: Final = [
     "title",
@@ -340,9 +341,50 @@ def clean(text: Any) -> str:
     return _TAGS.sub("", _BREAKS.sub(" ", text)).strip()
 
 
+_OPEN_SCHEMES: Final = frozenset(
+    {
+        "plugin", "videodb", "musicdb", "library", "kodi_remote",
+        "smb", "nfs", "http", "https", "ftp", "ftps", "sftp", "upnp", "dav", "davs", "afp",
+    }
+)  # fmt: skip
+#: Schemes that hold another address (or a file name); they count as what they wrap.
+_WRAPPER_SCHEMES: Final = frozenset(
+    {"zip", "rar", "archive", "stack", "multipath", "udf", "bluray", "image", "sevenzip", "apk"}
+)
+_MAX_UNWRAP: Final = 6
+
+
+def _is_system(text: str, depth: int) -> bool:
+    text = unquote(text).strip()
+    scheme, sep, rest = text.partition("://")
+    if depth > _MAX_UNWRAP or not sep or any(not c.isprintable() for c in text):
+        return True  # a file-system path, a relative path, or something odd
+    scheme = scheme.casefold()
+    if scheme in _OPEN_SCHEMES:
+        return False
+    if scheme not in _WRAPPER_SCHEMES:
+        return True  # special://, file://, anything not on the list
+    parts = [rest]
+    if scheme == "stack":
+        parts = rest.split(" , ")
+    elif scheme == "multipath":
+        parts = [p for p in rest.split("/") if p]
+    return not parts or any(_is_system(p, depth + 1) for p in parts)
+
+
 def is_system_path(path: str) -> bool:
-    """Whether a path is on the box's own file system (administrators only)."""
-    return path.startswith(_SYSTEM_PREFIXES) or bool(re.match(r"^[A-Za-z]:[\\/]", path))
+    """Whether a path or file may reach the box's own file system (administrators only).
+
+    An allow-list: only add-on, library, our own and network-source addresses are open.
+    The address is normalised first (spaces, case of the scheme, ``%`` escapes), and wrapper
+    schemes (``zip://``, ``stack://``, ...) count as what they wrap.
+    """
+    return _is_system(path, 0)
+
+
+def ref_is_system(ref: MediaRef) -> bool:
+    """Whether a reference points at the file system, by ``file`` or by ``path``."""
+    return any(is_system_path(x) for x in (ref.file, ref.path) if x is not None)
 
 
 def _number(raw: dict[str, Any], key: str) -> int | None:
@@ -666,6 +708,17 @@ async def active_player(client: KodiClient) -> dict[str, Any] | None:
     return next((p for p in players if p.get("type") == "video"), players[0])
 
 
+@dataclass(slots=True)
+class Copy:
+    """One folder kept for 60 s; ``seed`` keeps a random order the same from page to page."""
+
+    at: float
+    title: str
+    rows: list[Row]
+    seed: int
+    kodi_total: int
+
+
 class Library:
     """Everything of C1 that reads or plays Kodi's media, for one box."""
 
@@ -673,7 +726,9 @@ class Library:
         """Keep the client; the 60 s folder copies start empty."""
         self.client = client
         self._clock = clock
-        self._copies: OrderedDict[str, tuple[float, str, list[Row]]] = OrderedDict()
+        self._copies: OrderedDict[str, Copy] = OrderedDict()
+        #: Download addresses that a recent subtitle search returned; only these may be loaded.
+        self._offered: OrderedDict[str, None] = OrderedDict()
 
     # --- search ------------------------------------------------------------------------
 
@@ -717,19 +772,21 @@ class Library:
         refresh: bool = False,
     ) -> dict[str, Any]:
         """List one folder: from the 60 s copy, sorted, filtered and paged."""
+        kodi_total = 0
         if path is None:
             rows = [Row(i) for i in await self.root()]
-            title, parent = "", None
+            title, parent, seed = "", None, 0
         else:
-            title, rows = await self._folder(path, refresh=refresh)
+            copy = await self._folder(path, refresh=refresh)
+            title, rows, seed, kodi_total = copy.title, copy.rows, copy.seed, copy.kodi_total
             parent = parent_of(path)
         rows = self._filtered(rows, filter_ or {})
         if sort:
             if sort["by"] == "random":
-                rows = random.sample(rows, len(rows))
+                rows = random.Random(seed).sample(rows, len(rows))  # noqa: S311
             else:
                 rows = sorted(rows, key=_sort_key(sort["by"]), reverse=sort.get("order") == "desc")
-        return {
+        answer = {
             "path": path,
             "title": title,
             "parent": parent,
@@ -737,6 +794,9 @@ class Library:
             "start": start,
             "total": len(rows),
         }
+        if kodi_total > MAX_FOLDER_ITEMS:
+            answer["kodi_total"] = kodi_total  # the folder was cut at MAX_FOLDER_ITEMS
+        return answer
 
     @staticmethod
     def _filtered(rows: list[Row], rule: dict[str, Any]) -> list[Row]:
@@ -752,22 +812,25 @@ class Library:
             ]
         return rows
 
-    async def _folder(self, path: str, *, refresh: bool) -> tuple[str, list[Row]]:
+    async def _folder(self, path: str, *, refresh: bool) -> Copy:
         now = self._clock()
         cached = self._copies.get(path)
-        if cached and not refresh and now - cached[0] < COPY_SECONDS:
+        if cached and not refresh and now - cached.at < COPY_SECONDS:
             self._copies.move_to_end(path)
-            return cached[1], cached[2]
+            return cached
+        total = 0
         if path.startswith("kodi_remote://"):
             title, rows = await self._virtual(path)
         else:
             title = await self._title(path)
-            rows = await self._directory(path)
-        self._copies[path] = (self._clock(), title, rows)
+            rows, total = await self._directory(path)
+        seed = random.getrandbits(32)
+        copy = Copy(self._clock(), title, rows, seed, total)
+        self._copies[path] = copy
         self._copies.move_to_end(path)
         while len(self._copies) > MAX_COPIES:
             self._copies.popitem(last=False)
-        return title, rows
+        return copy
 
     async def _title(self, path: str) -> str:
         match = re.match(r"^plugin://([^/?]+)/?$", path)
@@ -782,7 +845,7 @@ class Library:
             return clean((answer or {}).get("addon", {}).get("name")) or match.group(1)
         return _folder_title(path)
 
-    async def _directory(self, path: str) -> list[Row]:
+    async def _directory(self, path: str) -> tuple[list[Row], int]:
         try:
             answer = await self.client.call(
                 "Files.GetDirectory",
@@ -796,7 +859,9 @@ class Library:
             )
         except KodiRpcError as err:
             raise _translate(err, "not_found", f"Kodi has no folder {path}") from err
-        return [_row(file_item(raw, path), raw) for raw in (answer or {}).get("files") or []]
+        files = (answer or {}).get("files") or []
+        total = int(((answer or {}).get("limits") or {}).get("total", len(files)))
+        return [_row(file_item(raw, path), raw) for raw in files], total
 
     # --- the root and our own paths ----------------------------------------------------
 
@@ -1231,6 +1296,11 @@ class Library:
         order = {n.casefold(): i for i, n in enumerate(names)}
         results = [r for outcome in outcomes for r in outcome[1]]
         results.sort(key=lambda r: (order.get(r["language"].casefold(), len(order)), -r["rating"]))
+        for result in results:
+            self._offered[result["download"]] = None
+            self._offered.move_to_end(result["download"])
+        while len(self._offered) > MAX_OFFERED:
+            self._offered.popitem(last=False)
         return {"results": results, "addons": [outcome[0] for outcome in outcomes]}
 
     async def _search_addon(
@@ -1282,6 +1352,8 @@ class Library:
         installed = await self.subtitle_addons()
         if not any(download.startswith(f"plugin://{a['addonid']}/") for a in installed):
             raise LibraryError("invalid_format", "download is not from a subtitle add-on")
+        if download not in self._offered:
+            raise LibraryError("invalid_format", "download was not offered by a subtitle search")
         try:
             answer = await self.client.call(
                 "Files.GetDirectory", {"directory": download}, timeout=PLUGIN_TIMEOUT

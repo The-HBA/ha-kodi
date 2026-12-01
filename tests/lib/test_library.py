@@ -23,6 +23,7 @@ from custom_components.kodi_remote.lib.library import (
     library_item,
     looks_like_action,
     parent_of,
+    ref_is_system,
 )
 from custom_components.kodi_remote.lib.models import MediaRef
 
@@ -771,6 +772,7 @@ async def test_subtitle_results_parse_flag_and_rating_pictures():
 async def test_subtitle_load_adds_switches_and_reports_the_index(library, kodi_sim):
     await library.play(FILM, "now", None)
     before = len(kodi_sim.player.subtitles)
+    await library.subtitles_search(ENGLISH_ARABIC, ["service.subtitles.opensubtitles-com"], 5)
     download = (
         "plugin://service.subtitles.opensubtitles-com/?action=download&id=8370539&language=Arabic"
     )
@@ -803,8 +805,121 @@ async def test_subtitle_load_checks_its_input(library, kodi_sim):
         "plugin://service.subtitles.opensubtitles-com\n/x",
     ):
         assert (await fail(library.subtitles_load(bad))).code == "invalid_format"
-    answer = await fail(
-        library.subtitles_load("plugin://service.subtitles.opensubtitles-com/?action=download&id=1")
-    )
-    assert answer.code == "download_failed"  # the add-on gave no file
+    # A well-formed address that no search returned is refused too.
+    unoffered = "plugin://service.subtitles.opensubtitles-com/?action=download&id=1"
+    assert (await fail(library.subtitles_load(unoffered))).code == "invalid_format"
     assert kodi_sim.writes_of("Player.AddSubtitle") == []
+
+
+async def test_subtitle_load_reports_a_download_that_gave_no_file():
+    search = "plugin://service.subtitles.x/?action=download&id=1"
+
+    def listing(params):
+        if "action=search" in params["directory"]:
+            return {"files": [{"file": search, "filetype": "file", "label": "English"}]}
+        return {"files": []}
+
+    stub = Stub(
+        {
+            "Player.GetActivePlayers": [{"playerid": 1, "type": "video"}],
+            "Addons.GetAddons": {"addons": [{"addonid": "service.subtitles.x", "name": "X"}]},
+            "Files.GetDirectory": listing,
+        }
+    )
+    library = Library(stub)
+    await library.subtitles_search(["English"], None, 5)
+    assert (await fail(library.subtitles_load(search))).code == "download_failed"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "special://home/",
+        "Special://home/",
+        "  special://home/",
+        "SPECIAL://home",
+        "special:/x",
+        "special%3a%2f%2fhome%2f",
+        "file:///etc/",
+        "/storage/",
+        "./a",
+        "../x",
+        "storage/x",
+        "",
+        "zip://%2fetc/",
+        "zip://special%3a%2f%2fhome%2fx.zip/",
+        "rar://%2fstorage%2fa.rar/",
+        "archive://%2fstorage%2fbackup%2fx.tar/",
+        "multipath://special%3a%2f%2fhome%2f/",
+        "multipath://smb%3a%2f%2fnas%2fa%2f/%2fstorage%2f/",
+        "stack://smb://nas/a.mkv , /storage/b.mkv",
+        "stack:///storage/a.mkv , /storage/b.mkv",
+        "udf://%2fstorage%2fa.iso/",
+        "bluray://%2fstorage%2fa.iso/",
+        "image://%2fstorage%2fa.png/",
+        "zip://zip://zip://zip://zip://zip://zip://zip://%2fetc/",
+        "weird://x/",
+        "plugin://a/\x00",
+    ],
+)
+def test_system_path_variants_are_all_caught(path):
+    assert is_system_path(path) is True
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "plugin://plugin.video.jellyfin/",
+        "Plugin://plugin.video.jellyfin/",
+        "videodb://movies/titles/",
+        "musicdb://",
+        "library://video/",
+        "kodi_remote://continue",
+        "smb://nas/films/",
+        "nfs://nas/films/",
+        "https://example.invalid/a.mkv",
+        "sftp://nas/a",
+        "zip://smb%3a%2f%2fnas%2fa.zip/",
+        "stack://smb://nas/a.mkv , smb://nas/b.mkv",
+    ],
+)
+def test_open_paths_stay_open(path):
+    assert is_system_path(path) is False
+
+
+def test_a_ref_is_system_by_file_or_by_path():
+    assert ref_is_system(MediaRef(file="special://home/x.mkv"))
+    assert ref_is_system(MediaRef(file="/storage/x.mkv"))
+    assert ref_is_system(MediaRef(path="/storage/"))
+    assert not ref_is_system(MediaRef(file="plugin://x/?play=1"))
+    assert not ref_is_system(MediaRef(kind="movie", id=1))
+
+
+async def test_random_order_is_the_same_on_every_page_of_one_copy(library):
+    path = "videodb://tvshows/titles/"
+    sort = {"by": "random", "order": "asc"}
+    first = await library.browse(path, limit=5, sort=sort)
+    second = await library.browse(path, start=5, limit=5, sort=sort)
+    whole = await library.browse(path, limit=500, sort=sort)
+    ids = [i.id for i in whole["items"]]
+    assert [i.id for i in first["items"]] + [i.id for i in second["items"]] == ids[:10]
+    assert len(set(ids)) == 12
+    refreshed = [
+        [i.id for i in (await library.browse(path, limit=500, sort=sort, refresh=True))["items"]]
+        for _ in range(4)
+    ]
+    assert any(order != ids for order in refreshed)  # a new copy shuffles again
+
+
+async def test_a_cut_folder_reports_kodis_real_total(client, monkeypatch):
+    real = client.call
+
+    async def call(method, params=None, *, timeout=None):
+        answer = await real(method, params, timeout=timeout)
+        if method == "Files.GetDirectory":
+            answer["limits"]["total"] = 9000
+        return answer
+
+    monkeypatch.setattr(client, "call", call)
+    library = Library(client)
+    assert (await library.browse("videodb://tvshows/titles/"))["kodi_total"] == 9000

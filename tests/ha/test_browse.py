@@ -163,7 +163,27 @@ async def test_browse_input_is_checked(ws, kodi_entry, kodi_sim, fields):
     assert library_calls(kodi_sim) == []
 
 
-@pytest.mark.parametrize("path", ["special://home/", "/storage/source-2/", "/storage/backup/"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "special://home/",
+        "Special://home/",
+        " special://home/",
+        "special:/x",
+        "/storage/source-2/",
+        "/storage/backup/",
+        "./a",
+        "../x",
+        "zip://%2fetc/",
+        "rar://%2fstorage%2fa.rar/",
+        "multipath://special%3a%2f%2fhome%2f/",
+        "stack:///storage/a.mkv , /storage/b.mkv",
+        "udf://%2fstorage%2fa.iso/",
+        "bluray://%2fstorage%2fa.iso/",
+        "image://%2fstorage%2fa.png/",
+        "file:///etc/",
+    ],
+)
 async def test_file_system_paths_are_for_administrators(  # noqa: PLR0917
     hass, hass_ws_client, hass_read_only_access_token, kodi_entry, kodi_sim, path
 ):

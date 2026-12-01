@@ -105,6 +105,7 @@ async def test_unknown_addon_and_bad_languages(ws, kodi_entry, playing):
 
 async def test_load_adds_the_subtitle_and_switches_to_it(ws, kodi_entry, kodi_sim, playing):
     before = len(playing.subtitles)
+    await call(ws, kodi_entry, SEARCH, languages=LANGUAGES, addons=[COM])
     answer = await call(ws, kodi_entry, LOAD, download=DOWNLOAD)
     assert answer["success"] is True
     result = answer["result"]
@@ -133,9 +134,30 @@ async def test_load_only_takes_subtitle_addon_addresses(
     assert kodi_sim.writes_of("Player.AddSubtitle") == []
 
 
-async def test_load_reports_a_download_that_gave_no_file(ws, kodi_entry, kodi_sim, playing):
+async def test_load_refuses_an_address_no_search_returned(ws, kodi_entry, kodi_sim, playing):
     answer = await call(
         ws, kodi_entry, LOAD, download=f"plugin://{COM}/?action=download&id=1&language=x"
     )
-    assert answer["error"]["code"] == "download_failed"
+    assert answer["error"]["code"] == "invalid_format"
     assert kodi_sim.writes_of("Player.AddSubtitle") == []
+    # After a search returned it, the same address is accepted.
+    await call(ws, kodi_entry, SEARCH, languages=LANGUAGES, addons=[COM])
+    assert (await call(ws, kodi_entry, LOAD, download=DOWNLOAD))["success"]
+
+
+@pytest.mark.parametrize(("option", "expected"), [(20, 20.0), (3, 15.0), (99, 15.0), ("x", 15.0)])
+async def test_a_bad_timeout_option_falls_back_to_the_default(  # noqa: PLR0917
+    hass, hass_ws_client, kodi_sim, monkeypatch, option, expected
+):
+    entry = await setup_kodi(hass, kodi_sim, subtitle_timeout=option)
+    ws = await hass_ws_client(hass)
+    seen = []
+
+    async def spy(self, languages, addons, timeout):
+        seen.append(timeout)
+        return {"results": [], "addons": []}
+
+    monkeypatch.setattr(Library, "subtitles_search", spy)
+    await call(ws, entry, SEARCH)
+    assert seen == [expected]
+    await hass.config_entries.async_unload(entry.entry_id)

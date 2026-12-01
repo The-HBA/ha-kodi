@@ -28,6 +28,7 @@ from .lib.library import (
     Library,
     LibraryError,
     is_system_path,
+    ref_is_system,
 )
 from .lib.models import MediaRef
 
@@ -225,6 +226,14 @@ def library_of(hass: HomeAssistant, entry: ConfigEntry) -> Library:
     return library
 
 
+def _admin_for_system(
+    connection: websocket_api.ActiveConnection, entry: ConfigEntry, ref: MediaRef
+) -> None:
+    """Refuse a file-system `file` or `path` to a user who is not an administrator."""
+    if ref_is_system(ref) and not is_allowed(connection, entry, ADMIN):
+        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+
+
 def _ref(raw: dict[str, Any]) -> MediaRef:
     """Return the `MediaRef` of a message, or raise `invalid_format`."""
     try:
@@ -322,12 +331,7 @@ async def item(
 ) -> None:
     """Details of one item, for the detail sheet."""
     ref = _ref(msg["item"])
-    if (
-        ref.path is not None
-        and is_system_path(ref.path)
-        and not is_allowed(connection, entry, ADMIN)
-    ):
-        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+    _admin_for_system(connection, entry, ref)
     found = await library_of(hass, entry).item(ref)
     connection.send_result(msg["id"], _one(hass, entry, found))
 
@@ -348,12 +352,7 @@ async def play(
 ) -> None:
     """Play now, next or at the end of the queue."""
     ref = _ref(msg["item"])
-    if (
-        ref.path is not None
-        and is_system_path(ref.path)
-        and not is_allowed(connection, entry, ADMIN)
-    ):
-        raise LibraryError("unauthorized", "paths on the box's file system are for administrators")
+    _admin_for_system(connection, entry, ref)
     try:
         answer = await library_of(hass, entry).play(ref, msg["mode"], msg["resume"])
     finally:
@@ -381,11 +380,21 @@ async def watched(
     entry: ConfigEntry,
 ) -> None:
     """Mark a library item watched or not watched."""
+    ref = _ref(msg["item"])
+    _admin_for_system(connection, entry, ref)
     try:
-        found = await library_of(hass, entry).set_watched(_ref(msg["item"]), watched=msg["watched"])
+        found = await library_of(hass, entry).set_watched(ref, watched=msg["watched"])
     finally:
         coordinator_of(hass, entry).async_kick()
     connection.send_result(msg["id"], _one(hass, entry, found))
+
+
+def _subtitle_timeout(asked: Any, option: Any) -> float:
+    """Return the per-add-on timeout (5 to 60 s): the request's, the option's, or the default."""
+    for value in (asked, option):
+        if isinstance(value, int | float) and not isinstance(value, bool) and 5 <= value <= 60:  # noqa: PLR2004
+            return float(value)
+    return float(DEFAULT_SUBTITLE_TIMEOUT)
 
 
 @command(
@@ -403,11 +412,10 @@ async def subtitles_search(
     entry: ConfigEntry,
 ) -> None:
     """Search every installed subtitle add-on for the playing video."""
-    timeout = msg.get("timeout") or entry.options.get(CONF_SUBTITLE_TIMEOUT)
     answer = await library_of(hass, entry).subtitles_search(
         msg.get("languages") or None,
         msg.get("addons"),
-        float(timeout or DEFAULT_SUBTITLE_TIMEOUT),
+        _subtitle_timeout(msg.get("timeout"), entry.options.get(CONF_SUBTITLE_TIMEOUT)),
     )
     connection.send_result(msg["id"], answer)
 

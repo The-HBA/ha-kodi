@@ -87,15 +87,37 @@ async def test_play_errors(ws, kodi_entry, kodi_sim):
     assert kodi_sim.player is None
 
 
-async def test_playing_a_file_system_folder_is_for_administrators(
-    hass, hass_ws_client, hass_read_only_access_token, kodi_entry, kodi_sim
+SYSTEM_REFS = [
+    {"path": "/storage/source-2/"},
+    {"path": "Special://home/"},
+    {"path": "zip://%2fetc/"},
+    {"file": "special://home/x.mkv"},
+    {"file": "/storage/x.mkv"},
+    {"file": " special://home/x.mkv"},
+    {"file": "stack:///storage/a.mkv , /storage/b.mkv"},
+    {"file": "multipath://special%3a%2f%2fhome%2f/"},
+    {"file": "../x.mkv"},
+    {"file": "udf://%2fstorage%2fa.iso/"},
+]
+
+
+@pytest.mark.parametrize("ref", SYSTEM_REFS)
+async def test_file_system_refs_are_for_administrators(  # noqa: PLR0917
+    hass, hass_ws_client, hass_read_only_access_token, kodi_entry, kodi_sim, ref
 ):
     user = await hass_ws_client(hass, hass_read_only_access_token)
-    answer = await call(user, kodi_entry, PLAY, item={"path": "/storage/source-2/"})
-    assert answer["error"]["code"] == "unauthorized"
+    for command, fields in (
+        (PLAY, {}),
+        ("kodi_remote/item", {}),
+        ("kodi_remote/watched", {"watched": True}),
+    ):
+        answer = await call(user, kodi_entry, command, item=ref, **fields)
+        assert answer["error"]["code"] == "unauthorized", (command, ref)
     assert kodi_sim.writes_of("Player.Open") == []
-    item = await call(user, kodi_entry, "kodi_remote/item", item={"path": "special://home/"})
-    assert item["error"]["code"] == "unauthorized"
+    assert not [c for c in kodi_sim.calls if c.method == "Files.GetFileDetails"]
+    admin = await hass_ws_client(hass)
+    answer = await call(admin, kodi_entry, PLAY, item=ref)
+    assert answer["success"] or answer["error"]["code"] != "unauthorized"
 
 
 async def test_item_details(ws, kodi_entry, hass_client_no_auth, hass):
