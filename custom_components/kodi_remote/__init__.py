@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
 from .coordinator import KodiCoordinator
@@ -18,7 +19,7 @@ from .frontend import async_register_frontend
 from .image_view import KodiImageView
 from .lib.client import KodiClient
 from .lib.exceptions import KodiAuthError, KodiError
-from .websocket import async_register_commands
+from .websocket import HOME_STORE_VERSION, async_register_commands
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -78,6 +79,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool
 
 async def _reload(hass: HomeAssistant, entry: KodiConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> None:
+    """Delete the saved dashboard home of a box that is removed."""
+    await Store(hass, HOME_STORE_VERSION, f"{DOMAIN}.home.{entry.entry_id}").async_remove()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: KodiConfigEntry) -> bool:

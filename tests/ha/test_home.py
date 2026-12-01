@@ -6,6 +6,8 @@ import copy
 
 import pytest
 
+from custom_components.kodi_remote.lib.exceptions import KodiError
+from custom_components.kodi_remote.lib.home import clean_layout
 from custom_components.kodi_remote.lib.models import HomeLayout
 
 from .conftest import setup_kodi
@@ -139,6 +141,17 @@ def too_many(key, template, n):
         {"pinned": [{**PIN, "ref": "x"}]},
         {"pinned": [{k: v for k, v in PIN.items() if k != "ref"}]},
         {"pinned": [PIN, PIN]},
+        {"pinned": [{**PIN, "ref": {"file": 123}}]},
+        {"pinned": [{**PIN, "ref": {"file": ["a"]}}]},
+        {"pinned": [{**PIN, "ref": {"path": 123}}]},
+        {"pinned": [{**PIN, "ref": {"path": ["a"]}}]},
+        {"pinned": [{**PIN, "ref": {"file": ""}}]},
+        {"pinned": [{**PIN, "ref": {"path": "x" * 2049}}]},
+        {"pinned": [{**PIN, "ref": {"kind": "movie", "id": True}}]},
+        {"pinned": [{**PIN, "ref": {"kind": "movie", "id": -1}}]},
+        {"pinned": [{**PIN, "ref": {"kind": ["movie"], "id": 1}}]},
+        {"rows": [{**ROW, "id": "a\n"}]},
+        {"shortcuts": [{**SHORTCUT, "icon": "mdi:movie\n"}]},
         too_many("rows", ROW, 31),
         too_many("shortcuts", SHORTCUT, 31),
         too_many("pinned", PIN, 101),
@@ -232,6 +245,46 @@ async def test_an_unusable_stored_file_falls_back_to_the_default(
     }
     ws = await hass_ws_client(hass)
     answer = await call(ws, entry, GET)
-    assert answer["result"] == {"layout": HomeLayout.default().to_dict(), "revision": 0}
-    saved = await call(ws, entry, SET, layout=LAYOUT, revision=0)
-    assert saved["result"]["revision"] == 1
+    assert answer["result"] == {"layout": HomeLayout.default().to_dict(), "revision": 4}
+    saved = await call(ws, entry, SET, layout=LAYOUT, revision=4)
+    assert saved["result"]["revision"] == 5
+
+
+async def test_a_stored_layout_that_fails_validation_keeps_its_revision(
+    hass, hass_ws_client, hass_storage, kodi_sim
+):
+    entry = await setup_kodi(hass, kodi_sim)
+    hass_storage[storage_key(entry)] = {
+        "version": 1,
+        "minor_version": 1,
+        "key": storage_key(entry),
+        "data": {"revision": 4, "layout": {"rows": "not a list"}},
+    }
+    ws = await hass_ws_client(hass)
+    answer = await call(ws, entry, GET)
+    assert answer["result"] == {"layout": HomeLayout.default().to_dict(), "revision": 4}
+    stale = await call(ws, entry, SET, layout=LAYOUT, revision=0)
+    assert stale["error"]["code"] == "conflict"
+    saved = await call(ws, entry, SET, layout=LAYOUT, revision=4)
+    assert saved["result"]["revision"] == 5
+
+
+async def test_removing_the_entry_deletes_its_saved_layout(
+    hass, hass_ws_client, hass_storage, kodi_sim
+):
+    entry = await setup_kodi(hass, kodi_sim)
+    ws = await hass_ws_client(hass)
+    await call(ws, entry, SET, layout=LAYOUT, revision=0)
+    assert storage_key(entry) in hass_storage
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert storage_key(entry) not in hass_storage
+
+
+@pytest.mark.parametrize(
+    "ref", [{"file": "x" * 5_000_000}, {"file": 123}, {"path": ["a"]}, {"kind": ["m"], "id": 1}]
+)
+def test_clean_layout_refuses_a_bad_ref_without_any_other_error(ref):
+    with pytest.raises(KodiError) as caught:
+        clean_layout(layout(pinned=[{**PIN, "ref": ref}]))
+    assert caught.value.code == "invalid_format"

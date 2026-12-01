@@ -150,6 +150,7 @@ async def test_a_kodi_error_in_raw_is_kodi_error(admin, kodi_entry):
         {"method": "A.b.c"},
         {"method": "A.b; drop"},
         {"method": "../x"},
+        {"method": "JSONRPC.Version\n"},
         {"method": ""},
         {"method": "JSONRPC.Version", "params": "x"},
         {"method": "JSONRPC.Version", "params": 5},

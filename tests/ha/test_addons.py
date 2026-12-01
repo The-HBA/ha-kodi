@@ -109,6 +109,7 @@ async def test_execute_takes_a_text_or_nothing(ws, kodi_entry, kodi_sim):
         ({"addon": JELLYFIN, "params": {"a": "x" * 2001}}, "invalid_format"),
         ({"addon": JELLYFIN, "params": 5}, "invalid_format"),
         ({"addon": ""}, "invalid_format"),
+        ({"addon": JELLYFIN + "\n"}, "invalid_format"),
         ({}, "invalid_format"),
     ],
 )

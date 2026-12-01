@@ -475,7 +475,8 @@ async def _home_load(store: Store[dict[str, Any]]) -> tuple[dict[str, Any], int]
         try:
             return clean_layout(data.get("layout")), data["revision"]
         except LibraryError:
-            pass
+            # Never lower the revision: an old client must not overwrite with a stale one.
+            return HomeLayout.default().to_dict(), data["revision"]
     return HomeLayout.default().to_dict(), 0
 
 
@@ -509,7 +510,10 @@ async def home_set(
         stored, revision = await _home_load(store)
         if msg["revision"] != revision:
             raise LibraryError("conflict", "the layout was saved by someone else; reload it")
-        added = system_targets(layout) - system_targets(stored)
+        try:
+            added = system_targets(layout) - system_targets(stored)
+        except (TypeError, ValueError, KeyError) as err:
+            raise LibraryError("invalid_format", "the layout has an unusable path") from err
         if added and not is_allowed(connection, entry, ADMIN):
             raise LibraryError(
                 "unauthorized", "paths on the box's file system are for administrators"

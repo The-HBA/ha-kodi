@@ -13,8 +13,8 @@ from typing import Any, Final
 from .library import LibraryError, is_system_path, ref_is_system
 from .models import MediaRef
 
-ID: Final = re.compile(r"^[a-z0-9_-]{1,64}$")
-ICON: Final = re.compile(r"^mdi:[a-z0-9-]{1,60}$")
+ID: Final = re.compile(r"[a-z0-9_-]{1,64}")
+ICON: Final = re.compile(r"mdi:[a-z0-9-]{1,60}")
 STYLES: Final = ("poster", "landscape", "square", "list")
 MAX_ROWS: Final = 30
 MAX_SHORTCUTS: Final = 30
@@ -40,7 +40,7 @@ def _fields(raw: Any, where: str, allowed: set[str]) -> dict[str, Any]:
 
 def _id(raw: dict[str, Any], where: str, seen: set[str]) -> str:
     value = raw.get("id")
-    if not isinstance(value, str) or not ID.match(value):
+    if not isinstance(value, str) or not ID.fullmatch(value):
         raise _bad(f"{where}: id is 1 to 64 characters of a-z, 0-9, _ and -")
     if value in seen:
         raise _bad(f"{where}: id {value} is used twice")
@@ -92,7 +92,7 @@ def clean_layout(raw: Any) -> dict[str, Any]:
     for s in _list(layout.get("shortcuts", []), "shortcuts", MAX_SHORTCUTS):
         s = _fields(s, "a shortcut", {"id", "title", "path", "icon"})  # noqa: PLW2901
         icon = s.get("icon")
-        if icon is not None and (not isinstance(icon, str) or not ICON.match(icon)):
+        if icon is not None and (not isinstance(icon, str) or not ICON.fullmatch(icon)):
             raise _bad("a shortcut icon is an mdi: name or null")
         shortcuts.append(
             {
@@ -107,7 +107,7 @@ def clean_layout(raw: Any) -> dict[str, Any]:
         p = _fields(p, "a pinned item", {"id", "title", "ref"})  # noqa: PLW2901
         try:
             ref = MediaRef.from_dict(p["ref"] if isinstance(p.get("ref"), dict) else {})
-        except ValueError as err:
+        except (ValueError, TypeError) as err:
             raise _bad(f"a pinned item: {err}") from err
         pinned.append(
             {

@@ -50,8 +50,8 @@ SYSTEM_CALLS: Final = {
 }
 NEEDS_CAPABILITY: Final = {"suspend": "cansuspend", "hibernate": "canhibernate"}
 
-ADDON_ID: Final = re.compile(r"^[A-Za-z0-9_.\-]{1,100}$")
-METHOD: Final = re.compile(r"^[A-Za-z]{1,40}\.[A-Za-z]{1,60}$")
+ADDON_ID: Final = re.compile(r"[A-Za-z0-9_.\-]{1,100}")
+METHOD: Final = re.compile(r"[A-Za-z]{1,40}\.[A-Za-z]{1,60}")
 MAX_PARAMS: Final = 50
 MAX_PARAM_TEXT: Final = 2000
 _STAMP = re.compile(r"^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\D|$)")
@@ -134,7 +134,7 @@ class Admin:
 
     async def addon(self, addon_id: str) -> dict[str, Any] | None:
         """One installed add-on, or None when Kodi does not know it."""
-        if not ADDON_ID.match(addon_id):
+        if not ADDON_ID.fullmatch(addon_id):
             raise LibraryError("invalid_format", "not an add-on id")
         try:
             answer = await self.client.call(
@@ -233,7 +233,7 @@ class Admin:
 
     async def raw(self, method: str, params: Any) -> Any:
         """Call any JSON-RPC method; a Kodi error comes back as `kodi_error`."""
-        if not METHOD.match(method):
+        if not METHOD.fullmatch(method):
             raise LibraryError("invalid_format", "a method looks like Namespace.Method")
         if params is not None and not isinstance(params, dict | list):
             raise LibraryError("invalid_format", "params is an object or a list")
