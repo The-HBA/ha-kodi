@@ -272,12 +272,6 @@ class KodiMediaPlayer(KodiEntity, MediaPlayerEntity):
         return art.get("poster") or art.get("thumb") or art.get("fanart")
 
     @property
-    def media_image_url(self) -> str | None:
-        """The signed picture proxy path of the poster (it serves only what it signed)."""
-        url = self._kodi_picture()
-        return signed_picture_url(self.hass, self.entry.entry_id, url) if url else None
-
-    @property
     def media_image_hash(self) -> str | None:
         """Stable while the picture is: the signed path changes, the Kodi URL does not."""
         url = self._kodi_picture()

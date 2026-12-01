@@ -85,7 +85,14 @@ async def test_call_method_answers_and_fires_the_old_event(hass, at, eid, kodi_s
     )  # fmt: skip
     assert answer == {eid: {"result": {"volume": kodi_sim.volume}}}
     await hass.async_block_till_done()
-    assert [e.data for e in events] == [
+    context = Context()
+    await act(
+        hass, "call_method", target=at, method="Application.GetProperties",
+        properties=["volume"], context=context,
+    )  # fmt: skip
+    await hass.async_block_till_done()
+    assert events[-1].context.id == context.id
+    assert [e.data for e in events[:1]] == [
         {
             "entity_id": eid,
             "result": {"volume": kodi_sim.volume},

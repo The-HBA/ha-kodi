@@ -188,3 +188,22 @@ async def test_turn_on_and_off_behave_as_on_the_player(hass, rid, kodi_sim):
     assert [e.data for e in on] == [{"entity_id": rid}]
     assert [e.data for e in off] == [{"entity_id": rid}]
     assert kodi_sim.writes == []  # turn_off_action is `none`
+
+
+async def test_a_sequence_with_a_power_action_sends_nothing_for_a_plain_user(hass, rid, kodi_sim):
+    user = await plain_user(hass)
+    for sequence in (["up", "quit"], ["screenshot", "up", "shutdown"]):
+        with pytest.raises(ServiceValidationError) as raised:
+            await send(hass, rid, sequence, context=Context(user_id=user.id))
+        assert raised.value.translation_key == "unauthorized"
+        assert kodi_sim.writes == []
+
+
+async def test_the_delays_have_a_total_cap(hass, rid, kodi_sim):
+    with pytest.raises(ServiceValidationError) as raised:
+        await send(hass, rid, ["up", "down"], num_repeats=10, delay_secs=5)  # 19 gaps of 5 s
+    assert raised.value.translation_key == "invalid_format"
+    assert "60" in str(raised.value)
+    assert kodi_sim.writes == []
+    await send(hass, rid, "up", num_repeats=3, delay_secs=0)  # no delay, no cap
+    assert len(kodi_sim.writes) == 3

@@ -205,13 +205,18 @@ class KodiEntity(CoordinatorEntity["KodiCoordinator"]):
         async with self.guard():
             await perform(self.client, action, value)
 
-    async def execute_action(self, name: Any) -> None:
-        """Send one Kodi action name (`Input.ExecuteAction`); power actions are admin-only."""
+    async def check_action(self, name: Any) -> str:
+        """Return the cleaned Kodi action name; refuse a bad one, or power for a plain user."""
         if not isinstance(name, str) or not ACTION_NAME.fullmatch(name.strip().casefold()):
             raise refusal("invalid_format", "an action name is lower-case letters and digits")
         name = name.strip().casefold()
         if name in POWER_ACTIONS and not await self.may_admin():
             raise refusal("unauthorized", f"{name} is for administrators")
+        return name
+
+    async def execute_action(self, name: Any) -> None:
+        """Send one Kodi action name (`Input.ExecuteAction`); power actions are admin-only."""
+        name = await self.check_action(name)
         async with self.guard():
             try:
                 await self.client.call("Input.ExecuteAction", {"action": name})

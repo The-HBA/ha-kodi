@@ -13,7 +13,7 @@ from homeassistant.components.remote import (
 )
 
 from .const import DOMAIN
-from .entity import ACTION_NAME, KodiEntity, refusal
+from .entity import KodiEntity, refusal
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -51,6 +51,7 @@ KEYS: Final = {
 MAX_REPEATS: Final = 100
 MAX_DELAY: Final = 10.0
 MAX_SENDS: Final = 200
+MAX_TOTAL_DELAY: Final = 60.0
 
 
 async def async_setup_entry(
@@ -70,6 +71,8 @@ def check_send(commands: list[Any], repeats: Any, delay: Any) -> None:
         raise refusal("invalid_format", f"num_repeats is a whole number, 1 to {MAX_REPEATS}")
     if not _is_number(delay, int | float) or not 0 <= delay <= MAX_DELAY:
         raise refusal("invalid_format", f"delay_secs is from 0 to {MAX_DELAY} seconds")
+    if (len(commands) * repeats - 1) * delay > MAX_TOTAL_DELAY:
+        raise refusal("invalid_format", f"the delays add up to more than {MAX_TOTAL_DELAY:g} s")
     if len(commands) * repeats > MAX_SENDS:
         raise refusal("invalid_format", f"at most {MAX_SENDS} keys in one call")
 
@@ -99,8 +102,8 @@ class KodiRemote(KodiEntity, RemoteEntity):
         # Check every name before the first key goes out: a typo must not leave half a sequence.
         names = [c.strip().casefold() for c in commands]
         for name in names:
-            if name not in KEYS and not ACTION_NAME.fullmatch(name):
-                raise refusal("invalid_format", f"not a key or Kodi action: {name}")
+            if name not in KEYS:  # names, and who may send them, are checked before the first key
+                await self.check_action(name)
         first = True
         for _ in range(repeats):
             for name in names:

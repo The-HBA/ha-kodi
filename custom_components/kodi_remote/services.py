@@ -92,10 +92,13 @@ async def call_method(entity: KodiMediaPlayer, call: ServiceCall) -> dict[str, A
                     "result": {"code": err.__cause__.rpc_code, "message": err.__cause__.message},
                     "result_ok": False,
                 },
+                context=call.context,
             )
         raise
     entity.hass.bus.async_fire(
-        EVENT_CALL_METHOD_RESULT, {**event, "result": result, "result_ok": True}
+        EVENT_CALL_METHOD_RESULT,
+        {**event, "result": result, "result_ok": True},
+        context=call.context,
     )
     return {"result": result}
 

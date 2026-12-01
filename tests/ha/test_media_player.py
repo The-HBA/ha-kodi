@@ -466,16 +466,12 @@ async def test_the_picture_comes_through_the_proxy_and_the_cache(
     assert again.status == 200
     assert len(kodi_sim.image_requests) == 1
     entity = hass.data["media_player"].get_entity(eid)
-    first, second = entity.media_image_url, entity.media_image_url
-    assert first == second  # one signature is reused, not a new one per read
-    assert first.startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=")
     assert entity.media_image_hash == entity.media_image_hash
     assert hass.data["kodi_remote"][kodi_entry.entry_id].is_issued(entity._kodi_picture())
 
 
 async def test_no_picture_when_nothing_plays(hass, eid):
     entity = hass.data["media_player"].get_entity(eid)
-    assert entity.media_image_url is None
     assert entity.media_image_hash is None
     assert await entity.async_get_media_image() == (None, None)
     assert "entity_picture" not in hass.states.get(eid).attributes
@@ -625,3 +621,74 @@ async def test_search_media_finds_library_items(ws, eid, kodi_sim):
 async def test_search_media_refuses_a_bad_query(ws, eid, query):
     answer = await search(ws, eid, search_query=query)
     assert answer["success"] is False
+
+
+# --- media-source ids ------------------------------------------------------------------
+
+
+def resolves_to(monkeypatch, url):
+    from homeassistant.components.media_source import PlayMedia  # noqa: PLC0415
+
+    async def resolve(hass, media_id, entity_id=None):
+        return PlayMedia(url, "video/mp4")
+
+    monkeypatch.setattr(
+        "custom_components.kodi_remote.media_player.media_source.async_resolve_media", resolve
+    )
+
+
+async def test_a_media_source_id_is_resolved_and_played(hass, eid, kodi_sim, monkeypatch):
+    resolves_to(monkeypatch, "http://example.invalid/clip.mp4")
+    await service(
+        hass, "play_media", eid, media_content_type="video",
+        media_content_id="media-source://media_source/local/clip.mp4",
+    )  # fmt: skip
+    assert kodi_sim.writes_of("Player.Open") == [
+        {"item": {"file": "http://example.invalid/clip.mp4"}}
+    ]
+
+
+async def test_a_relative_resolved_url_becomes_an_absolute_one(hass, eid, kodi_sim, monkeypatch):
+    resolves_to(monkeypatch, "/media/local/clip.mp4?authSig=abc")
+    hass.config.internal_url = "http://192.0.2.5:8123"
+    await service(
+        hass, "play_media", eid, media_content_type="video",
+        media_content_id="media-source://media_source/local/clip.mp4",
+    )  # fmt: skip
+    opened = kodi_sim.writes_of("Player.Open")[-1]["item"]["file"]
+    assert opened.startswith("http://192.0.2.5:8123/media/local/clip.mp4")
+
+
+async def test_an_unresolvable_media_source_id_is_an_error(hass, eid, kodi_sim):
+    from homeassistant.setup import async_setup_component  # noqa: PLC0415
+
+    assert await async_setup_component(hass, "media_source", {})
+    with pytest.raises(HomeAssistantError):
+        await service(
+            hass, "play_media", eid, media_content_type="video",
+            media_content_id="media-source://no_such_source/x.mp4",
+        )  # fmt: skip
+    assert kodi_sim.writes == []
+
+
+async def test_a_media_source_id_without_the_component_is_an_error(hass, eid, kodi_sim):
+    assert "media_source" not in hass.config.components
+    with pytest.raises(HomeAssistantError):
+        await service(
+            hass, "play_media", eid, media_content_type="video",
+            media_content_id="media-source://media_source/local/clip.mp4",
+        )  # fmt: skip
+    assert kodi_sim.writes == []
+
+
+async def test_the_resolved_url_gets_the_system_path_check(hass, eid, kodi_sim, monkeypatch):
+    resolves_to(monkeypatch, "file:///storage/videos/film.mkv")
+    user = await plain_user(hass)
+    with pytest.raises(ServiceValidationError) as raised:
+        await service(
+            hass, "play_media", eid, context=Context(user_id=user.id),
+            media_content_type="video",
+            media_content_id="media-source://media_source/local/clip.mp4",
+        )  # fmt: skip
+    assert raised.value.translation_key == "unauthorized"
+    assert kodi_sim.writes_of("Player.Open") == []
