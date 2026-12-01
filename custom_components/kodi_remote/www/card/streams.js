@@ -91,7 +91,8 @@ export function handleStreams(v, button) {
 
 // ---------- Subtitle search sheet ----------
 
-const sheet = { dialog: null, model: null, v: null };
+// One sheet per card, keyed by the card's root element, so cards never share or close each other's sheet.
+const sheets = new WeakMap();
 
 const stars = (n) =>
   `<span class="ks-stars" aria-label="${n} of 5">${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= n ? "on" : ""}">${ic(k <= n ? "star" : "starOutline", 14)}</span>`).join("")}</span>`;
@@ -99,11 +100,11 @@ const stars = (n) =>
 const statusText = (a) =>
   ({ ok: `${a.count} found`, empty: "nothing found", timeout: "timed out", error: a.message || "failed" })[a.status] || a.status;
 
-function renderSheet() {
+function renderSheet(sheet) {
   const m = sheet.model;
   const body = sheet.dialog.querySelector(".in");
   let html = "";
-  if (m.loading) {
+  if (m.loading === true) {
     html = `<div class="ks-skel"></div><div class="ks-skel"></div><div class="ks-skel"></div><div class="ks-note">${ic("magnify", 16)}Searching every subtitle add-on</div>`;
   } else if (m.error) {
     html = `<div class="ks-note error kc-streams-error">${ic("alertCircleOutline", 16)}<span>${esc(m.error)}</span></div>
@@ -137,68 +138,74 @@ function renderSheet() {
   body.innerHTML = html;
 }
 
-async function runSearch() {
+async function runSearch(sheet) {
   const { v, model } = sheet;
   Object.assign(model, { loading: true, error: "", loadError: "", results: [], addons: [] });
-  renderSheet();
+  renderSheet(sheet);
   try {
     const answer = await searchSubtitles(v.hass, v.target);
     Object.assign(model, { loading: false, results: answer.results || [], addons: answer.addons || [] });
   } catch (err) {
     Object.assign(model, { loading: false, error: err?.message || "The search failed" });
   }
-  if (sheet.dialog?.open) renderSheet();
+  if (sheet.dialog.open) renderSheet(sheet);
 }
 
-async function loadResult(download) {
+async function loadResult(sheet, download) {
   const { v, model } = sheet;
   model.loading = download;
   model.loadError = "";
-  const wasList = model.results;
-  renderSheet();
+  renderSheet(sheet);
   try {
     await loadSubtitle(v.hass, v.target, download);
     sheet.dialog.close();
   } catch (err) {
     model.loading = false;
-    model.results = wasList;
     model.loadError = err?.message || "The subtitle could not be loaded";
-    renderSheet();
+    renderSheet(sheet);
   }
+}
+
+function createSheet(v) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "ks-sheet bottom kc-streams-sheet";
+  dialog.setAttribute("aria-label", "Find subtitles online");
+  dialog.innerHTML = `<div style="display:flex;align-items:center;padding:8px 8px 0 24px">
+      <b class="ks-l" style="flex:1">Find subtitles online</b>
+      <button class="ks-ib" data-act="subs-close" aria-label="Close">${ic("close")}</button></div>
+    <div class="in" style="padding-top:8px"></div>`;
+  const sheet = { dialog, v, model: null };
+  dialog.addEventListener("click", (event) => {
+    const b = event.target.closest("[data-act]");
+    if (!b) {
+      if (event.target === dialog) dialog.close();
+      return;
+    }
+    const act = b.dataset.act;
+    if (act === "subs-close") dialog.close();
+    else if (act === "retry-subs") runSearch(sheet);
+    else if (act === "subs-filter") {
+      sheet.model.filter = b.dataset.lang;
+      renderSheet(sheet);
+    } else if (act === "subs-load") loadResult(sheet, b.dataset.download);
+  });
+  v.root.append(dialog);
+  return sheet;
 }
 
 export function openSearch(v) {
-  const root = v.root;
-  if (!sheet.dialog || !root.contains(sheet.dialog)) {
-    sheet.dialog = document.createElement("dialog");
-    sheet.dialog.className = "ks-sheet bottom kc-streams-sheet";
-    sheet.dialog.setAttribute("aria-label", "Find subtitles online");
-    sheet.dialog.innerHTML = `<div style="display:flex;align-items:center;padding:8px 8px 0 24px">
-        <b class="ks-l" style="flex:1">Find subtitles online</b>
-        <button class="ks-ib" data-act="subs-close" aria-label="Close">${ic("close")}</button></div>
-      <div class="in" style="padding-top:8px"></div>`;
-    sheet.dialog.addEventListener("click", (event) => {
-      const b = event.target.closest("[data-act]");
-      if (!b) {
-        if (event.target === sheet.dialog) sheet.dialog.close();
-        return;
-      }
-      const act = b.dataset.act;
-      if (act === "subs-close") sheet.dialog.close();
-      else if (act === "retry-subs") runSearch();
-      else if (act === "subs-filter") {
-        sheet.model.filter = b.dataset.lang;
-        renderSheet();
-      } else if (act === "subs-load") loadResult(b.dataset.download);
-    });
-    root.append(sheet.dialog);
+  let sheet = sheets.get(v.root);
+  if (!sheet || !v.root.contains(sheet.dialog)) {
+    sheet = createSheet(v);
+    sheets.set(v.root, sheet);
   }
-  sheet.v = v;
   sheet.model = { loading: true, error: "", loadError: "", results: [], addons: [], filter: "" };
   sheet.dialog.showModal();
-  runSearch();
+  runSearch(sheet);
 }
 
-export function closeSearch() {
-  if (sheet.dialog?.open) sheet.dialog.close();
+/** Close this card's sheet only. */
+export function closeSearch(v) {
+  const sheet = v?.root && sheets.get(v.root);
+  if (sheet?.dialog.open) sheet.dialog.close();
 }

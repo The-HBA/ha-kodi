@@ -16,7 +16,7 @@
 
       const ENTITY = "media_player.living_room_kodi";
       // Mount one card on a fake hass; `handlers` extend the websocket fakes; returns the hass.
-      window.mountCard = async ({ state, dark = false, handlers = {}, config = {} } = {}) => {
+      window.mountCard = async ({ state, dark = false, handlers = {}, config = {}, append = false } = {}) => {
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
@@ -31,7 +31,9 @@
         const card = document.createElement("kodi-media-card");
         card.setConfig({ type: "custom:kodi-media-card", entity: ENTITY, ...config });
         card.hass = hass;
-        document.getElementById("root").append(card);
+        const root = document.getElementById("root");
+        if (!append) root.replaceChildren();
+        root.append(card);
         window.hass = hass;
         window.card = card;
         if (state) hass.push("kodi_remote/subscribe", { state });

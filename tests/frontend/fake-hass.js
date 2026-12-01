@@ -11,6 +11,7 @@ export function createFakeHass({ handlers = {}, states = {}, entities = {}, user
     config: { time_zone: "Asia/Riyadh" },
     themes: { darkMode: false },
     calls,
+    unsubscribed: 0,
     async callWS(msg) {
       calls.push(msg);
       const handler = handlers[msg.type];
@@ -24,7 +25,10 @@ export function createFakeHass({ handlers = {}, states = {}, entities = {}, user
       async subscribeMessage(callback, msg) {
         calls.push(msg);
         subscribers.set(msg.type, callback);
-        return () => subscribers.delete(msg.type);
+        return () => {
+          subscribers.delete(msg.type);
+          hass.unsubscribed += 1;
+        };
       },
     },
     // Test helper: push one event to the subscriber of a command type.

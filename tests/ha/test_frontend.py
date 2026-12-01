@@ -26,9 +26,13 @@ async def _frontend_stub(hass: HomeAssistant) -> None:
     hass.data[DATA_EXTRA_MODULE_URL] = UrlManager(lambda *_: None, [])
 
 
-async def test_needs_frontend(hass: HomeAssistant) -> None:
+async def test_needs_frontend(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     del hass.data[DATA_EXTRA_MODULE_URL]
     assert not await async_register_frontend(hass)
+    assert "not registered" in caplog.text
+    # the failed call left no flag, so a later call (frontend loaded now) still registers
+    hass.data[DATA_EXTRA_MODULE_URL] = UrlManager(lambda *_: None, [])
+    assert await async_register_frontend(hass)
 
 
 async def test_registers_modules_once(hass: HomeAssistant) -> None:
@@ -50,3 +54,21 @@ async def test_static_path_serves_card(hass: HomeAssistant, hass_client_no_auth)
     response = await client.get(f"{STATIC_URL}/{CARD_MODULES[0]}")
     assert response.status == 200
     assert "kodi-media-card" in await response.text()
+
+
+async def test_submodules_and_css_are_served_with_revalidation(
+    hass: HomeAssistant, hass_client_no_auth
+) -> None:
+    assert await async_register_frontend(hass)
+    client = await hass_client_no_auth()
+    for path in ("card/now.js", "shared/tokens.css", "shared/components.css"):
+        response = await client.get(f"{STATIC_URL}/{path}")
+        assert response.status == 200, path
+        assert response.headers["Cache-Control"] == "no-cache"
+
+
+async def test_no_path_traversal(hass: HomeAssistant, hass_client_no_auth) -> None:
+    assert await async_register_frontend(hass)
+    client = await hass_client_no_auth()
+    for path in ("..%2Fmanifest.json", "%2e%2e/manifest.json", "card", "missing.js"):
+        assert (await client.get(f"{STATIC_URL}/{path}")).status in (400, 404), path

@@ -58,7 +58,7 @@ export function tickNow(root, v) {
   const prog = root.querySelector(".kc-now-trk");
   if (prog && !prog.dataset.drag) {
     const dur = player.duration || 0;
-    const pos = positionNow(player);
+    const pos = positionNow(player, v.elapsed);
     paintProgress(root, pos, dur, player, v.tz);
   }
   const vol = root.querySelector(".kc-now-sl");

@@ -84,7 +84,7 @@ class KodiMediaCard extends HTMLElement {
     this._feed?.stop();
     this._feed = null;
     this._feedKey = "";
-    closeSearch();
+    closeSearch(this._view);
   }
 
   // The object the tab modules work with; getters keep it current.
@@ -96,6 +96,7 @@ class KodiMediaCard extends HTMLElement {
         get state() { return card._state; },
         get target() { return card._target; },
         get root() { return card._el; },
+        get elapsed() { return card._feed?.elapsed ?? 0; },
         get tz() { return card._hass?.config?.time_zone; },
         send: (action, value) => card._send(action, value),
         tab: (name) => card._setTab(name),
@@ -239,11 +240,11 @@ class KodiMediaCard extends HTMLElement {
     } else if (!s.available || s.player?.state === "off") {
       html = `<div class="ks-note kmc-off">${ic("informationOutline", 16)}<span>Kodi is not reachable. Turn it on or check the network.</span></div>`;
     } else if (this._tab === "tracks") {
-      html = s.player.audio_streams?.length || s.player.subtitles?.length
+      html = s.player.player?.type === "video" && (s.player.audio_streams?.length || s.player.subtitles?.length)
         ? `<div class="kmc-tracks">${renderTracks(this._view)}</div>`
         : `<div class="ks-note">${ic("informationOutline", 16)}<span>Tracks appear when a video plays.</span></div>`;
     } else {
-      const video = s.player.item && s.player.state !== "idle";
+      const video = s.player.player?.type === "video" && s.player.item && s.player.state !== "idle";
       html = renderNow(this._view) + (video ? renderAudioGroup(this._view) + renderSubsGroup(this._view) : "");
     }
     pane.innerHTML = html;

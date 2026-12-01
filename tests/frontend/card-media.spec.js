@@ -215,3 +215,96 @@ test("the card is tied to one box through its entity", async ({ page }) => {
   await page.evaluate(() => window.mountCard({ state: null, config: { entity: "media_player.other" } }));
   await expect(page.locator("kodi-media-card .ks-note.error")).toContainText("is not a Kodi Remote player");
 });
+
+test("clock skew: the position clock ignores the server's updated_at", async ({ page }) => {
+  for (const skew of [-3600_000, 3600_000]) {
+    await page.goto("/tests/frontend/card.html");
+    await page.evaluate(
+      (ms) =>
+        window.mountCard({
+          state: window.fixtures.kodiState("playing", { updated_at: new Date(Date.now() + ms).toISOString() }),
+        }),
+      skew,
+    );
+    const pos = page.locator("kodi-media-card .kc-now-pos");
+    await expect(pos).toHaveText(/^30:4\d$/);
+    const first = await pos.textContent();
+    await expect.poll(() => pos.textContent(), { timeout: 4000 }).not.toBe(first);
+    expect(await pos.textContent()).toMatch(/^30:4\d$|^30:5\d$|^31:0\d$/);
+  }
+});
+
+test("a stopped feed ignores late events", async ({ page }) => {
+  await page.goto("/tests/frontend/card.html");
+  const calls = await page.evaluate(async () => {
+    const { KodiFeed } = await import("/custom_components/kodi_remote/www/shared/state.js");
+    let cb;
+    const hass = { connection: { subscribeMessage: async (c) => ((cb = c), () => {}) } };
+    let events = 0;
+    const feed = new KodiFeed(hass, { device_id: "d" }, () => (events += 1));
+    await new Promise((r) => setTimeout(r, 0));
+    cb({ state: { n: 1 } });
+    feed.stop();
+    cb({ state: { n: 2 } });
+    return { events, state: feed.state };
+  });
+  expect(calls).toEqual({ events: 1, state: { n: 1 } });
+});
+
+test("removing the card unsubscribes", async ({ page }) => {
+  await mount(page, "playing");
+  expect(await page.evaluate(() => window.hass.unsubscribed)).toBe(0);
+  await page.evaluate(() => window.card.remove());
+  await expect.poll(() => page.evaluate(() => window.hass.unsubscribed)).toBe(1);
+});
+
+test("two cards: removing one does not close the other's subtitle sheet", async ({ page }) => {
+  await mount(page, "playing");
+  await page.evaluate(() => window.mountCard({ state: window.fixtures.kodiState("playing"), append: true }));
+  const cards = page.locator("kodi-media-card");
+  await expect(cards).toHaveCount(2);
+  await cards.nth(1).locator("[data-act=find-subs]").first().click();
+  await expect(cards.nth(1).locator("dialog.kc-streams-sheet")).toBeVisible();
+  // card 0 has its own sheet; opening and removing it leaves card 1's open
+  await page.evaluate(() => {
+    const [first] = document.querySelectorAll("kodi-media-card");
+    first.shadowRoot.querySelector("[data-act=find-subs]").click();
+  });
+  await expect(cards.nth(0).locator("dialog.kc-streams-sheet")).toBeVisible();
+  await page.evaluate(() => document.querySelector("kodi-media-card").remove());
+  await expect(page.locator("kodi-media-card dialog.kc-streams-sheet")).toBeVisible();
+  await expect(page.locator("kodi-media-card dialog.kc-streams-sheet[open]")).toHaveCount(1);
+});
+
+test("audio-only playback shows no audio or subtitle groups", async ({ page }) => {
+  await mount(page, "playing", {
+    extra: { player: { id: 0, type: "audio" }, item: { kind: "song", title: "A song", subtitle: "Artist" }, subtitles: [] },
+  });
+  const c = page.locator("kodi-media-card");
+  await expect(c.locator(".kc-now-title")).toHaveText("A song");
+  await expect(c.locator(".kc-streams-audio, .kc-streams-subs")).toHaveCount(0);
+  await c.locator("[data-tab=tracks]").click();
+  await expect(c.locator(".kmc-pane")).toContainText("Tracks appear when a video plays");
+});
+
+test("text from Kodi is rendered inert", async ({ page }) => {
+  const evil = "<img src=x onerror=\"window.__xss=1\">";
+  await page.goto("/tests/frontend/card.html");
+  await page.evaluate((e) => {
+    const f = window.fixtures;
+    const state = f.kodiState("playing", {
+      item: f.item({ title: e, subtitle: e, art: { poster: `x" onerror="window.__xss=2`, fanart: null, thumb: null, clearlogo: null } }),
+      subtitles: [{ ...f.subtitles[0], language: null, name: e }],
+      current_subtitle: 0,
+    });
+    window.mountCard({ state });
+  }, evil);
+  const c = page.locator("kodi-media-card");
+  await expect(c.locator(".kc-now-title")).toHaveText(evil);
+  await expect(c.locator(".kc-streams-subs")).toContainText(evil);
+  await c.locator("[data-tab=tracks]").click();
+  await expect(c.locator(".kc-streams-subs-list")).toContainText(evil);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__xss)).toBeUndefined();
+  expect(await page.evaluate(() => document.querySelector("kodi-media-card").shadowRoot.querySelectorAll("[onerror]").length)).toBe(0);
+});
