@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pytest
 
+from tools.kodi_sim.pytest_plugin import kodi_sim  # noqa: F401
+
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:

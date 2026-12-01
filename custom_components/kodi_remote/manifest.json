@@ -2,6 +2,7 @@
   "domain": "kodi_remote",
   "name": "Kodi Remote",
   "codeowners": ["@The-HBA"],
+  "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/The-HBA/ha-kodi-remote",
   "integration_type": "device",
@@ -9,5 +10,6 @@
   "issue_tracker": "https://github.com/The-HBA/ha-kodi-remote/issues",
   "loggers": ["custom_components.kodi_remote"],
   "requirements": [],
-  "version": "0.0.1"
+  "version": "0.0.1",
+  "zeroconf": [{"type": "_xbmc-jsonrpc-h._tcp.local."}]
 }
