@@ -26,7 +26,7 @@ export function iconName(mdi) {
 /** The Kodi window that shows a shortcut's path (GUI.ActivateWindow). */
 export function windowFor(path) {
   const p = String(path || "");
-  return p.startsWith("musicdb://") || /^plugin:\/\/plugin\.(audio|music)\./.test(p) ? "music" : "videos";
+  return p.startsWith("musicdb://") || p.startsWith("library://music") || /^plugin:\/\/plugin\.(audio|music)\./.test(p) ? "music" : "videos";
 }
 
 export function renderShortcuts(shortcuts) {
@@ -92,19 +92,49 @@ export function bindRemote(root, getView) {
     v.send(action);
   };
 
+  // Touch: nothing is sent on press (the finger may start a scroll); a tap sends on release, a hold (450 ms)
+  // sends and repeats, a cancelled press (scroll) sends nothing. Mouse and pen send on press.
+  let pending = null;
+  // Listeners on the window live only while a key is held, so a removed card leaves none behind.
+  const hidden = () => document.hidden && halt();
+  function halt() {
+    stop();
+    pending = null;
+    window.removeEventListener("blur", halt);
+    document.removeEventListener("pointerup", halt);
+    document.removeEventListener("visibilitychange", hidden);
+  }
+  const begin = (action) => {
+    timer = setTimeout(() => {
+      pending = null;
+      fire(action);
+      timer = setInterval(() => fire(action), REPEAT_EVERY);
+    }, REPEAT_DELAY);
+  };
   root.addEventListener("pointerdown", (event) => {
     const button = event.target.closest("[data-key]");
     if (!button || event.button > 0 || !REPEATING.has(button.dataset.key)) return;
     const action = button.dataset.key;
     stop();
-    fire(action);
-    button.setPointerCapture?.(event.pointerId);
-    timer = setTimeout(() => {
-      fire(action);
-      timer = setInterval(() => fire(action), REPEAT_EVERY);
-    }, REPEAT_DELAY);
+    pending = null;
+    try {
+      button.setPointerCapture?.(event.pointerId);
+    } catch {
+      /* a pointer that is not active cannot be captured */
+    }
+    if (event.pointerType === "touch") pending = action;
+    else fire(action);
+    begin(action);
+    window.addEventListener("blur", halt);
+    document.addEventListener("pointerup", halt);
+    document.addEventListener("visibilitychange", hidden);
   });
-  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) root.addEventListener(type, stop);
+  root.addEventListener("pointerup", () => {
+    const tap = pending;
+    halt();
+    if (tap) fire(tap);
+  });
+  for (const type of ["pointercancel", "lostpointercapture"]) root.addEventListener(type, halt);
   root.addEventListener("contextmenu", (event) => {
     if (event.target.closest("[data-key]")) event.preventDefault();
   });
@@ -122,5 +152,5 @@ export function bindRemote(root, getView) {
     const item = short && v.shortcuts?.[Number(short.dataset.short)];
     if (item) v.send("activate_window", { window: windowFor(item.path), parameters: [item.path] });
   });
-  return stop;
+  return halt;
 }

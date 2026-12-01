@@ -147,7 +147,7 @@ class KodiRemoteCard extends HTMLElement {
     try {
       const answer = await call(this._hass, this._target, "home/get");
       if (key !== this._feedKey) return;
-      this._shortcuts = Array.isArray(answer?.layout?.shortcuts) ? answer.layout.shortcuts : [];
+      this._shortcuts = Array.isArray(answer?.layout?.shortcuts) ? answer.layout.shortcuts.filter((x) => !String(x?.path || "").startsWith("kodi_remote://")) : [];
     } catch {
       if (key !== this._feedKey) return;
       this._shortcuts = [];

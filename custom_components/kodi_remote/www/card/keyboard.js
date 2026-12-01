@@ -12,7 +12,7 @@ export function renderKeyboard(keyboard) {
   const attrs = type === "password" ? ' type="password" autocomplete="off"' : type === "number" ? ' type="text" inputmode="numeric"' : ' type="text"';
   return `<div class="ks-grp is-ask kc-keyboard" role="group" aria-label="Kodi asks for text"><div class="ks-gh"><b>Kodi asks for text</b></div>
 <div class="ks-sec ks-s kc-keyboard-title" dir="auto">${esc(keyboard.title || "Enter text")}</div>
-<label class="ks-field"><input class="kc-keyboard-input"${attrs} value="${esc(keyboard.value || "")}" aria-label="Text for Kodi" enterkeyhint="send" autocapitalize="off"></label>
+<label class="ks-field"><input class="kc-keyboard-input"${attrs} ${type === "password" ? "" : ` value="${esc(keyboard.value || "")}"`} dir="auto" aria-label="Text for Kodi" enterkeyhint="send" autocapitalize="off"></label>
 <div class="kc-keyboard-row"><button class="ks-btn line" data-kb="cancel">Cancel</button><button class="ks-btn fill" data-kb="send">${ic("send", 18)}Send to Kodi</button></div></div>`;
 }
 
@@ -37,7 +37,7 @@ export function bindKeyboard(root, getView) {
     else submit();
   });
   root.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && event.target.closest?.(".kc-keyboard-input") && !event.isComposing) {
+    if (event.key === "Enter" && event.target.closest?.(".kc-keyboard-input") && !event.isComposing && event.keyCode !== 229) {
       event.preventDefault();
       submit();
     }

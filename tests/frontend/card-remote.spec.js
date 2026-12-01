@@ -332,3 +332,98 @@ test("editor: choose the player", async ({ page }) => {
   });
   expect(config).toEqual({ type: "custom:kodi-remote-card", entity: "media_player.a" });
 });
+
+// Synthetic pointer events on one key of the card.
+const pointer = (page, key, type, pointerType = "touch") =>
+  page.evaluate(
+    ([k, t, pt]) => {
+      const el = document.querySelector("kodi-remote-card").shadowRoot.querySelector(`[data-key=${k}]`);
+      el.dispatchEvent(new PointerEvent(t, { pointerType: pt, pointerId: 7, button: 0, bubbles: true, composed: true }));
+    },
+    [key, type, pointerType],
+  );
+const actions = async (page) => (await controlCalls(page)).map((x) => x.action);
+
+test("touch: a scroll (pointercancel) sends nothing, a tap sends once, a hold repeats", async ({ page }) => {
+  await mount(page);
+  await expect(page.locator("kodi-remote-card .ks-pad")).toBeVisible();
+  await pointer(page, "down", "pointerdown");
+  await pointer(page, "down", "pointercancel");
+  await page.waitForTimeout(700);
+  expect(await actions(page)).toEqual([]);
+  await pointer(page, "down", "pointerdown");
+  expect(await actions(page)).toEqual([]);
+  await pointer(page, "down", "pointerup");
+  await page.waitForTimeout(700);
+  expect(await actions(page)).toEqual(["down"]);
+  await pointer(page, "volume_up", "pointerdown");
+  await page.waitForTimeout(1000);
+  await pointer(page, "volume_up", "pointerup");
+  const n = (await actions(page)).filter((a) => a === "volume_up").length;
+  expect(n).toBeGreaterThanOrEqual(4);
+  await page.waitForTimeout(400);
+  expect((await actions(page)).filter((a) => a === "volume_up").length).toBe(n);
+});
+
+test("a mouse hold stops on pointercancel and on window blur", async ({ page }) => {
+  await mount(page);
+  await expect(page.locator("kodi-remote-card .ks-pad")).toBeVisible();
+  for (const stopper of ["cancel", "blur", "hidden"]) {
+    await pointer(page, "left", "pointerdown", "mouse");
+    await page.waitForTimeout(700);
+    if (stopper === "cancel") await pointer(page, "left", "pointercancel", "mouse");
+    else if (stopper === "blur") await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+    else {
+      await page.evaluate(() => {
+        Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+    }
+    const n = (await actions(page)).length;
+    expect(n, stopper).toBeGreaterThanOrEqual(2);
+    await page.waitForTimeout(400);
+    expect((await actions(page)).length).toBe(n);
+    await page.evaluate(() => delete document.hidden);
+    await page.evaluate(() => (window.hass.calls.length = 0));
+  }
+});
+
+test("shortcuts: library://music opens the music window; our own kodi_remote:// paths and unknown schemes", async ({ page }) => {
+  await page.goto("/tests/frontend/remote.html");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true");
+  await page.evaluate(() =>
+    window.mountCard({
+      state: window.fixtures.kodiState("playing"),
+      handlers: {
+        "kodi_remote/home/get": () => ({
+          layout: {
+            shortcuts: [
+              { id: "a", title: "Library music", path: "library://music/albums.xml", icon: null },
+              { id: "b", title: "Continue", path: "kodi_remote://continue", icon: null },
+              { id: "c", title: "Odd scheme", path: "foo://bar/", icon: null },
+            ],
+          },
+        }),
+      },
+    }),
+  );
+  const buttons = page.locator("kodi-remote-card .ks-short button");
+  await expect(buttons).toHaveCount(2);
+  await buttons.nth(0).click();
+  await buttons.nth(1).click();
+  expect((await controlCalls(page)).map((x) => x.value)).toEqual([
+    { window: "music", parameters: ["library://music/albums.xml"] },
+    { window: "videos", parameters: ["foo://bar/"] },
+  ]);
+});
+
+test("keyboard: Enter on an empty box sends an empty text; password prompts are not prefilled", async ({ page }) => {
+  await mount(page, "playing", { keyboard: { title: "Name", type: "keyboard", value: "old" } });
+  const c = page.locator("kodi-remote-card");
+  await c.locator(".kc-keyboard input").fill("");
+  await c.locator(".kc-keyboard input").press("Enter");
+  expect((await controlCalls(page)).at(-1).value).toEqual({ text: "", done: true });
+  await expect(c.locator(".kc-keyboard input")).toHaveAttribute("dir", "auto");
+  await push(page, "playing", { title: "Password", type: "password", value: "secret" });
+  await expect(c.locator(".kc-keyboard input")).toHaveValue("");
+});
