@@ -47,7 +47,7 @@ test("remote tab: pinned folders, d-pad, keys and volume fit 390 x 844 without s
   expect(await fits(page)).toEqual({ noScroll: true, bottom: true, wide: true });
   for (const b of await c.locator("button").all()) {
     const box = await b.boundingBox();
-    expect(box.height).toBeGreaterThanOrEqual(39);
+    if (box) expect(box.height).toBeGreaterThanOrEqual(39); // buttons of the hidden Search and Library tabs have no box
   }
   await shot(page, "remote-light");
 });

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi remote card: search test page</title>
+    <link rel="stylesheet" href="ha-theme-standin.css" />
+    <style>body { margin: 0; padding: 8px; background: var(--primary-background-color); font-family: Roboto, "Noto Sans", sans-serif; }</style>
+  </head>
+  <body class="t-light">
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      import * as fixtures from "./kodi-fixtures.js";
+      import "/custom_components/kodi_remote/www/kodi-remote-card.js";
+
+      const ENTITY = "media_player.living_room_kodi";
+      const SHORTCUTS = [
+        { id: "continue", title: "Continue watching", path: "kodi_remote://continue", icon: "mdi:play" },
+        { id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" },
+        { id: "tv", title: "TV shows", path: "videodb://tvshows/titles/", icon: "mdi:television" },
+        { id: "tests", title: "Calibration & Tests", path: "plugin://plugin.video.jellyfin/?mode=browse&id=9", icon: "mdi:hammer" },
+      ];
+      const SVG = (c) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="${c}"/></svg>`)}`;
+      const media = (extra) => ({ ...fixtures.item(), art: { poster: SVG("#667"), fanart: null, thumb: null, clearlogo: null }, ...extra });
+      const odyssey = media({ id: 327, title: "The Odyssey", year: 2026, subtitle: "2026", file: "plugin://plugin.video.jellyfin/?id=327", source: "library" });
+      const space = media({ id: 11, title: "2001: A Space Odyssey", year: 1968, subtitle: "1968", resume: { position: 1840, total: 8940 }, source: "library" });
+      const show = media({ kind: "tvshow", id: 9, title: "Odyssey 5", year: 2002, subtitle: "2002", playable: true, browsable: true, path: "videodb://tvshows/titles/9/" });
+      const episode = media({ kind: "episode", id: 80, title: "Pilot", subtitle: "S01E01 · Odyssey 5", show: "Odyssey 5", season: 1, episode: 1 });
+      const xss = media({ kind: "episode", id: 66, title: "<img src=x onerror=window.__xss=1>", subtitle: "<b>2020</b>", year: 2020, art: { poster: 'x" onerror="window.__xss=1', fanart: null, thumb: null, clearlogo: null } });
+      const arabic = media({ id: 67, title: "قصص الأنبياء", year: 2019, subtitle: "2019" });
+      const tests = Array.from({ length: 120 }, (_, i) => media({ kind: "video", id: null, title: `Test pattern ${i + 1}`, subtitle: null, year: null, file: `plugin://plugin.video.jellyfin/?id=t${i + 1}`, source: "plugin.video.jellyfin" }));
+      const folderOf = (title) => media({ kind: "folder", id: null, title, subtitle: null, year: null, playable: false, browsable: true, path: `plugin://x/${title}/`, art: { poster: null, fanart: null, thumb: null, clearlogo: null } });
+
+      // Test controls: `hold(query)` makes the search for that query wait until the returned function is called.
+      const holds = {};
+      window.holdSearch = (query) => {
+        let release;
+        const promise = new Promise((r) => (release = r));
+        holds[query] = { promise, release };
+        return true;
+      };
+      window.releaseSearch = (query) => holds[query]?.release();
+      window.failNext = null;
+
+      const search = async (msg) => {
+        const q = msg.query.toLowerCase();
+        if (holds[q]) await holds[q].promise;
+        if (window.failNext) {
+          const err = window.failNext;
+          window.failNext = null;
+          throw err;
+        }
+        const results = { movie: [], tvshow: [], episode: [], musicvideo: [], artist: [], album: [], song: [] };
+        if (q.includes("odyssey")) {
+          results.movie = [odyssey, space];
+          results.tvshow = [show];
+          results.episode = [episode];
+        } else if (q === "xss") results.movie = [xss];
+        else if (q === "arabic") results.movie = [arabic];
+        else if (q === "slow") results.movie = [media({ id: 500, title: "Slow result" })];
+        else if (q === "fast") results.movie = [media({ id: 501, title: "Fast result" })];
+        const wanted = msg.kinds || Object.keys(results);
+        const out = Object.fromEntries(wanted.map((k) => [k, results[k] || []]));
+        return { query: msg.query, results: out, totals: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])) };
+      };
+
+      const browse = (msg) => {
+        const path = msg.path;
+        let items = [];
+        if (path === "kodi_remote://addons/video") {
+          items = [
+            media({ kind: "addon", id: null, title: "Jellyfin", subtitle: "Jellyfin", playable: false, browsable: true, path: "plugin://plugin.video.jellyfin/" }),
+            media({ kind: "addon", id: null, title: "YouTube", playable: false, browsable: true, path: "plugin://plugin.video.youtube/" }),
+          ];
+        } else if (path === "videodb://tvshows/titles/9/") {
+          items = [1, 2].map((n) => media({ kind: "season", id: 90 + n, title: `Season ${n}`, subtitle: "8 episodes", year: null, playable: true, browsable: true, path: `videodb://tvshows/titles/9/${n}/` }));
+        } else if (path === "videodb://tvshows/titles/9/1/") {
+          items = [episode, { ...episode, id: 81, title: "The Second", subtitle: "S01E02 · Odyssey 5", episode: 2 }];
+        } else if (path === "kodi_remote://continue") {
+          items = [space, odyssey];
+        } else if (path === "plugin://plugin.video.jellyfin/?mode=browse&id=9") {
+          items = [
+            folderOf("Subfolder"),
+            media({ kind: "action", id: null, title: "Add server", playable: false, browsable: false }),
+            ...tests,
+          ];
+        } else if (path === "plugin://x/Subfolder/") items = [media({ kind: "video", id: null, title: "Nested clip", file: "plugin://x/clip", subtitle: null, year: null })];
+        else if (path === "videodb://broken/") throw { code: "kodi_error", message: "Kodi refused the folder" };
+        else if (path === "videodb://empty/") items = [];
+        else throw { code: "not_found", message: "Unknown folder" };
+        const text = msg.filter?.text?.toLowerCase();
+        if (text) items = items.filter((x) => x.title.toLowerCase().includes(text));
+        const start = msg.start || 0;
+        return { path, title: path === "kodi_remote://continue" ? "Continue watching" : path.includes("jellyfin/?mode=browse") ? "Calibration & Tests" : path.includes("9/1/") ? "Season 1" : path.includes("9/") ? "Odyssey 5" : "Folder", parent: null, items: items.slice(start, start + (msg.limit || 100)), start, total: items.length };
+      };
+
+      window.mountCard = async ({ state, dark = false, shortcuts = SHORTCUTS, extra = {} } = {}) => {
+        document.body.className = dark ? "t-dark" : "t-light";
+        const hass = createFakeHass({
+          states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
+          handlers: {
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
+            "kodi_remote/search": search,
+            "kodi_remote/browse": browse,
+            "kodi_remote/play": () => ({ playlist: 1, position: 0 }),
+            ...extra,
+          },
+        });
+        const card = document.createElement("kodi-remote-card");
+        card.setConfig({ type: "custom:kodi-remote-card", entity: ENTITY });
+        card.hass = hass;
+        const root = document.getElementById("root");
+        root.replaceChildren();
+        root.append(card);
+        window.hass = hass;
+        window.card = card;
+        if (state) hass.push("kodi_remote/subscribe", { state });
+        return true;
+      };
+      window.fixtures = fixtures;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>
