@@ -1,4 +1,8 @@
-"""Kodi client layer (no Home Assistant)."""
+"""Kodi client layer.
+
+Importing lib/ runs the package __init__, which needs Home Assistant; that lib/ itself
+never imports it is proven statically by tests/test_boundary.py.
+"""
 
 from __future__ import annotations
 

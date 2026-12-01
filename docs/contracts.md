@@ -25,7 +25,7 @@ The cards and the dashboard talk to the integration over Home Assistant's websoc
 
 **Target.** Every command except `kodi_remote/entries` names one Kodi box by `entry_id` (config entry id) or `device_id` (Home Assistant device id); exactly one of the two. An unknown id, or a box whose entry is not loaded, answers `not_found`.
 
-**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi_remote/raw`, which always needs an administrator. A refused command answers `unauthorized`.
+**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi_remote/raw`, which always needs an administrator. A refused command answers `unauthorized`. The same rule covers the `kodi_remote.call_method` action (C5), which can run any Kodi method. "user" commands are meant for a household remote: anyone who may use Home Assistant may control playback, browse Kodi's library, add-ons and sources, and open Kodi windows. Paths on the box's own file system (`special://`, `/...`) are browsed by administrators only.
 
 **Answers.** A successful command answers the JSON object shown. A failed command answers Home Assistant's standard error message with one of the codes in [Errors](#errors) and a readable `message`.
 
@@ -61,7 +61,7 @@ The cards and the dashboard talk to the integration over Home Assistant's websoc
 
 ### `kodi_remote/entries`
 
-No target. Lists every loaded Kodi Remote entry the user can see.
+No target. Lists every loaded Kodi Remote entry (every user sees every entry).
 
 ```json
 {"type": "kodi_remote/entries"}
@@ -106,6 +106,7 @@ Event:
 ```
 
 - `state` is a full `KodiState` (C2) every time, never a diff.
+- Renamed from the draft in the project plan: `PlayerState.kind` is `player.type`, `tech.frame_rate` is `tech.fps`.
 - The position is not sent every second. The client moves it forward itself from `player.position`, `player.speed` and `player.updated_at`. A new event comes when anything else changes, after a seek, or when Kodi's position is more than 2 s off the expected one.
 - `keyboard` is not null while Kodi shows its on-screen keyboard (for example an add-on's own search). The card then shows a text box and sends the text with `control` action `send_text`. This is how searching inside any add-on works (Jellyfin, Plex, YouTube, ...).
 - When Kodi cannot be reached, events keep coming with `available: false`, `connection: "offline"` and `player.state: "off"`.
@@ -132,7 +133,7 @@ Searches Kodi's database (every library item, whichever add-on synced it) by tit
 }
 ```
 
-- Match: Kodi filter `contains` on the title (`label` for songs and artists), case-insensitive. Episodes also match their show title.
+- Match: Kodi filter operator `contains`, case-insensitive, on these fields: `movie`, `tvshow`, `musicvideo`, `album`, `song`: `title`; `artist`: `artist`; `episode`: `title` OR `tvshow` (an `or` filter, so episodes also match their show's title). Field names are confirmed against `JSONRPC.Introspect` in the capture (see "Open points").
 - Order inside a kind: titles starting with the query first, then by title.
 - `results` and `totals` contain every requested kind, empty when nothing matched.
 - Searching inside an add-on that is not synced to the library goes through the add-on's own search folder and the keyboard (see `subscribe`); this command does not call add-ons.
@@ -166,6 +167,7 @@ Lists one folder, paged. The integration fetches the whole folder from Kodi once
 ```
 
 - `parent`: the path one level up, or null at a top level.
+- Errors: `not_found` for an unknown `kodi_remote://` path or a folder Kodi reports missing; `unauthorized` for `special://` and file-system paths from a non-administrator; `kodi_error` when Kodi refuses the path; `timeout` after 30 s for a `plugin://` folder, 10 s otherwise.
 - `total`: number of items after the filter, before paging.
 - `items`: folders and playable entries, all as `MediaItem` (C2). A folder has `browsable: true` and a `path`; a playable entry has `playable: true` and, when it is not a library item, a `file`.
 - Library folders (`videodb://`, `musicdb://`, `library://`) return library items with their database `id`, so `item`, `play` with resume and `watched` work on them.
@@ -207,7 +209,7 @@ Details of one item, for the detail sheet.
 {"type": "kodi_remote/item", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}}
 ```
 
-`item` is a `MediaRef` (C2). Answer: `{"item": MediaItem}` with the detail fields filled (`plot`, `tagline`, `genres`, `cast`, `directors`, `studios`, `mpaa`, `streams`, `trailer`, `date_added`, `last_played`). An add-on item (`{"file": ...}`) answers what `Files.GetFileDetails` gives, which may be little. An unknown id answers `not_found`.
+`item` is a `MediaRef` (C2). Answer: `{"item": MediaItem}` with the detail fields filled (`plot`, `tagline`, `genres`, `cast`, `directors`, `studios`, `mpaa`, `streams`, `trailer`, `date_added`, `last_played`). An add-on item (`{"file": ...}`) answers what `Files.GetFileDetails` gives, which may be little. Errors: an unknown id, or an add-on item Kodi has no details for, answers `not_found`.
 
 ### `kodi_remote/play`
 
@@ -227,8 +229,9 @@ Details of one item, for the detail sheet.
 
 - `playlist`: Kodi playlist id (0 music, 1 video, 2 pictures); `position`: where the item went in it.
 - `tvshow` and `season` refs play the next unwatched episode (the first one when all are watched) with `now`, and queue all episodes in order with `next` and `queue`.
-- Add-on items play through `Player.Open {"item": {"file": <file>}}`. When nothing plays, `next` and `queue` behave like `now`.
-- Answers `not_playable` for an `action` entry or a ref Kodi cannot open.
+- Kodi calls for `now`: library items `Player.Open {"item": {"<kind>id": id}}` (`movieid`, `episodeid`, `musicvideoid`, `songid`, `albumid`, `artistid`); add-on items and files `Player.Open {"item": {"file": <file>}}`; folders `Player.Open {"item": {"directory": <path>}}`. `next` and `queue` use `Playlist.Insert` and `Playlist.Add` with the same item. When nothing plays, `next` and `queue` behave like `now`.
+- `resume` on an item without a resume point is ignored (it starts from the beginning).
+- Errors: `not_found` for an unknown library id; `not_playable` for an `action` entry or a ref Kodi cannot open; `kodi_error` when Kodi refuses the file.
 
 ### `kodi_remote/control`
 
@@ -243,16 +246,16 @@ One fixed list of actions. `value` is required where the table gives a type.
 | `play_pause` | none | `Player.PlayPause` | yes |
 | `stop` | none | `Player.Stop` | yes |
 | `next`, `previous` | none | `Player.GoTo` | yes |
-| `seek` | `{"position": seconds}` or `{"percentage": 0..100}` or `{"step": "small_forward" \| "small_backward" \| "big_forward" \| "big_backward"}` or `{"seconds": int}` (relative) | `Player.Seek` | yes |
-| `speed` | number: -32, -16, -8, -4, -2, -1, 0, 1, 2, 4, 8, 16, 32 | `Player.SetSpeed` | yes |
+| `seek` | exactly one of `{"position": seconds}`, `{"percentage": 0..100}`, `{"step": "small_forward" \| "small_backward" \| "big_forward" \| "big_backward"}`, `{"seconds": int}` (relative) | `Player.Seek` | yes |
+| `speed` | number: -32, -16, -8, -4, -2, -1, 0 (pause), 1 (normal), 2, 4, 8, 16, 32 | `Player.SetSpeed` | yes |
 | `volume_set` | int 0..100 | `Application.SetVolume` | no |
 | `volume_up`, `volume_down` | none | `Application.SetVolume "increment"` / `"decrement"` | no |
 | `mute` | bool or none (none toggles) | `Application.SetMute` | no |
 | `audio_stream` | int index, or `"next"` / `"previous"` | `Player.SetAudioStream` | yes |
 | `subtitle` | int index, or `"next"` / `"previous"`; switches it on | `Player.SetSubtitle {"enable": true}` | yes |
 | `subtitles_on` | bool | `Player.SetSubtitle "on"` / `"off"` | yes |
-| `audio_delay` | number, -10 to 10 seconds | `Player.SetAudioDelay` (no playerid) | yes |
-| `view_mode` | one of `normal`, `zoom`, `stretch4x3`, `widezoom`, `stretch16x9`, `original`, `stretch16x9nonlin`, `zoom120width`, `zoom110width` | `Player.SetViewMode` (no playerid) | yes |
+| `audio_delay` | number, -10 to 10 seconds | `Player.SetAudioDelay` (parameters from Introspect, see "Open points") | yes |
+| `view_mode` | one of `normal`, `zoom`, `stretch4x3`, `widezoom`, `stretch16x9`, `original`, `stretch16x9nonlin`, `zoom120width`, `zoom110width` | `Player.SetViewMode` (parameters from Introspect, see "Open points") | yes |
 | `repeat` | `off`, `one`, `all` or `cycle` | `Player.SetRepeat` | yes |
 | `shuffle` | bool | `Player.SetShuffle` | yes |
 | `queue_play` | int position | `Player.GoTo` | yes |
@@ -264,7 +267,7 @@ One fixed list of actions. `value` is required where the table gives a type.
 {"type": "kodi_remote/control", "entry_id": "01K...", "action": "subtitle", "value": 3}
 ```
 
-Answer: `{}`. A new `subscribe` event shows the effect. An action that needs a player while nothing plays answers `no_player`; a wrong `value` answers `invalid_format`. Queue actions work on the queue of the active player, else on the video queue.
+Answer: `{}`. A new `subscribe` event shows the effect. `next` on the last item and `previous` on the first are passed to Kodi as they are (Kodi ignores them; no error). An action that needs a player while nothing plays answers `no_player`; a wrong `value` answers `invalid_format`. Queue actions work on the queue of the active player, else on the video queue.
 
 ### `kodi_remote/queue`
 
@@ -276,7 +279,7 @@ Answer: `{}`. A new `subscribe` event shows the effect. An action that needs a p
 {"playlist": 1, "position": 2, "items": [{"...": "MediaItem"}]}
 ```
 
-`position` is the playing item's position, or null when the queue is not playing.
+`position` is the playing item's position, or null when the queue is not playing. The queue of the active player, else the video queue; an empty queue answers `items: []`.
 
 ### `kodi_remote/watched`
 
@@ -284,7 +287,7 @@ Answer: `{}`. A new `subscribe` event shows the effect. An action that needs a p
 {"type": "kodi_remote/watched", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}, "watched": true}
 ```
 
-Answer: `{"item": MediaItem}` read back after the change. Works for `movie`, `episode`, `musicvideo`, `tvshow` and `season` (all their episodes). Sets `playcount` to 1 or 0 and clears the resume point. Other refs answer `not_supported`; a sync add-on such as Jellyfin for Kodi passes the change on to its server itself.
+Answer: `{"item": MediaItem}` read back after the change. Works for `movie`, `episode`, `musicvideo` (`VideoLibrary.SetMovieDetails`, `SetEpisodeDetails`, `SetMusicVideoDetails`), and `tvshow` and `season`: their episodes from `VideoLibrary.GetEpisodes` (`tvshowid`, `season`), set in Kodi batch calls of at most 50. Sets `playcount` to 1 or 0 and clears the resume point. An unknown id answers `not_found`; other refs answer `not_supported`; a sync add-on such as Jellyfin for Kodi passes the change on to its server itself.
 
 ### `kodi_remote/subtitles/search`
 
@@ -334,11 +337,11 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 ```
 
 ```json
-{"subtitle": 42, "path": "special://temp/.../TempSubtitle.123.arabic.srt"}
+{"subtitle": 42, "path": "/storage/.kodi/userdata/addon_data/service.subtitles.opensubtitles-com/temp/TempSubtitle.123.arabic.srt"}
 ```
 
 - `download` must start with `plugin://<id>/` of an installed subtitle add-on, else `invalid_format`.
-- The integration calls `Files.GetDirectory(download)`, takes the one file it returns, loads it with `Player.AddSubtitle`, switches to it and switches subtitles on. `subtitle` is its new index.
+- The integration calls `Files.GetDirectory(download)`, takes the one file it returns (its path as the add-on gives it, passed on unchanged), loads it with `Player.AddSubtitle`, switches to it and switches subtitles on. `subtitle` is its new index.
 - Answers `no_player` when no video plays, `download_failed` when the add-on returns no file.
 
 ### `kodi_remote/home/get` and `kodi_remote/home/set`
@@ -355,7 +358,7 @@ Answer: `{"layout": HomeLayout, "revision": 3}` (C2). A box that has none answer
 {"type": "kodi_remote/home/set", "entry_id": "01K...", "layout": {"...": "HomeLayout"}, "revision": 3}
 ```
 
-Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the stored one, else `conflict` (someone saved in between; reload and try again). A layout that breaks the C2 rules answers `invalid_format`.
+Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the stored one, else `conflict` (someone saved in between; reload and try again). A layout that breaks the C2 rules, or a missing `revision`, answers `invalid_format`.
 
 ### `kodi_remote/settings/get` (admin)
 
@@ -396,7 +399,7 @@ Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the store
 
 ### `kodi_remote/addons/enable` (admin)
 
-`{"addon": "service.subtitles.opensubtitles", "enabled": false}`. Answer: `{"enabled": false}` read back.
+`{"addon": "service.subtitles.opensubtitles", "enabled": false}`. Answer: `{"enabled": false}` read back. An add-on that is not installed answers `not_found`.
 
 ### `kodi_remote/system` (admin)
 
@@ -477,7 +480,7 @@ A `MediaItem` gives its own ref: `kind` and `id` when `id` is not null, else `fi
 | `watched` | bool or null | play count above 0; null where Kodi keeps no count |
 | `playable` | bool | `play` accepts it |
 | `browsable` | bool | `browse` accepts its `path` |
-| `path` | string or null | folder to `browse` (for `tvshow`, `season`, `artist`, `album`, `set`, `genre`, `folder`, `addon`) |
+| `path` | string or null | folder to `browse` (for `tvshow`, `season`, `artist`, `album`, `set`, `genre`, `folder`, `addon`); for library kinds `videodb://tvshows/titles/<id>/`, `videodb://tvshows/titles/<id>/<season>/`, `videodb://movies/sets/<id>/`, `musicdb://artists/<id>/`, `musicdb://albums/<id>/` |
 | `file` | string or null | what Kodi plays |
 | `source` | string | `library`, `files`, or the add-on id the entry came from (`plugin.video.jellyfin`) |
 | `show`, `season`, `episode` | string, int, int | episodes and seasons |
@@ -595,7 +598,7 @@ When `state` is `off` or `idle`, every other field is null, 0, false or an empty
   "version": 1,
   "rows": [
     {"id": "continue", "title": null, "path": "kodi_remote://continue", "style": "landscape", "limit": 20},
-    {"id": "jf-calibration", "title": "Calibration & Tests", "path": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=...", "style": "poster", "limit": 40}
+    {"id": "jf-home-videos", "title": "Home videos", "path": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=...", "style": "poster", "limit": 40}
   ],
   "shortcuts": [
     {"id": "movies", "title": "Movies", "path": "videodb://movies/titles/", "icon": "mdi:movie"}
@@ -678,7 +681,7 @@ Every entity has `has_entity_name: true` and a `translation_key`; its unique id 
 - `turn_off` does what the option `turn_off_action` says: `none` (default; fires the device trigger only), `quit`, `shutdown`, `suspend`, `hibernate`, `reboot`. `turn_on` fires the device trigger `turn_on` (Kodi cannot be woken over JSON-RPC; an automation does it, as with the built-in integration).
 - Device triggers: `turn_on`, `turn_off` (as the built-in Kodi integration).
 
-**Remote `remote`.** `send_command` keys: `up`, `down`, `left`, `right`, `select`, `back`, `home`, `info`, `menu` (context menu), `context`, `osd`, `play_pause`, `stop`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `fullscreen`. Any other command is sent as a Kodi action name with `Input.ExecuteAction` (for example `screenshot`, `togglewatched`); an unknown action raises `invalid_format`. `num_repeats` and `delay_secs` are honoured. `turn_on` and `turn_off` behave as on the media player.
+**Remote `remote`.** `send_command` keys: `up`, `down`, `left`, `right`, `select`, `back`, `home`, `info`, `menu` (Kodi's context menu, `Input.ContextMenu`), `osd`, `play_pause`, `stop`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `fullscreen`. Any other command is sent as a Kodi action name with `Input.ExecuteAction` (for example `screenshot`, `togglewatched`); an unknown action raises `invalid_format`. `num_repeats` and `delay_secs` are honoured. `turn_on` and `turn_off` behave as on the media player.
 
 ### Actions (services)
 
@@ -686,7 +689,7 @@ Every action targets `kodi_remote` media player entities (`target: entity_id` or
 
 | Action | Fields | Response |
 |---|---|---|
-| `kodi_remote.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi.call_method`) | optional: `{"result": ...}`; also fires the event `kodi_call_method_result` |
+| `kodi_remote.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi.call_method`); administrators only (see below) | optional: `{"result": ...}`; also fires the event `kodi_call_method_result` |
 | `kodi_remote.play_item` | `kind` + `id`, or `file`, or `path` (a `MediaRef`); `mode` `now`/`next`/`queue` (default `now`); `resume` bool | none |
 | `kodi_remote.add_to_playlist` | a `MediaRef` as above; `position` `next` or `end` (default `end`) | none |
 | `kodi_remote.send_text` | `text` (string, required), `done` (bool, default true) | none |
@@ -698,7 +701,7 @@ Every action targets `kodi_remote` media player entities (`target: entity_id` or
 
 - Errors from actions are raised as `ServiceValidationError` (wrong input, `no_player`, `not_playable`) or `HomeAssistantError` (Kodi unreachable, Kodi error, timeout), with a translated message whose key is the error code from [Errors](#errors).
 - Event `kodi_call_method_result` (same data as the built-in Kodi integration): `{"result": ..., "result_ok": bool, "input": {"method": ..., "params": ...}, "entity_id": ...}`. Home Assistant lets only administrators subscribe to this event; the response is the way for everyone else.
-- Actions are not limited to administrators (as in the built-in integration); a Home Assistant user who may call actions can call `call_method`.
+- `call_method` runs any Kodi method, so a call made by a logged-in user who is not an administrator answers `unauthorized` (as `kodi_remote/raw`; `open_admin` does not open it). Calls without a user (automations, scripts started by Home Assistant) are allowed. The other actions are open to every user, as in the built-in integration.
 
 ### Configuration
 
@@ -721,7 +724,7 @@ Reauthentication when Kodi answers 401; reconfiguration of host and port.
 | `show_panel` | true | show the sidebar dashboard |
 | `open_admin` | false | let every user use the admin commands of C1 (not `raw`) |
 | `turn_off_action` | `none` | `none`, `quit`, `shutdown`, `suspend`, `hibernate`, `reboot` |
-| `subtitle_timeout` | 15 s | default per add-on timeout for subtitle search |
+| `subtitle_timeout` | 15 s | default per add-on timeout for subtitle search (5 to 60 s) |
 
 ### Picture proxy
 
@@ -758,3 +761,5 @@ Checked on the owner's box before the simulator is built; answers update this fi
 - `Files.GetDirectory` with `videodb://movies/titles/`, `musicdb://` and `library://video/` returns `id` and `type` for library items.
 - `XBMC.GetInfoBooleans ["Player.Caching"]` while a film starts (the `buffering` state).
 - The title of the open keyboard while polling (window 10103).
+- The search filter field names per kind (`title`, `artist`, `tvshow`) for `VideoLibrary.Get*` and `AudioLibrary.Get*`.
+- The parameters of `Player.SetAudioDelay` and `Player.SetViewMode` (the survey proved only that `GetAudioDelay` and `GetViewMode` take no `playerid`).
