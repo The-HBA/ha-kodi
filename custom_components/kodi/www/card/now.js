@@ -74,7 +74,7 @@ function paintProgress(root, pos, dur, player, tz) {
   root.querySelector(".kc-now-pos").textContent = formatTime(pos);
   const left = Math.max(0, dur - pos);
   const speed = player.state === "playing" ? player.speed || 1 : 0;
-  const ends = dur && speed > 0 ? ` · ends ${formatEnds(left / speed, tz)}` : "";
+  const ends = dur && speed > 0 && !root.dataset.noEnds ? ` · ends ${formatEnds(left / speed, tz)}` : "";
   root.querySelector(".kc-now-rem").textContent = dur ? `-${formatTime(left)}${ends}` : "";
 }
 

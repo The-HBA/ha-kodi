@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 STATIC_URL: Final = "/kodi_static"
 WWW_DIR: Final = Path(__file__).parent / "www"
 #: Modules loaded on every page; each defines its card (and editor) element.
-CARD_MODULES: Final = ("kodi-media-card.js", "kodi-remote-card.js")
+CARD_MODULES: Final = ("kodi-media-card.js", "kodi-remote-card.js", "kodi-card.js")
 
 _LOGGER = logging.getLogger(__name__)
 _FLAG: Final = f"{DOMAIN}_frontend_registered"
