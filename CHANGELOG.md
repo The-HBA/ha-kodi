@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.1-beta (2026-12-02)
+
+Fixes found on the first real install.
 
 - Fix: pictures never showed (only the blue placeholder). Kodi's web server sends pictures without a Content-Type header and the proxy refused every one; it now names PNG, JPEG, GIF and WebP by their first bytes (never SVG).
 - Fix: picture links are signed with Home Assistant's content user instead of the token of whichever client asked first. Links signed by another session (for example a service call from an automation or ha-mcp) were refused for everyone else, and Home Assistant banned the user's own phone and browser for the refusals.
+- Brand icon is now Kodi's own logo mark (XBMC Foundation, trademark) instead of a generic remote shape.
 
 ## 0.1.0-beta (2026-12-02)
 
