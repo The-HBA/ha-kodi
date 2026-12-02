@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import (
@@ -29,6 +30,8 @@ from .const import (
     CONF_SUBTITLE_TIMEOUT,
     CONF_TURN_OFF_ACTION,
     CONF_USE_WEBSOCKET,
+    CONF_WAKE_BROADCAST,
+    CONF_WAKE_MAC,
     CONF_WS_PORT,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL_ACTIVE,
@@ -39,6 +42,7 @@ from .const import (
     MIN_JSONRPC_MAJOR,
 )
 from .lib.exceptions import KodiAuthError, KodiConnectionError, KodiError, KodiTimeoutError
+from .lib.wol import parse_mac
 
 if TYPE_CHECKING:
     from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
@@ -262,14 +266,33 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)
 
 
+def _is_ipv4(text: str) -> bool:
+    try:
+        ipaddress.IPv4Address(text)
+    except ValueError:
+        return False
+    return True
+
+
 class KodiRemoteOptionsFlow(OptionsFlow):
     """Polling, sidebar, admin and turn-off behaviour."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Show and store the options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
-        o = self.config_entry.options
+            data = dict(user_input)
+            mac = (data.get(CONF_WAKE_MAC) or "").strip()
+            broadcast = (data.get(CONF_WAKE_BROADCAST) or "").strip()
+            if mac and (raw := parse_mac(mac)) is None:
+                errors[CONF_WAKE_MAC] = "invalid_mac"
+            elif broadcast and not _is_ipv4(broadcast):
+                errors[CONF_WAKE_BROADCAST] = "invalid_broadcast"
+            if not errors:
+                data[CONF_WAKE_MAC] = ":".join(f"{b:02x}" for b in raw) if mac else ""
+                data[CONF_WAKE_BROADCAST] = broadcast
+                return self.async_create_entry(data=data)
+        o = user_input or self.config_entry.options
         schema = vol.Schema(
             {
                 vol.Required(
@@ -290,6 +313,8 @@ class KodiRemoteOptionsFlow(OptionsFlow):
                     CONF_SUBTITLE_TIMEOUT,
                     default=o.get(CONF_SUBTITLE_TIMEOUT, DEFAULT_SUBTITLE_TIMEOUT),
                 ): vol.All(vol.Coerce(int), vol.Range(min=5, max=60)),
+                vol.Optional(CONF_WAKE_MAC, default=o.get(CONF_WAKE_MAC, "")): str,
+                vol.Optional(CONF_WAKE_BROADCAST, default=o.get(CONF_WAKE_BROADCAST, "")): str,
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)

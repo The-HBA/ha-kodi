@@ -76,9 +76,15 @@
           "show_panel": "Show the sidebar dashboard",
           "open_admin": "Let every user run add-ons, change Kodi settings, reboot and shut down (only raw JSON-RPC stays administrator-only)",
           "turn_off_action": "What turning off does",
-          "subtitle_timeout": "Subtitle search timeout (seconds)"
+          "subtitle_timeout": "Subtitle search timeout (seconds)",
+          "wake_mac": "Wake-on-LAN MAC address (optional; sent with every turn on)",
+          "wake_broadcast": "Wake-on-LAN broadcast address (optional; default 255.255.255.255)"
         }
       }
+    },
+    "error": {
+      "invalid_mac": "Not a MAC address; write it like 02:00:00:00:00:01.",
+      "invalid_broadcast": "Not an IPv4 address; write it like 192.168.1.255."
     }
   },
   "entity": {
@@ -194,6 +200,9 @@
     },
     "conflict": {
       "message": "Changed meanwhile: {message}"
+    },
+    "wake_failed": {
+      "message": "The Wake-on-LAN packet could not be sent: {message}"
     }
   },
   "services": {

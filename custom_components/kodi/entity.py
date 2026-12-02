@@ -16,11 +16,19 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_OPEN_ADMIN, CONF_TURN_OFF_ACTION, DOMAIN, ERROR_CODES
+from .const import (
+    CONF_OPEN_ADMIN,
+    CONF_TURN_OFF_ACTION,
+    CONF_WAKE_BROADCAST,
+    CONF_WAKE_MAC,
+    DOMAIN,
+    ERROR_CODES,
+)
 from .lib.admin import SYSTEM_CALLS, Admin
 from .lib.control import perform
 from .lib.exceptions import KodiAuthError, KodiError, KodiRpcError
 from .lib.library import INVALID_PARAMS, LibraryError, ref_is_system
+from .lib.wol import DEFAULT_BROADCAST, DEFAULT_PORT, parse_mac, send_magic_packet
 from .websocket import library_of
 
 if TYPE_CHECKING:
@@ -184,10 +192,27 @@ class KodiEntity(CoordinatorEntity["KodiCoordinator"]):
     # --- shared actions ----------------------------------------------------------------
 
     async def async_turn_on(self) -> None:
-        """Kodi cannot be woken over JSON-RPC; an automation does it (the device trigger)."""
+        """Fire the device trigger; with a `wake_mac` option, also send a Wake-on-LAN packet.
+
+        Kodi cannot be woken over JSON-RPC. The trigger lets an automation do it; the packet
+        (optional, sent together with the trigger) wakes a box that supports Wake-on-LAN.
+        """
+        wake = self.entry.options.get(CONF_WAKE_MAC)
         self.hass.bus.async_fire(
             EVENT_TURN_ON, {"entity_id": self.entity_id}, context=self._context
         )
+        mac = parse_mac(wake) if wake else None
+        if mac is None:
+            return
+        broadcast = self.entry.options.get(CONF_WAKE_BROADCAST) or DEFAULT_BROADCAST
+        try:
+            await send_magic_packet(mac, broadcast, DEFAULT_PORT)
+        except OSError as err:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="wake_failed",
+                translation_placeholders={"message": str(err) or type(err).__name__},
+            ) from err
 
     async def async_turn_off(self) -> None:
         """Do what the option `turn_off_action` says, and fire the device trigger."""
