@@ -15,7 +15,7 @@
     "custom_components.kodi"
   ],
   "requirements": [],
-  "version": "0.1.0-beta",
+  "version": "0.1.1-beta",
   "zeroconf": [
     {
       "type": "_xbmc-jsonrpc-h._tcp.local."
