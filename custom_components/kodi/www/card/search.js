@@ -100,6 +100,26 @@ const isPlaying = (state, item) => {
 
 const errText = (err) => err?.message || (typeof err === "string" ? err : "That did not work");
 
+// The root folder of an add-on is browsed once per page and box; only add-ons that offer a search entry are listed (L5).
+const rootCache = new Map();
+const WAIT_KEYBOARD = 5000;
+const isSearchEntry = (x) =>
+  !!x && typeof x.path === "string" && x.path.startsWith("plugin://") && (/[?&](action|mode)=search\b/i.test(x.path) || /^\s*search\b|\bsearch\s*$/i.test(x.title || ""));
+function addonSearchPath(hass, target, addon) {
+  const key = `${JSON.stringify(target)}|${addon.path}`;
+  if (!rootCache.has(key)) {
+    const job = call(hass, target, "browse", { path: addon.path, limit: 40 }).then(
+      (answer) => (answer?.items || []).find(isSearchEntry)?.path || "",
+      (err) => {
+        rootCache.delete(key);
+        throw err;
+      },
+    );
+    rootCache.set(key, job);
+  }
+  return rootCache.get(key);
+}
+
 export class SearchTab {
   /** `view`: {hass, target, state, library, send, toast} from the card; `mode`: "search" or "library". */
   constructor(root, view, mode) {
@@ -115,7 +135,7 @@ export class SearchTab {
 <div class="ks-seg kc-search-seg" style="--n:4" role="group" aria-label="Type">${FILTERS.map(([id, label]) => `<button data-type="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}</div></div>`
         : ""
     }
-<div class="kc-search-ftop" hidden><div class="kc-search-bar"><button class="ks-ib" data-act="back" aria-label="Back">${ic("arrowLeft", 24)}</button><b class="ks-ell kc-search-title" dir="auto"></b><span class="kc-search-count"></span></div>
+<div class="kc-search-ftop" hidden><div class="kc-search-bar"><button class="ks-ib" data-act="back" aria-label="Back">${ic("arrowLeft", 24)}</button><b class="ks-ell kc-search-title" dir="auto"></b><span class="kc-search-count"></span><button class="ks-btn line kc-search-pin" data-act="pin" hidden></button></div>
 <label class="ks-field kc-search-field">${ic("filterVariant", 20)}<input class="kc-search-filter" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" placeholder="Filter this folder" aria-label="Filter this folder"></label></div>
 <div class="ks-note kc-search-msg" role="status" aria-live="polite"></div>
 <div class="kc-search-scroll"><div class="kc-search-content"></div></div>`;
@@ -143,6 +163,7 @@ export class SearchTab {
     this._refocus = "";
     this._refocusTries = 0;
     this._addons = null;
+    this._skipped = [];
     this._playingKey = "";
     this._recent = readRecent();
     if (this._input) this._input.value = "";
@@ -155,6 +176,7 @@ export class SearchTab {
   reset() {
     clearTimeout(this._pause);
     clearTimeout(this._sayTimer);
+    this._stopWaiting();
     this._n.s++;
     this._n.f++;
     this._n.a++;
@@ -173,8 +195,9 @@ export class SearchTab {
   /** The card's state or shortcuts changed: repaint only what depends on them. */
   refresh() {
     if (this._mode === "search") this._loadAddons();
+    if (this._waiting && this._view.state?.keyboard) this._stopWaiting();
     const lib = this._mode === "library" && !this._folder ? JSON.stringify(this._view.library) : "";
-    const key = `${this._playKey()}|${lib}`;
+    const key = `${this._playKey()}|${lib}|${this._pinKey()}`;
     if (key === this._playingKey) return;
     this._playingKey = key;
     this._paint();
@@ -242,6 +265,9 @@ export class SearchTab {
         break;
       case "back":
         this._back();
+        break;
+      case "pin":
+        this._togglePin();
         break;
       case "forget":
         this._recent = [];
@@ -318,29 +344,69 @@ export class SearchTab {
     writeRecent(this._recent);
   }
 
-  // Add-ons that can be searched on the TV: the enabled video add-ons.
+  // Add-ons that can be searched on the TV: the enabled video add-ons whose root folder has a search entry.
   _loadAddons() {
     if (this._addons || !this._view.target || !this._view.hass) return;
     const n = ++this._n.a;
+    const { hass, target } = this._view;
     this._addons = [];
-    call(this._view.hass, this._view.target, "browse", { path: "kodi://addons/video", limit: 50 }).then(
-      (answer) => {
-        if (n !== this._n.a) return;
-        this._addons = (answer?.items || []).filter((x) => x.path && String(x.path).startsWith("plugin://"));
-        this._paint();
-      },
-      () => {
-        if (n === this._n.a) this._addons = [];
-      },
-    );
+    this._skipped = [];
+    call(hass, target, "browse", { path: "kodi://addons/video", limit: 50 })
+      .then((answer) => {
+        const all = (answer?.items || []).filter((x) => x.path && String(x.path).startsWith("plugin://"));
+        return Promise.all(all.map((a) => addonSearchPath(hass, target, a).then((searchPath) => ({ ...a, searchPath }), () => ({ ...a, searchPath: "" }))));
+      })
+      .then(
+        (found) => {
+          if (n !== this._n.a) return;
+          this._addons = found.filter((a) => a.searchPath);
+          this._skipped = found.filter((a) => !a.searchPath).map((a) => a.title);
+          this._paint();
+        },
+        () => {
+          if (n === this._n.a) this._addons = [];
+        },
+      );
   }
 
   // Kodi shows the add-on's own search; its keyboard prompt then appears in the card (KodiState.keyboard).
+  // The card waits up to 5 s for it, else says so.
   _openAddonSearch(addon) {
-    if (!addon) return;
-    const base = String(addon.path).split("?")[0];
-    this._view.send("activate_window", { window: "videos", parameters: [`${base}?action=search`] });
-    this._say(`Opened the search of ${addon.title} on the TV`);
+    if (!addon?.searchPath) return;
+    this._stopWaiting();
+    this._view.send("activate_window", { window: "videos", parameters: [addon.searchPath] });
+    this._waiting = setTimeout(() => {
+      this._waiting = null;
+      if (!this._view.state?.keyboard) this._view.toast?.({ message: `${addon.title} did not ask for text` });
+    }, WAIT_KEYBOARD);
+  }
+
+  _stopWaiting() {
+    clearTimeout(this._waiting);
+    this._waiting = null;
+  }
+
+  // ---------- pins ----------
+
+  _pinKey() {
+    const pins = this._view.pins;
+    return pins && this._folder ? String(pins.has(this._folder.path)) : "";
+  }
+
+  async _togglePin() {
+    const pins = this._view.pins;
+    const folder = this._folder;
+    if (!pins || !folder) return;
+    const button = this._root.querySelector(".kc-search-pin");
+    button.disabled = true;
+    try {
+      if (pins.has(folder.path)) await pins.remove(folder.path);
+      else await pins.add({ path: folder.path, title: folder.title || "Folder" });
+    } catch (err) {
+      this._view.toast?.(err);
+    }
+    button.disabled = false;
+    this._paint();
   }
 
   // ---------- folders ----------
@@ -448,6 +514,7 @@ export class SearchTab {
     if (folder) {
       this._root.querySelector(".kc-search-title").textContent = folder.title || "Folder";
       this._root.querySelector(".kc-search-count").textContent = folder.status === "loading" ? "" : String(folder.total);
+      this._paintPin(folder);
     }
     const html = folder ? this._folderHtml(folder) : this._mode === "search" ? this._searchHtml() : this._libraryHtml();
     const at = this._scroll.scrollTop;
@@ -467,6 +534,20 @@ export class SearchTab {
         else this._refocusTries = 1;
       }
     }
+  }
+
+  // The Pin button of the folder bar: only where the card offers pins (the Kodi card), not for Kodi's own virtual folders.
+  _paintPin(folder) {
+    const button = this._root.querySelector(".kc-search-pin");
+    const pins = this._view.pins;
+    button.hidden = !pins || String(folder.path).startsWith("kodi://");
+    if (button.hidden) return;
+    const pinned = pins.has(folder.path);
+    button.classList.toggle("tone", pinned);
+    button.classList.toggle("line", !pinned);
+    button.setAttribute("aria-pressed", String(pinned));
+    button.innerHTML = `${ic(pinned ? "pin" : "pinOutline", 18)}${pinned ? "Pinned" : "Pin"}`;
+    button.setAttribute("aria-label", pinned ? `Unpin ${folder.title || "folder"}` : `Pin ${folder.title || "folder"}`);
   }
 
   _rowHtml(item, i) {
@@ -509,13 +590,20 @@ export class SearchTab {
   }
 
   _addonsHtml() {
-    if (!this._addons?.length) return "";
-    return `<div class="ks-grp kc-search-addons"><div class="ks-gh"><b>Search inside an add-on</b></div><div class="ks-list">${this._addons
+    const addons = this._addons || [];
+    const skipped = this._skipped || [];
+    if (!addons.length && !skipped.length) return "";
+    const many = skipped.length > 1;
+    const note = skipped.length
+      ? `<div class="ks-note kc-search-addon-note">${esc(skipped.join(", "))} ${many ? "have" : "has"} no search of its own: search ${many ? "them" : "it"} in the library above.</div>`
+      : "";
+    const rows = addons
       .map(
         (a, i) =>
           `<button class="ks-li kc-search-row kc-search-main" data-addon="${i}" aria-label="Search inside ${esc(a.title)}"><span class="kc-search-tile">${ic("puzzle", 20)}</span><span class="tx"><b class="ks-ell" dir="auto">${esc(a.title)}</b><span>Opens its search on the TV; you type here when Kodi asks</span></span><span class="ks-sec" aria-hidden="true">${ic("chevronRight", 20)}</span></button>`,
       )
-      .join("")}</div></div>`;
+      .join("");
+    return `<div class="ks-grp kc-search-addons"><div class="ks-gh"><b>Search inside an add-on</b></div>${rows ? `<div class="ks-list">${rows}</div>` : ""}${note}</div>`;
   }
 
   _recentHtml() {

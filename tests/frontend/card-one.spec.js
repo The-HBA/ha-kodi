@@ -275,18 +275,18 @@ test("off: note row, controls dimmed, power usable", async ({ page }) => {
 test("Kodi asks for text: the prompt shows and Send sends it; the Keyboard button opens one too", async ({ page }) => {
   await mount(page, "playing", { config: { auto_switch: false }, keyboard: KEYBOARD });
   const c = page.locator("kodi-card");
-  await expect(c.locator(".kc-keyboard")).toBeVisible();
-  await c.locator(".kc-keyboard-input").fill("dune");
-  await c.locator("[data-kb=send]").click();
+  await expect(c.locator(".kc-ksheet")).toBeVisible();
+  await c.locator(".kc-ks-input").fill("dune");
+  await c.locator("[data-ks=send]").click();
   await expect.poll(() => controls(page)).toContainEqual({ action: "send_text", value: { text: "dune", done: true } });
   await push(page, "playing", { keyboard: null });
-  await expect(c.locator(".kc-keyboard")).toHaveCount(0);
+  await expect(c.locator(".kc-ksheet")).not.toBeVisible();
   await c.locator(".kk-dock [data-btn=keyboard]").click();
-  await expect(c.locator(".kc-keyboard-input")).toBeFocused();
-  await c.locator(".kc-keyboard-input").fill("smb://x");
+  await expect(c.locator(".kc-ks-input")).toBeFocused();
+  await c.locator(".kc-ks-input").fill("smb://x");
   await page.keyboard.press("Enter");
   await expect.poll(() => controls(page)).toContainEqual({ action: "send_text", value: { text: "smb://x", done: true } });
-  await expect(c.locator(".kc-keyboard")).toHaveCount(0);
+  await expect(c.locator(".kc-ksheet")).not.toBeVisible();
 });
 
 test("an action that fails raises Home Assistant's toast", async ({ page }) => {

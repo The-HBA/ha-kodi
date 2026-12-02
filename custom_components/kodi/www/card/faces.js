@@ -173,7 +173,7 @@ export const CSS = `
 .kk-head .icon, .kk-back { flex:none; margin-inline-end:var(--kr-s1); }
 .kk-back { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--kr-sel); color:var(--kr-accent); position:relative; }
 .kk-back::after { content:""; position:absolute; inset:-2px; }
-.kk-status:empty, .kk-kb:empty { display:none; }
+.kk-status:empty { display:none; }
 .kk-card button { touch-action:manipulation; user-select:none; -webkit-user-select:none; }
 .kk-card.is-off .kk-body, .kk-card.is-off .kk-dock { opacity:.35; pointer-events:none; }
 
@@ -242,7 +242,8 @@ export const CSS = `
 .kk-card[data-poster="0"] .ks-now img, .kk-card[data-poster="0"] .kk-strip img { display:none; }
 .kk-card[data-times="0"] .ks-prog .tm { display:none; }
 .kk-card[data-volume="0"] .kc-now-vol, .kk-card[data-volume="0"] .kk-vol { display:none; }
-.kk-kb { flex:none; }
+.kk-kb { display:contents; }
+.kk-kb > .kc-kbd { flex:none; }
 .kk-kb .kc-keyboard-row { display:flex; gap:var(--kr-s2); justify-content:flex-end; }
 .kk-kb .ks-field input { text-align:start; }
 .kk-card .ks-field input:focus-visible { outline:none; }

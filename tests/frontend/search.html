@@ -81,6 +81,10 @@
             media({ kind: "addon", id: null, title: "Jellyfin", subtitle: "Jellyfin", playable: false, browsable: true, path: "plugin://plugin.video.jellyfin/" }),
             media({ kind: "addon", id: null, title: "YouTube", playable: false, browsable: true, path: "plugin://plugin.video.youtube/" }),
           ];
+        } else if (path === "plugin://plugin.video.youtube/") {
+          items = [media({ kind: "video", id: null, title: "Search", playable: false, browsable: true, path: "plugin://plugin.video.youtube/?action=search" }), folderOf("Trending")];
+        } else if (path === "plugin://plugin.video.jellyfin/") {
+          items = [folderOf("Movies"), media({ kind: "action", id: null, title: "Add server", playable: false, browsable: false })];
         } else if (path === "videodb://tvshows/titles/9/") {
           items = [1, 2].map((n) => media({ kind: "season", id: 90 + n, title: `Season ${n}`, subtitle: "8 episodes", year: null, playable: true, browsable: true, path: `videodb://tvshows/titles/9/${n}/` }));
         } else if (path === "videodb://tvshows/titles/9/1/") {
