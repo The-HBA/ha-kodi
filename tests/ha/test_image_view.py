@@ -328,3 +328,30 @@ async def test_redirects_from_kodi_are_an_error(socket_enabled):
             await client.get_bytes("/image/x", max_bytes=100)
     await runner.cleanup()
     assert hits == []
+
+
+async def test_links_are_signed_with_the_content_user_whoever_asks(hass, kodi_entry):
+    """A link is cached and handed to every client, so no one client's token may sign it.
+
+    Signed by ha-mcp's or a local-only user's token, the link was refused for everyone else,
+    and the refusals got the owner's own phone and browser banned by Home Assistant.
+    """
+    import base64  # noqa: PLC0415
+    import json  # noqa: PLC0415
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    from homeassistant.components import websocket_api  # noqa: PLC0415
+    from homeassistant.components.http.auth import STORAGE_KEY  # noqa: PLC0415
+    from homeassistant.setup import async_setup_component  # noqa: PLC0415
+
+    await async_setup_component(hass, "http", {})
+    token = websocket_api.current_connection.set(SimpleNamespace(refresh_token_id="someone-else"))
+    try:
+        path = signed_picture_url(hass, kodi_entry.entry_id, POSTER)
+    finally:
+        websocket_api.current_connection.reset(token)
+    sig = path.rsplit("authSig=", 1)[1]
+    payload = sig.split(".")[1]
+    claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+    assert claims["iss"] == hass.data[STORAGE_KEY]
+    assert claims["iss"] != "someone-else"

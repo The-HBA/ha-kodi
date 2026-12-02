@@ -50,7 +50,11 @@ def signed_picture_url(hass: HomeAssistant, entry_id: str, kodi_url: str | None)
     quoted = quote(str(kodi_url), safe="")
 
     def sign() -> str:
-        signed = async_sign_path(hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR)
+        # The link is cached and shared by every client, so it is signed with Home Assistant's
+        # content user, never with the token of whoever happened to ask first.
+        signed = async_sign_path(
+            hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR, use_content_user=True
+        )
         # Home Assistant rebuilds the query with yarl, which leaves a "%3a" inside the Kodi URL
         # unescaped and so breaks the signature. Keep its signature, write the query ourselves.
         return f"{IMAGE_PATH}{entry_id}?u={quoted}&authSig={URL(signed).query['authSig']}"
