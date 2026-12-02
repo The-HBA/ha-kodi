@@ -78,7 +78,7 @@ export function renderStrip(player, resume) {
       ${art ? `<img src="${esc(art)}" alt="">` : `<span class="kk-strip-noart">${ic("television", 20)}</span>`}
       <span class="kk-strip-t"><b class="ks-ell" dir="auto">${esc(item.title)}</b><span class="ks-prog kk-strip-prog"><span class="trk"><i></i></span></span></span>
       ${ic("chevronRight", 24)}</button>
-      <button class="ks-ib" data-act="play_pause" aria-label="${playing ? "Pause" : "Play"}">${ic(playing ? "pause" : "play", 24)}</button></div>`;
+      <button class="ks-ib" data-btn="playpause" aria-label="${playing ? "Pause" : "Play"}">${ic(playing ? "pause" : "play", 24)}</button></div>`;
   }
   if (resume) {
     const art = artOf(resume, "thumb", "fanart", "poster");
@@ -133,13 +133,13 @@ export const renderDock = (ids, has) => ids.map((id) => button(id, has, "kk-dock
 
 const tile = (item, i) => {
   const art = artOf(item, "fanart", "thumb", "poster");
-  return `<button class="ks-tile" data-play="c${i}"><span class="pic">${art ? `<img class="land" src="${esc(art)}" alt="" loading="lazy">` : `<img class="land" alt="">`}<span class="bar"><i style="width:${pct(item)}%"></i></span></span>
+  return `<button class="ks-tile" data-play="c${item.id}"><span class="pic">${art ? `<img class="land" src="${esc(art)}" alt="" loading="lazy">` : `<img class="land" alt="">`}<span class="bar"><i style="width:${pct(item)}%"></i></span></span>
     <b class="ks-ell" dir="auto">${esc(item.show || item.title)}</b><span class="ks-xs ks-sec ks-ell">${esc(leftText(item) || secondLine(item))}</span></button>`;
 };
 
 const episode = (item, i) => {
   const art = artOf(item, "thumb", "fanart", "poster");
-  return `<button class="ks-li tap kk-ep" data-play="n${i}"><span class="kk-ep-pic">${art ? `<img src="${esc(art)}" alt="" loading="lazy">` : ""}</span>
+  return `<button class="ks-li tap kk-ep" data-play="n${item.id}"><span class="kk-ep-pic">${art ? `<img src="${esc(art)}" alt="" loading="lazy">` : ""}</span>
     <span class="tx"><span class="ks-ell" dir="auto" style="display:block">${esc(item.show || item.title)}</span><span class="ks-xs ks-sec ks-ell" dir="auto" style="display:block">${esc(secondLine(item))}</span></span>${ic("play", 24)}</button>`;
 };
 
@@ -212,6 +212,8 @@ export const CSS = `
 .kk-card .ks-vol .sl::before { content:""; position:absolute; inset:-17px 0; }
 .kk-card .ks-vol .sl i { border-radius:3px; }
 .kk-card .ks-vol .sl i::after { content:""; position:absolute; right:-8px; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:var(--kr-accent); }
+.kk-card .ks-vol .sl i::after { right:auto; inset-inline-end:-8px; }
+[dir="rtl"] .kk-back svg, [dir="rtl"] .kk-strip-main > svg { transform:scaleX(-1); }
 .kk-card .ks-vol.is-muted .sl i::after { opacity:.6; }
 .kk-pane .ks-vol .sl, .kk-pane .ks-prog .trk { touch-action:none; }
 .kk-pane .ks-prog .trk { cursor:pointer; }

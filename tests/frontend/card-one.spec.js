@@ -362,3 +362,24 @@ test("the editor offers player, name and layout and writes only what differs", a
     { type: "custom:kodi-card", entity: "media_player.living_room_kodi" },
   ]);
 });
+
+test("the strip's Pause button pauses; leaving the Now view on stop keeps Library open", async ({ page }) => {
+  await mount(page, "playing", { config: { auto_switch: false } });
+  const c = page.locator("kodi-card");
+  await c.locator(".kk-strip [data-btn=playpause]").click();
+  expect((await controls(page)).at(-1)).toEqual({ action: "play_pause", value: undefined });
+  await c.locator(".kk-head [data-btn=library]").click();
+  await page.evaluate(() => window.card._config.auto_switch = true);
+  await push(page, "idle");
+  await expect(c.locator(".kc-search-library")).toBeVisible();
+});
+
+test("a tile resumes the item by id; setConfig while playing shows the Now view", async ({ page }) => {
+  await mount(page, "idle", { config: { layout: "tabs" } });
+  const c = page.locator("kodi-card");
+  await c.locator(".kk-cont .ks-tile").nth(1).click();
+  expect((await calls(page, "kodi/play"))[0]).toMatchObject({ item: { kind: "movie", id: 12 }, resume: true });
+  await push(page, "playing");
+  await page.evaluate(() => window.card.setConfig({ type: "custom:kodi-card", entity: "media_player.living_room_kodi" }));
+  await expect(c.locator(".kc-now-title")).toBeVisible();
+});

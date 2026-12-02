@@ -51,6 +51,7 @@ class KodiCard extends HTMLElement {
     this._config = normalizeConfig(config);
     this._screen = null;
     this._prevPlaying = undefined;
+    if (this._state) this._onState();
     this._build();
     this._connect();
     this._render();
@@ -80,6 +81,7 @@ class KodiCard extends HTMLElement {
     this._stopFeed();
     this._stopRepeat?.();
     for (const tab of Object.values(this._tabs || {})) tab.reset();
+    this._shown = {};
     closeSearch(this._view);
   }
 
@@ -153,6 +155,7 @@ class KodiCard extends HTMLElement {
     this._typing = false;
     this._stopRepeat?.();
     for (const tab of Object.values(this._tabs || {})) tab.reset();
+    this._shown = {};
     if (!target) {
       this._render();
       return;
@@ -212,7 +215,9 @@ class KodiCard extends HTMLElement {
       }
     } else if (playing !== this._prevPlaying) {
       this._prevPlaying = playing;
-      if (cfg.auto_switch) this._screen = playing ? "now" : tabs.includes("remote") || cfg.layout === "faces" ? "remote" : tabs[0];
+      if (cfg.auto_switch && (playing || ["now", "tracks"].includes(this._screen))) {
+        this._screen = playing ? "now" : tabs.includes("remote") || cfg.layout === "faces" ? "remote" : tabs[0];
+      }
     }
     if (playing) this._idleFor = "";
     else if (this._state?.available && this._idleFor !== this._feedKey) {
@@ -226,7 +231,7 @@ class KodiCard extends HTMLElement {
     this._built = true;
     const root = this.shadowRoot;
     root.innerHTML = `<div class="ks ks-card kk-card"><div class="ks-head kk-head"></div>
-      <div class="ks-tabs kk-tabs" role="tablist" hidden></div>
+      <div class="ks-tabs kk-tabs" role="tablist" aria-label="Kodi" hidden></div>
       <div class="kk-status"></div><div class="kk-kb"></div>
       <div class="kk-body" hidden>
         <div class="kk-left"><div class="kk-pane kk-p-now"></div><div class="kk-pane kk-p-tracks"></div><div class="kk-pane kk-p-library kk-panel"></div><div class="kk-pane kk-p-search kk-panel"></div></div>
@@ -306,6 +311,7 @@ class KodiCard extends HTMLElement {
       return this._render(true);
     }
     if (id === "subtitles") return this._send("subtitles_on", !p?.subtitles_on);
+    if (id === "playpause") return this._send("play_pause");
     if (id === "audio") return this._send("audio_stream", "next");
     if (id === "stop") return this._send("stop");
     if (id === "queue") return this._send("activate_window", { window: "videoplaylist" });
@@ -339,7 +345,7 @@ class KodiCard extends HTMLElement {
 
   _playTile(code) {
     const list = code[0] === "c" ? this._idle.cont : this._idle.next;
-    this._playItem(list[Number(code.slice(1))], code[0] === "c" ? true : undefined);
+    this._playItem(list.find((x) => String(x.id) === code.slice(1)), code[0] === "c" ? true : undefined);
   }
 
   async _playItem(item, resume) {
