@@ -180,8 +180,8 @@ async def test_learn_and_delete_are_not_supported(hass, rid):
 
 async def test_turn_on_and_off_behave_as_on_the_player(hass, rid, kodi_sim):
     on, off = [], []
-    hass.bus.async_listen("kodi_remote.turn_on", on.append)
-    hass.bus.async_listen("kodi_remote.turn_off", off.append)
+    hass.bus.async_listen("kodi.turn_on", on.append)
+    hass.bus.async_listen("kodi.turn_off", off.append)
     await hass.services.async_call(REMOTE, "turn_on", {ATTR_ENTITY_ID: rid}, blocking=True)
     await hass.services.async_call(REMOTE, "turn_off", {ATTR_ENTITY_ID: rid}, blocking=True)
     await hass.async_block_till_done()

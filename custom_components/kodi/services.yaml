@@ -1,7 +1,7 @@
 call_method:
   target: &target
     entity:
-      integration: kodi_remote
+      integration: kodi
       domain: media_player
   fields:
     method:
@@ -70,6 +70,19 @@ add_to_playlist:
       selector:
         select:
           options: [next, end]
+    media_type:
+      example: song
+      selector:
+        text:
+    media_id:
+      selector:
+        text:
+    media_name:
+      selector:
+        text:
+    artist_name:
+      selector:
+        text:
 
 send_text:
   target: *target

@@ -1,4 +1,4 @@
-"""Config flow: zeroconf, manual setup, import from the built-in Kodi integration."""
+"""Config flow: zeroconf and manual setup; entries of the built-in Kodi integration load as is."""
 
 from __future__ import annotations
 
@@ -45,7 +45,6 @@ if TYPE_CHECKING:
 
 REQUIRED_PERMISSIONS = ("ReadData", "ControlPlayback")
 TURN_OFF_ACTIONS = ["none", "quit", "shutdown", "suspend", "hibernate", "reboot"]
-CORE_KODI_DOMAIN = "kodi"
 
 
 def _same_address(entry: ConfigEntry, host: str, port: int) -> bool:
@@ -161,9 +160,13 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="no_uuid")
         for entry in self._async_current_entries(include_ignore=False):
             if _same_address(entry, host, port):
-                # A manual entry for the same box: adopt the announced id, add nothing.
-                if entry.unique_id != uuid and not any(
-                    other.unique_id == uuid for other in self._async_current_entries()
+                # A manual entry for the same box: adopt the announced id, add nothing. An entry
+                # of the built-in integration (it has a `name`) keeps its ids: its device and
+                # entity unique ids hang on them.
+                if (
+                    "name" not in entry.data
+                    and entry.unique_id != uuid
+                    and not any(other.unique_id == uuid for other in self._async_current_entries())
                 ):
                     self.hass.config_entries.async_update_entry(entry, unique_id=uuid)
                 return self.async_abort(reason="already_configured")
@@ -202,23 +205,6 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
             description_placeholders={"host": self._discovered[CONF_HOST]},
         )
-
-    # --- import from the built-in Kodi integration -------------------------------------
-
-    async def async_step_import(self, import_data: dict[str, Any]) -> ConfigFlowResult:
-        """Copy host, port, SSL, login and websocket port of a core Kodi entry."""
-        data = {
-            CONF_HOST: import_data[CONF_HOST],
-            CONF_PORT: import_data.get(CONF_PORT, DEFAULT_PORT),
-            CONF_SSL: import_data.get(CONF_SSL, False),
-            CONF_USERNAME: import_data.get(CONF_USERNAME, ""),
-            CONF_PASSWORD: import_data.get(CONF_PASSWORD, ""),
-            CONF_WS_PORT: import_data.get("ws_port") or DEFAULT_WS_PORT,
-        }
-        try:
-            return await self._create(data)
-        except FlowError as err:
-            return self.async_abort(reason=err.key)
 
     # --- reauthentication and reconfiguration ------------------------------------------
 

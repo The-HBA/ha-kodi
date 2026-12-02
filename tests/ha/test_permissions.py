@@ -10,26 +10,26 @@ from __future__ import annotations
 from homeassistant.helpers import device_registry as dr
 import pytest
 
-from custom_components.kodi_remote.const import DOMAIN
-from custom_components.kodi_remote.websocket import ADMIN, ALWAYS_ADMIN, COMMANDS, USER
+from custom_components.kodi.const import DOMAIN
+from custom_components.kodi.websocket import ADMIN, ALWAYS_ADMIN, COMMANDS, USER
 
 from .conftest import setup_kodi
 from .helpers import call
 
 # Every admin command with a payload that works on the simulator.
 PAYLOADS = {
-    "kodi_remote/settings/get": {"section": "player", "category": "subtitles"},
-    "kodi_remote/settings/set": {"setting": "subtitles.languages", "value": ["English"]},
-    "kodi_remote/settings/reset": {"setting": "subtitles.languages"},
-    "kodi_remote/addons/list": {},
-    "kodi_remote/addons/execute": {"addon": "plugin.video.jellyfin"},
-    "kodi_remote/addons/enable": {"addon": "service.subtitles.opensubtitles", "enabled": True},
-    "kodi_remote/system": {"action": "scan_video"},
-    "kodi_remote/backup/list": {},
-    "kodi_remote/backup/run": {},
-    "kodi_remote/raw": {"method": "Application.Quit"},
+    "kodi/settings/get": {"section": "player", "category": "subtitles"},
+    "kodi/settings/set": {"setting": "subtitles.languages", "value": ["English"]},
+    "kodi/settings/reset": {"setting": "subtitles.languages"},
+    "kodi/addons/list": {},
+    "kodi/addons/execute": {"addon": "plugin.video.jellyfin"},
+    "kodi/addons/enable": {"addon": "service.subtitles.opensubtitles", "enabled": True},
+    "kodi/system": {"action": "scan_video"},
+    "kodi/backup/list": {},
+    "kodi/backup/run": {},
+    "kodi/raw": {"method": "Application.Quit"},
 }
-RAW = "kodi_remote/raw"
+RAW = "kodi/raw"
 OPENABLE = [t for t in PAYLOADS if t != RAW]
 #: Kodi calls that only an administrator's command makes (the box's own polling makes none).
 ADMIN_CALLS = ("Settings.", "Addons.", "Files.", "System.", "Application.Quit", "VideoLibrary.")
@@ -44,8 +44,8 @@ def test_the_table_covers_every_admin_command():
     assert set(PAYLOADS) == registered
     assert COMMANDS[RAW].access == ALWAYS_ADMIN
     assert {COMMANDS[t].access for t in OPENABLE} == {ADMIN}
-    assert COMMANDS["kodi_remote/home/get"].access == USER
-    assert COMMANDS["kodi_remote/home/set"].access == USER
+    assert COMMANDS["kodi/home/get"].access == USER
+    assert COMMANDS["kodi/home/set"].access == USER
 
 
 @pytest.fixture
@@ -84,7 +84,7 @@ async def test_an_administrator_is_let_in(admin, kodi_entry, kodi_sim, type_):
     answer = await call(admin, kodi_entry, type_, **PAYLOADS[type_])
     # backup/run answers not_supported (no Backup add-on on the box): allowed, then refused
     assert answer.get("error", {}).get("code") != "unauthorized"
-    assert admin_calls(kodi_sim) or type_ == "kodi_remote/addons/list" or answer["success"]
+    assert admin_calls(kodi_sim) or type_ == "kodi/addons/list" or answer["success"]
 
 
 @pytest.mark.parametrize("type_", OPENABLE)
@@ -115,7 +115,7 @@ async def test_raw_stays_admin_only_even_with_open_admin(
 
 async def test_open_admin_off_is_the_default_and_home_stays_open(user, kodi_entry):
     assert kodi_entry.options.get("open_admin", False) is False
-    layout = await call(user, kodi_entry, "kodi_remote/home/get")
+    layout = await call(user, kodi_entry, "kodi/home/get")
     assert layout["success"] is True
     assert layout["result"]["revision"] == 0
 

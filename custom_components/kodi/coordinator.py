@@ -147,11 +147,13 @@ class KodiCoordinator(DataUpdateCoordinator["KodiState"]):
         # Polling runs only while something listens; this listener keeps it running.
         self._keep_alive = self.async_add_listener(lambda: None)
         entry = self.config_entry
-        if entry.options.get(CONF_USE_WEBSOCKET, True):
+        # An entry of the built-in integration stores `ws_port: None` for "no websocket".
+        ws_port = entry.data.get(CONF_WS_PORT, DEFAULT_WS_PORT)
+        if ws_port and entry.options.get(CONF_USE_WEBSOCKET, True):
             self._push = KodiPush(
                 async_get_clientsession(self.hass),
                 self.client.host,
-                int(entry.data.get(CONF_WS_PORT, DEFAULT_WS_PORT)),
+                int(ws_port),
                 on_message=self._on_push_message,
                 on_connection=self._on_push_connection,
             )

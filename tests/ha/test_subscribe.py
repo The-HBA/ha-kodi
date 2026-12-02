@@ -1,4 +1,4 @@
-"""`kodi_remote/subscribe`: the live state, by push or by polling, against the simulator.
+"""`kodi/subscribe`: the live state, by push or by polling, against the simulator.
 
 The simulator's websocket and its start sequence are partly guessed (the box was never
 recorded over port 9090), so these tests check what changes, not Kodi's exact notifications.
@@ -111,7 +111,7 @@ async def test_picture_urls_in_the_state_are_signed_and_load(  # noqa: PLR0917
     state = await state_where(ws, lambda s: s["player"]["state"] == "playing")
     art = state["player"]["item"]["art"]
     assert set(art) == {"poster", "fanart", "thumb", "clearlogo"}
-    assert art["poster"].startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=")
+    assert art["poster"].startswith(f"/api/kodi/image/{kodi_entry.entry_id}?u=")
     assert "authSig=" in art["poster"]
     client = await hass_client_no_auth()
     response = await client.get(art["poster"])
@@ -171,7 +171,7 @@ async def test_polling_covers_a_missing_websocket(hass, hass_ws_client, kodi_sim
 async def test_subscribing_speeds_polling_up_and_leaving_slows_it_down(
     hass, hass_ws_client, polling_entry
 ):
-    coordinator = hass.data["kodi_remote"][polling_entry.entry_id]
+    coordinator = hass.data["kodi"][polling_entry.entry_id]
     assert coordinator.update_interval.total_seconds() == 10
     ws = await hass_ws_client(hass)
     message_id, _ = await subscribe(ws, polling_entry)
@@ -185,7 +185,7 @@ async def test_subscribing_speeds_polling_up_and_leaving_slows_it_down(
 
 
 async def test_closing_the_connection_ends_the_subscription(hass, hass_ws_client, polling_entry):
-    coordinator = hass.data["kodi_remote"][polling_entry.entry_id]
+    coordinator = hass.data["kodi"][polling_entry.entry_id]
     ws = await hass_ws_client(hass)
     await subscribe(ws, polling_entry)
     await ws.close()
@@ -194,7 +194,7 @@ async def test_closing_the_connection_ends_the_subscription(hass, hass_ws_client
 
 
 async def test_something_playing_polls_fast_even_without_a_card(hass, polling_entry, kodi_client):
-    coordinator = hass.data["kodi_remote"][polling_entry.entry_id]
+    coordinator = hass.data["kodi"][polling_entry.entry_id]
     await kodi_client.call("Player.Open", item=FILM)
     await coordinator.async_refresh()
     assert coordinator.data.player.state == "playing"
@@ -207,7 +207,7 @@ async def test_something_playing_polls_fast_even_without_a_card(hass, polling_en
 async def test_the_position_is_not_sent_every_second(
     hass, hass_ws_client, polling_entry, kodi_sim, kodi_client
 ):
-    coordinator = hass.data["kodi_remote"][polling_entry.entry_id]
+    coordinator = hass.data["kodi"][polling_entry.entry_id]
     await kodi_client.call("Player.Open", item=FILM)
     await coordinator.async_refresh()
     ws = await hass_ws_client(hass)
@@ -224,7 +224,7 @@ async def test_the_position_is_not_sent_every_second(
 async def test_buffering_is_reported_when_kodi_caches(hass, hass_ws_client, socket_enabled):
     async with KodiSim(websocket=False, start_sequence=True) as sim:
         entry = await setup_kodi(hass, sim, websocket=False)
-        coordinator = hass.data["kodi_remote"][entry.entry_id]
+        coordinator = hass.data["kodi"][entry.entry_id]
         await coordinator.client.call("Player.Open", {"item": FILM})
         seen = set()
         for _ in range(8):
@@ -242,7 +242,7 @@ async def test_offline_when_kodi_goes_away(hass, socket_enabled):
     sim = KodiSim(websocket=False)
     await sim.start()
     entry = await setup_kodi(hass, sim, websocket=False)
-    coordinator = hass.data["kodi_remote"][entry.entry_id]
+    coordinator = hass.data["kodi"][entry.entry_id]
     assert coordinator.data.available is True
     await sim.stop()
     await coordinator.async_refresh()
@@ -268,10 +268,10 @@ async def test_push_down_is_reported(hass, hass_ws_client, kodi_entry, kodi_sim)
 
 
 async def test_unload_stops_everything(hass, kodi_entry, kodi_sim):
-    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi"][kodi_entry.entry_id]
     await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(kodi_entry.entry_id)
-    assert kodi_entry.entry_id not in hass.data["kodi_remote"]
+    assert kodi_entry.entry_id not in hass.data["kodi"]
     assert not coordinator.push_connected
     async with asyncio.timeout(2):  # Kodi's side of the socket closes a moment later
         while kodi_sim.sockets:  # noqa: ASYNC110
@@ -280,25 +280,25 @@ async def test_unload_stops_everything(hass, kodi_entry, kodi_sim):
 
 async def test_target_errors(hass, hass_ws_client, kodi_entry):
     ws = await hass_ws_client(hass)
-    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "entry_id": "nope"})
+    await ws.send_json_auto_id({"type": "kodi/subscribe", "entry_id": "nope"})
     assert (await ws.receive_json())["error"]["code"] == "not_found"
-    await ws.send_json_auto_id({"type": "kodi_remote/subscribe"})
+    await ws.send_json_auto_id({"type": "kodi/subscribe"})
     assert (await ws.receive_json())["error"]["code"] == "invalid_format"
     await ws.send_json_auto_id(
-        {"type": "kodi_remote/subscribe", "entry_id": kodi_entry.entry_id, "device_id": "x"}
+        {"type": "kodi/subscribe", "entry_id": kodi_entry.entry_id, "device_id": "x"}
     )
     assert (await ws.receive_json())["error"]["code"] == "invalid_format"
 
 
 async def test_device_id_names_the_box(hass, hass_ws_client, kodi_entry):
     device = dr.async_get(hass).async_get_or_create(
-        config_entry_id=kodi_entry.entry_id, identifiers={("kodi_remote", "mac-1")}
+        config_entry_id=kodi_entry.entry_id, identifiers={("kodi", "mac-1")}
     )
     ws = await hass_ws_client(hass)
-    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "device_id": device.id})
+    await ws.send_json_auto_id({"type": "kodi/subscribe", "device_id": device.id})
     assert (await ws.receive_json())["success"]
     assert (await ws.receive_json())["event"]["state"]["available"] is True
-    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "device_id": "unknown"})
+    await ws.send_json_auto_id({"type": "kodi/subscribe", "device_id": "unknown"})
     assert (await ws.receive_json())["error"]["code"] == "not_found"
 
 
@@ -313,7 +313,7 @@ async def test_every_user_may_subscribe(
 
 
 async def test_a_polled_keyboard_is_kept_when_push_has_none(hass, kodi_entry, kodi_sim):
-    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi"][kodi_entry.entry_id]
     async with asyncio.timeout(3):
         while not coordinator.push_connected:  # noqa: ASYNC110
             await asyncio.sleep(0.02)
@@ -334,7 +334,7 @@ async def test_a_failed_setup_stops_the_coordinator(hass, kodi_sim, monkeypatch)
 
     monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", boom)
     entry = MockConfigEntry(
-        domain="kodi_remote",
+        domain="kodi",
         unique_id="mac-1",
         data={
             "host": kodi_sim.host,
@@ -346,7 +346,7 @@ async def test_a_failed_setup_stops_the_coordinator(hass, kodi_sim, monkeypatch)
     )
     entry.add_to_hass(hass)
     assert not await hass.config_entries.async_setup(entry.entry_id)
-    assert entry.entry_id not in hass.data["kodi_remote"]
+    assert entry.entry_id not in hass.data["kodi"]
     async with asyncio.timeout(2):
         while kodi_sim.sockets:  # noqa: ASYNC110
             await asyncio.sleep(0.02)

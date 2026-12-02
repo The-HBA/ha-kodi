@@ -45,10 +45,10 @@ async def play_film(hass, eid, kodi_sim, movie="268"):
 async def test_the_device_and_the_ids(hass, kodi_entry, eid):
     assert eid == "media_player.test_kodi"
     entity = er.async_get(hass).async_get(eid)
-    assert entity.unique_id == f"{kodi_entry.unique_id}_player"
+    assert entity.unique_id == kodi_entry.unique_id  # as the built-in integration
     assert entity.translation_key == "player"
     device = dr.async_get(hass).async_get(entity.device_id)
-    assert device.identifiers == {("kodi_remote", kodi_entry.unique_id)}
+    assert device.identifiers == {("kodi", kodi_entry.unique_id)}
     assert device.manufacturer == "Kodi"
     assert device.sw_version  # `Application.GetProperties version`, from the recording
     assert device.configuration_url is None
@@ -97,7 +97,7 @@ async def test_an_episode_is_content_type_tvshow(hass, eid, kodi_sim):
 
 def crafted(kind, player_type="video", state="playing", **fields):
     """A state as the coordinator would publish it (the simulator's items lack some fields)."""
-    from custom_components.kodi_remote.lib.models import KodiState, MediaItem, PlayerState  # noqa: PLC0415
+    from custom_components.kodi.lib.models import KodiState, MediaItem, PlayerState  # noqa: PLC0415
 
     return KodiState(
         available=True,
@@ -117,7 +117,7 @@ def crafted(kind, player_type="video", state="playing", **fields):
 
 
 async def test_the_attribute_mapping_for_every_kind(hass, kodi_entry, eid):
-    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi"][kodi_entry.entry_id]
     cases = [
         (crafted("episode", id=5, show="Show", season=2, episode=3), "tvshow"),
         (crafted("song", "audio", id=6, artist="A", album="B"), "music"),
@@ -358,7 +358,7 @@ async def test_a_plain_user_can_play_addon_and_library_items(hass, eid, kodi_sim
 
 async def test_turn_on_fires_the_trigger_event_only(hass, eid, kodi_sim):
     events = []
-    hass.bus.async_listen("kodi_remote.turn_on", events.append)
+    hass.bus.async_listen("kodi.turn_on", events.append)
     await service(hass, "turn_on", eid)
     await hass.async_block_till_done()
     assert [e.data for e in events] == [{"entity_id": eid}]
@@ -369,7 +369,7 @@ async def test_turn_off_fires_the_event_and_does_what_the_option_says(
     hass, kodi_sim, kodi_entry, eid
 ):
     events = []
-    hass.bus.async_listen("kodi_remote.turn_off", events.append)
+    hass.bus.async_listen("kodi.turn_off", events.append)
     await service(hass, "turn_off", eid)
     await hass.async_block_till_done()
     assert len(events) == 1
@@ -383,7 +383,7 @@ async def test_turn_off_fires_the_event_and_does_what_the_option_says(
 
 
 async def test_a_trigger_listing_and_firing(hass, eid, kodi_entry):
-    from custom_components.kodi_remote import device_trigger  # noqa: PLC0415
+    from custom_components.kodi import device_trigger  # noqa: PLC0415
 
     entity = er.async_get(hass).async_get(eid)
     triggers = await device_trigger.async_get_triggers(hass, entity.device_id)
@@ -394,7 +394,7 @@ async def test_a_trigger_listing_and_firing(hass, eid, kodi_entry):
     remove = await device_trigger.async_attach_trigger(
         hass,
         {"type": "turn_on", "entity_id": entity.id, "device_id": entity.device_id,
-         "domain": "kodi_remote", "platform": "device"},
+         "domain": "kodi", "platform": "device"},
         lambda variables, _context=None: fired.append(variables),
         {"trigger_data": {"id": "t"}},
     )  # fmt: skip
@@ -416,26 +416,26 @@ async def test_off_when_kodi_goes_away_and_back(hass, kodi_sim, eid):
 
 async def test_unloading_removes_the_entities_and_the_listeners(hass, kodi_sim):
     entry = await setup_kodi(hass, kodi_sim)
-    coordinator = hass.data["kodi_remote"][entry.entry_id]
+    coordinator = hass.data["kodi"][entry.entry_id]
     eid = entity_id(hass, entry, MP, "player")
     assert hass.states.get(eid).state == "idle"
     await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.get(eid).state == "unavailable"
     assert not coordinator._listeners  # nothing is left listening on the box
-    assert entry.entry_id not in hass.data["kodi_remote"]
+    assert entry.entry_id not in hass.data["kodi"]
 
 
 async def test_setup_cleans_up_when_the_platforms_fail(hass, kodi_sim, monkeypatch):
     seen = {}
 
     async def boom(entry, platforms):
-        seen["coordinator"] = hass.data["kodi_remote"][entry.entry_id]
+        seen["coordinator"] = hass.data["kodi"][entry.entry_id]
         raise RuntimeError("platforms failed")
 
     monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", boom)
     entry = MockConfigEntry(
-        domain="kodi_remote",
+        domain="kodi",
         unique_id="mac-2",
         data={"host": kodi_sim.host, "port": kodi_sim.port, "ssl": False,
               "username": kodi_sim.username, "password": kodi_sim.password,
@@ -443,7 +443,7 @@ async def test_setup_cleans_up_when_the_platforms_fail(hass, kodi_sim, monkeypat
     )  # fmt: skip
     entry.add_to_hass(hass)
     assert not await hass.config_entries.async_setup(entry.entry_id)
-    assert entry.entry_id not in hass.data["kodi_remote"]
+    assert entry.entry_id not in hass.data["kodi"]
     assert seen["coordinator"]._push is None  # the websocket was closed
 
 
@@ -467,7 +467,7 @@ async def test_the_picture_comes_through_the_proxy_and_the_cache(
     assert len(kodi_sim.image_requests) == 1
     entity = hass.data["media_player"].get_entity(eid)
     assert entity.media_image_hash == entity.media_image_hash
-    assert hass.data["kodi_remote"][kodi_entry.entry_id].is_issued(entity._kodi_picture())
+    assert hass.data["kodi"][kodi_entry.entry_id].is_issued(entity._kodi_picture())
 
 
 async def test_no_picture_when_nothing_plays(hass, eid):
@@ -510,7 +510,7 @@ async def test_the_root_lists_the_kodi_folders(ws, eid):
     assert root["can_search"] is True
     ids = [c["media_content_id"] for c in root["children"]]
     assert "videodb://movies/titles/" in ids
-    assert "kodi_remote://continue" in ids
+    assert "kodi://continue" in ids
     assert all(c["can_expand"] and c["media_content_type"] == "directory" for c in root["children"])
 
 
@@ -526,7 +526,7 @@ async def test_a_library_folder_gives_playable_items_with_signed_pictures(
     assert movie["media_content_id"].isdigit()
     assert (movie["can_play"], movie["can_expand"]) == (True, False)
     with_art = next(c for c in children if c["thumbnail"])
-    assert with_art["thumbnail"].startswith("/api/kodi_remote/image/")
+    assert with_art["thumbnail"].startswith("/api/kodi/image/")
     client = await hass_client_no_auth()
     assert (await client.get(with_art["thumbnail"])).status == 200
     # what the browser hands back to play_media is what a movie id is
@@ -581,7 +581,7 @@ async def test_a_plain_user_may_browse_the_library_and_add_ons(user_ws, eid):
 
 
 async def test_a_long_folder_says_how_many_are_not_shown(ws, eid, monkeypatch):
-    monkeypatch.setattr("custom_components.kodi_remote.media_player.MAX_FOLDER_ITEMS", 3)
+    monkeypatch.setattr("custom_components.kodi.media_player.MAX_FOLDER_ITEMS", 3)
     answer = await browse(ws, eid, "videodb://movies/titles/", "directory")
     result = answer["result"]
     assert len(result["children"]) == 3
@@ -633,7 +633,7 @@ def resolves_to(monkeypatch, url):
         return PlayMedia(url, "video/mp4")
 
     monkeypatch.setattr(
-        "custom_components.kodi_remote.media_player.media_source.async_resolve_media", resolve
+        "custom_components.kodi.media_player.media_source.async_resolve_media", resolve
     )
 
 

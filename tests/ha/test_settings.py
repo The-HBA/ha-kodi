@@ -1,4 +1,4 @@
-"""`kodi_remote/settings/get`, `set` and `reset` against the simulator.
+"""`kodi/settings/get`, `set` and `reset` against the simulator.
 
 The simulator keeps a value written by `Settings.SetSettingValue` and hands it back. Which
 category a setting belongs to is a guess there (Kodi's answer does not say), so category tests
@@ -13,7 +13,7 @@ import pytest
 
 from .helpers import call
 
-GET, SET, RESET = ("kodi_remote/settings/" + n for n in ("get", "set", "reset"))
+GET, SET, RESET = ("kodi/settings/" + n for n in ("get", "set", "reset"))
 LANGUAGES = "subtitles.languages"
 
 

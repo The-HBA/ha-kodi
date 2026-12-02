@@ -40,7 +40,7 @@ class KodiMediaCard extends HTMLElement {
 
   static getStubConfig(hass) {
     const ids = Object.keys(hass?.states || {}).filter((id) => id.startsWith("media_player."));
-    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi_remote");
+    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi");
     return { type: "custom:kodi-media-card", entity: own || ids[0] || "" };
   }
 
@@ -190,7 +190,7 @@ class KodiMediaCard extends HTMLElement {
 
   _stateLine() {
     const s = this._state;
-    if (!this._target) return "Not a Kodi Remote entity";
+    if (!this._target) return "Not a Kodi entity";
     if (!s) return this._failed ? "Not reachable" : "Connecting";
     const p = s.player || {};
     if (!s.available || p.state === "off") return "Off · not reachable";
@@ -232,7 +232,7 @@ class KodiMediaCard extends HTMLElement {
     const s = this._state;
     let html;
     if (!this._target) {
-      html = `<div class="ks-note error">${ic("alertCircleOutline", 16)}<span>${esc(this._config.entity)} is not a Kodi Remote player.</span></div>`;
+      html = `<div class="ks-note error">${ic("alertCircleOutline", 16)}<span>${esc(this._config.entity)} is not a Kodi player.</span></div>`;
     } else if (!s) {
       html = this._failed
         ? `<div class="ks-note error">${ic("alertCircleOutline", 16)}<span>Could not reach Home Assistant.</span></div>`

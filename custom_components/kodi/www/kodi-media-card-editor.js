@@ -31,7 +31,7 @@ class KodiMediaCardEditor extends HTMLElement {
 
   _players() {
     const ids = Object.keys(this._hass?.states || {}).filter((id) => id.startsWith("media_player."));
-    const own = ids.filter((id) => this._hass.entities?.[id]?.platform === "kodi_remote");
+    const own = ids.filter((id) => this._hass.entities?.[id]?.platform === "kodi");
     return own.length ? own : ids;
   }
 

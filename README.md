@@ -1,4 +1,4 @@
-# Kodi Remote for Home Assistant
+# Kodi for Home Assistant
 
 A Home Assistant integration for Kodi, with a media player card, a remote card and a sidebar dashboard: search, browse and control Kodi from your phone, tablet or laptop, including the folders of any Kodi add-on (Jellyfin, Plex, YouTube, ...).
 
@@ -10,10 +10,10 @@ A Home Assistant integration for Kodi, with a media player card, a remote card a
 - **Remote** entity with Kodi's navigation keys and any Kodi action.
 - **Audio track and subtitle** selects, and subtitle search through whichever subtitle add-ons Kodi has installed.
 - **Sensors** for what plays ("4K Dolby Vision HEVC 23.976", "DTS-HD MA 5.1 passthrough") and library counts; buttons for library scans and reboot; notifications on the TV.
-- **`kodi_remote.call_method`** that returns Kodi's answer to the caller.
+- **`kodi.call_method`** that returns Kodi's answer to the caller.
 - **Cards and a sidebar dashboard** that every Home Assistant user can use, with a customisable home of library rows and pinned add-on folders.
 
-Everything goes through Kodi itself (its web server, with your Kodi login). No media server address or API key is needed, so it works with whatever add-ons your Kodi uses. It runs beside Home Assistant's built-in Kodi integration.
+Everything goes through Kodi itself (its web server, with your Kodi login). No media server address or API key is needed, so it works with whatever add-ons your Kodi uses. It replaces Home Assistant's built-in Kodi integration (same domain `kodi`): an existing Kodi entry, its media player entity, device and automations carry over unchanged; install through HACS and restart.
 
 ## Requirements
 

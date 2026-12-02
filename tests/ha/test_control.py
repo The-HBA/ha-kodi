@@ -1,4 +1,4 @@
-"""`kodi_remote/control`: every action of the fixed list, its checks and its errors.
+"""`kodi/control`: every action of the fixed list, its checks and its errors.
 
 Which Kodi calls an action makes is checked from the simulator's list of writes. The
 simulator checks parameters against Kodi's own description (introspect), so a wrong call
@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.kodi_remote.websocket import ADMIN, ALWAYS_ADMIN, USER, is_allowed
+from custom_components.kodi.websocket import ADMIN, ALWAYS_ADMIN, USER, is_allowed
 
 from .helpers import ADDON, FILM, control, state_where, subscribe
 
@@ -270,7 +270,7 @@ async def test_queue_move_needs_both_ends(ws, kodi_entry):
 async def test_unknown_action_is_refused(ws, kodi_entry, kodi_sim):
     answer = await control(ws, kodi_entry, "reboot")
     assert answer["error"]["code"] == "invalid_format"
-    await ws.send_json_auto_id({"type": "kodi_remote/control", "entry_id": kodi_entry.entry_id})
+    await ws.send_json_auto_id({"type": "kodi/control", "entry_id": kodi_entry.entry_id})
     assert (await ws.receive_json())["error"]["code"] == "invalid_format"
     assert kodi_sim.writes == []
 
@@ -289,7 +289,7 @@ async def test_kodi_gone_answers_kodi_unreachable(ws, kodi_entry, kodi_sim):
 
 
 async def test_an_unknown_box_is_not_found(ws):
-    await ws.send_json_auto_id({"type": "kodi_remote/control", "entry_id": "nope", "action": "up"})
+    await ws.send_json_auto_id({"type": "kodi/control", "entry_id": "nope", "action": "up"})
     assert (await ws.receive_json())["error"]["code"] == "not_found"
 
 

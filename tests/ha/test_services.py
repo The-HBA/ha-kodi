@@ -19,7 +19,7 @@ import voluptuous as vol
 
 from .helpers import ADDON, entity_id, plain_user, settle
 
-DOMAIN = "kodi_remote"
+DOMAIN = "kodi"
 COM = "service.subtitles.opensubtitles-com"
 DOWNLOAD = f"plugin://{COM}/?action=download&id=8370539&language=Arabic"
 NAMES = (
@@ -60,7 +60,7 @@ async def playing(hass, eid, kodi_sim):
 
 
 def test_the_registered_actions_match_the_contract(hass):
-    from custom_components.kodi_remote.services import SERVICES  # noqa: PLC0415
+    from custom_components.kodi.services import SERVICES  # noqa: PLC0415
 
     assert set(SERVICES) == set(NAMES)
 
@@ -163,7 +163,7 @@ async def test_call_method_is_for_administrators_by_every_way_of_naming_the_box(
                 hass, "call_method", target=target, context=context, response=True,
                 method="Application.Quit",
             )  # fmt: skip
-    # `open_admin` does not open it, as for `kodi_remote/raw`.
+    # `open_admin` does not open it, as for `kodi/raw`.
     hass.config_entries.async_update_entry(
         kodi_entry, options={**kodi_entry.options, "open_admin": True}
     )
@@ -295,6 +295,26 @@ async def test_a_plain_user_may_play_library_and_addon_items(hass, at, kodi_sim)
     assert len(kodi_sim.writes_of("Player.Open")) == 2
 
 
+async def test_add_to_playlist_with_the_built_in_fields(hass, at, eid, kodi_sim):
+    """`kodi.add_to_playlist` calls of the built-in integration: type with an id or a name."""
+    await playing(hass, eid, kodi_sim)
+    movies = kodi_sim.store.results("VideoLibrary.GetMovies")[0]["movies"]
+    first, second = [m for m in movies if m["movieid"] != 268][:2]
+    await act(
+        hass, "add_to_playlist", target=at, media_type="MOVIE", media_id=str(first["movieid"])
+    )
+    await act(hass, "add_to_playlist", target=at, media_type="movie", media_name=second["title"])
+    assert [i["id"] for i in kodi_sim.playlists[1]][-2:] == [first["movieid"], second["movieid"]]
+    with pytest.raises(ServiceValidationError):
+        await act(
+            hass, "add_to_playlist", target=at, media_type="movie", media_name="No such film zz"
+        )
+    with pytest.raises(ServiceValidationError):
+        await act(hass, "add_to_playlist", target=at, media_type="channel", media_id="1")
+    with pytest.raises(ServiceValidationError):
+        await act(hass, "add_to_playlist", target=at, media_type="movie")
+
+
 async def test_add_to_playlist_next_and_end(hass, at, eid, kodi_sim):
     await playing(hass, eid, kodi_sim)
     await act(hass, "add_to_playlist", target=at, kind="movie", id=173)
@@ -388,7 +408,7 @@ async def test_search_returns_the_answer_with_signed_pictures(hass, at, eid, kod
     art = [u for u in movie["art"].values() if u]
     assert art
     coordinator = hass.data[DOMAIN][kodi_entry.entry_id]
-    assert all(u.startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=") for u in art)
+    assert all(u.startswith(f"/api/kodi/image/{kodi_entry.entry_id}?u=") for u in art)
     assert coordinator._issued  # the proxy will serve what was handed out
 
 

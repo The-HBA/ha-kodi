@@ -1,11 +1,11 @@
-"""Constants of the Kodi Remote integration (names fixed by docs/contracts.md)."""
+"""Constants of the Kodi integration (names fixed by docs/contracts.md)."""
 
 from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "kodi_remote"
-NAME: Final = "Kodi Remote"
+DOMAIN: Final = "kodi"
+NAME: Final = "Kodi"
 
 #: Contract version of docs/contracts.md that this code follows.
 CONTRACT_VERSION: Final = 1

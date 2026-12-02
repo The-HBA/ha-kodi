@@ -3,7 +3,7 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntryState
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.kodi_remote.const import DOMAIN
+from custom_components.kodi.const import DOMAIN
 
 
 def data(sim, **extra):

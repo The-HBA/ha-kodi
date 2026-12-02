@@ -126,7 +126,7 @@ class MediaItem(_Model):
     episode: int | None = None
     artist: str | None = None
     album: str | None = None
-    # Detail fields, filled only by `kodi_remote/item`.
+    # Detail fields, filled only by `kodi/item`.
     plot: str | None = None
     tagline: str | None = None
     genres: list[str] = field(default_factory=list)
@@ -236,10 +236,10 @@ class HomeLayout(_Model):
         short = lambda i, t, p, ic: {"id": i, "title": t, "path": p, "icon": ic}  # noqa: E731
         return cls(
             rows=[
-                row("continue", None, "kodi_remote://continue", "landscape"),
-                row("next-episodes", None, "kodi_remote://next-episodes", "landscape"),
-                row("recent-movies", None, "kodi_remote://recent-movies", "poster"),
-                row("recent-episodes", None, "kodi_remote://recent-episodes", "landscape"),
+                row("continue", None, "kodi://continue", "landscape"),
+                row("next-episodes", None, "kodi://next-episodes", "landscape"),
+                row("recent-movies", None, "kodi://recent-movies", "poster"),
+                row("recent-episodes", None, "kodi://recent-episodes", "landscape"),
             ],
             shortcuts=[
                 short("movies", "Movies", "videodb://movies/titles/", "mdi:movie"),

@@ -1,7 +1,7 @@
 """Websocket commands of docs/contracts.md (C1): one handler per command, in one registry.
 
 To add a command: write ``async def handler(hass, connection, msg, entry)`` and put
-``@command("kodi_remote/<name>", {<fields>}, access="user" | "admin" | "always_admin")`` above
+``@command("kodi/<name>", {<fields>}, access="user" | "admin" | "always_admin")`` above
 it. The wrapper finds the box (``entry_id`` or ``device_id``), checks access, and turns Kodi
 errors into the shared error codes; handlers just do the work and call ``connection.send_result``.
 """
@@ -92,7 +92,7 @@ def coordinator_of(hass: HomeAssistant, entry: ConfigEntry) -> KodiCoordinator:
 
 
 def find_entry(hass: HomeAssistant, msg: dict[str, Any]) -> ConfigEntry | None:
-    """Return the loaded Kodi Remote entry that ``entry_id`` or ``device_id`` names."""
+    """Return the loaded Kodi entry that ``entry_id`` or ``device_id`` names."""
     entry_id = msg.get("entry_id")
     if entry_id is None and (device_id := msg.get("device_id")):
         device = dr.async_get(hass).async_get(device_id)
@@ -165,7 +165,7 @@ def async_register_commands(hass: HomeAssistant) -> None:
 # --- commands --------------------------------------------------------------------------
 
 
-@command("kodi_remote/subscribe")
+@command("kodi/subscribe")
 async def subscribe(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -192,7 +192,7 @@ async def subscribe(
 
 
 @command(
-    "kodi_remote/control",
+    "kodi/control",
     {vol.Required("action"): vol.In(sorted(ACTIONS)), vol.Optional("value"): object},
 )
 async def control(
@@ -275,7 +275,7 @@ def _one(hass: HomeAssistant, entry: ConfigEntry, found: Any) -> dict[str, Any]:
 
 
 @command(
-    "kodi_remote/search",
+    "kodi/search",
     {
         vol.Required("query"): vol.All(str, vol.Strip, vol.Length(min=1, max=100)),
         vol.Optional("kinds"): [vol.In(SEARCH_KINDS)],
@@ -297,7 +297,7 @@ async def search(
 
 
 @command(
-    "kodi_remote/browse",
+    "kodi/browse",
     {
         vol.Optional("path", default=None): vol.Any(None, str),
         vol.Optional("start", default=0): vol.All(int, vol.Range(min=0)),
@@ -328,7 +328,7 @@ async def browse(
     connection.send_result(msg["id"], _listing(hass, entry, answer))
 
 
-@command("kodi_remote/item", {vol.Required("item"): dict})
+@command("kodi/item", {vol.Required("item"): dict})
 async def item(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -343,7 +343,7 @@ async def item(
 
 
 @command(
-    "kodi_remote/play",
+    "kodi/play",
     {
         vol.Required("item"): dict,
         vol.Optional("mode", default="now"): vol.In(PLAY_MODES),
@@ -366,7 +366,7 @@ async def play(
     connection.send_result(msg["id"], answer)
 
 
-@command("kodi_remote/queue")
+@command("kodi/queue")
 async def queue(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -378,7 +378,7 @@ async def queue(
     connection.send_result(msg["id"], _listing(hass, entry, answer))
 
 
-@command("kodi_remote/watched", {vol.Required("item"): dict, vol.Required("watched"): bool})
+@command("kodi/watched", {vol.Required("item"): dict, vol.Required("watched"): bool})
 async def watched(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -404,7 +404,7 @@ def _subtitle_timeout(asked: Any, option: Any) -> float:
 
 
 @command(
-    "kodi_remote/subtitles/search",
+    "kodi/subtitles/search",
     {
         vol.Optional("languages"): [vol.All(str, vol.Length(min=1, max=40))],
         vol.Optional("addons"): [str],
@@ -426,9 +426,7 @@ async def subtitles_search(
     connection.send_result(msg["id"], answer)
 
 
-@command(
-    "kodi_remote/subtitles/load", {vol.Required("download"): vol.All(str, vol.Length(max=2048))}
-)
+@command("kodi/subtitles/load", {vol.Required("download"): vol.All(str, vol.Length(max=2048))})
 async def subtitles_load(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -480,7 +478,7 @@ async def _home_load(store: Store[dict[str, Any]]) -> tuple[dict[str, Any], int]
     return HomeLayout.default().to_dict(), 0
 
 
-@command("kodi_remote/home/get")
+@command("kodi/home/get")
 async def home_get(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -494,7 +492,7 @@ async def home_get(
 
 
 @command(
-    "kodi_remote/home/set",
+    "kodi/home/set",
     {vol.Required("layout"): dict, vol.Required("revision"): _revision},
 )
 async def home_set(
@@ -530,7 +528,7 @@ def _name(max_length: int = 200) -> Any:
 
 
 @command(
-    "kodi_remote/settings/get",
+    "kodi/settings/get",
     {
         vol.Optional("section"): _name(100),
         vol.Optional("category"): _name(100),
@@ -553,7 +551,7 @@ async def settings_get(
 
 
 @command(
-    "kodi_remote/settings/set",
+    "kodi/settings/set",
     {vol.Required("setting"): _name(), vol.Required("value"): object},
     access=ADMIN,
 )
@@ -571,7 +569,7 @@ async def settings_set(
     connection.send_result(msg["id"], {"setting": setting})
 
 
-@command("kodi_remote/settings/reset", {vol.Required("setting"): _name()}, access=ADMIN)
+@command("kodi/settings/reset", {vol.Required("setting"): _name()}, access=ADMIN)
 async def settings_reset(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -584,7 +582,7 @@ async def settings_reset(
 
 
 @command(
-    "kodi_remote/addons/list",
+    "kodi/addons/list",
     {vol.Optional("content", default="all"): vol.In(ADDON_CONTENT)},
     access=ADMIN,
 )
@@ -602,7 +600,7 @@ async def addons_list(
 
 
 @command(
-    "kodi_remote/addons/execute",
+    "kodi/addons/execute",
     {
         vol.Required("addon"): _name(100),
         vol.Optional("params"): vol.Any(str, {str: object}),
@@ -624,7 +622,7 @@ async def addons_execute(
 
 
 @command(
-    "kodi_remote/addons/enable",
+    "kodi/addons/enable",
     {vol.Required("addon"): _name(100), vol.Required("enabled"): bool},
     access=ADMIN,
 )
@@ -641,7 +639,7 @@ async def addons_enable(
     connection.send_result(msg["id"], {"enabled": enabled})
 
 
-@command("kodi_remote/system", {vol.Required("action"): vol.In(tuple(SYSTEM_CALLS))}, access=ADMIN)
+@command("kodi/system", {vol.Required("action"): vol.In(tuple(SYSTEM_CALLS))}, access=ADMIN)
 async def system(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -656,7 +654,7 @@ async def system(
     connection.send_result(msg["id"], {})
 
 
-@command("kodi_remote/backup/list", access=ADMIN)
+@command("kodi/backup/list", access=ADMIN)
 async def backup_list(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -668,7 +666,7 @@ async def backup_list(
     connection.send_result(msg["id"], await admin.backups(dt_util.get_default_time_zone()))
 
 
-@command("kodi_remote/backup/run", access=ADMIN)
+@command("kodi/backup/run", access=ADMIN)
 async def backup_run(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -681,7 +679,7 @@ async def backup_run(
 
 
 @command(
-    "kodi_remote/raw",
+    "kodi/raw",
     {vol.Required("method"): _name(100), vol.Optional("params"): vol.Any(dict, list)},
     access=ALWAYS_ADMIN,
 )

@@ -68,7 +68,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Kodi Remote options",
+        "title": "Kodi options",
         "data": {
           "scan_interval_active": "Polling while in use (seconds)",
           "scan_interval_idle": "Polling when idle (seconds)",

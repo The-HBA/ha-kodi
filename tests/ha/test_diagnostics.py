@@ -8,9 +8,9 @@ from pytest_homeassistant_custom_component.components.diagnostics import (
     get_diagnostics_for_config_entry,
 )
 
-from custom_components.kodi_remote.const import DOMAIN
-from custom_components.kodi_remote.diagnostics import async_get_config_entry_diagnostics
-from custom_components.kodi_remote.lib.exceptions import KodiConnectionError
+from custom_components.kodi.const import DOMAIN
+from custom_components.kodi.diagnostics import async_get_config_entry_diagnostics
+from custom_components.kodi.lib.exceptions import KodiConnectionError
 
 
 async def test_diagnostics(hass, hass_client, kodi_sim):
