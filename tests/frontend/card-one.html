@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi card test page</title>
+    <link rel="stylesheet" href="ha-theme-standin.css" />
+    <style>body { margin: 0; padding: 8px; background: var(--primary-background-color); font-family: Roboto, "Noto Sans", sans-serif; }</style>
+  </head>
+  <body class="t-light">
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      import * as fixtures from "./kodi-fixtures.js";
+      import "/custom_components/kodi/www/kodi-card.js";
+
+      const ENTITY = "media_player.living_room_kodi";
+      const SHORTCUTS = [
+        { id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" },
+        { id: "tv", title: "TV shows", path: "videodb://tvshows/titles/", icon: "mdi:television" },
+        { id: "music", title: "Music", path: "musicdb://albums/", icon: "mdi:music" },
+        { id: "tests", title: "Calibration & Tests", path: "plugin://plugin.video.jellyfin/?mode=browse&id=9", icon: "mdi:hammer" },
+        { id: "yt", title: "YouTube", path: "plugin://plugin.video.youtube/", icon: "mdi:youtube" },
+        { id: "odd", title: "Odd", path: "videodb://x/", icon: "mdi:no-such-icon" },
+      ];
+      const pic = (c) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="${c}"/></svg>`)}`;
+      const CONT = [
+        fixtures.item({ id: 11, title: "Aladdin", subtitle: "1992", resume: { position: 800, total: 5400 }, art: { poster: pic("#a52"), thumb: pic("#a52"), fanart: pic("#a52") } }),
+        fixtures.item({ id: 12, title: "Flow", subtitle: "2024", resume: { position: 1000, total: 3500 }, art: { poster: pic("#285"), thumb: pic("#285"), fanart: pic("#285") } }),
+        fixtures.item({ id: 13, title: "مسلسل طويل جدا", subtitle: "2020", resume: { position: 100, total: 3000 }, art: { poster: pic("#358"), thumb: pic("#358"), fanart: pic("#358") } }),
+      ];
+      const NEXT = [
+        fixtures.item({ kind: "episode", id: 21, title: "Finally Got the Name Right", show: "Arcane", season: 2, episode: 3, art: { poster: pic("#639"), thumb: pic("#639"), fanart: pic("#639") } }),
+        fixtures.item({ kind: "episode", id: 22, title: "شقائق الرجال", show: "Khawater", season: 1, episode: 6, art: { poster: pic("#764"), thumb: pic("#764"), fanart: pic("#764") } }),
+        fixtures.item({ kind: "episode", id: 23, title: "The One with the Dollhouse", show: "Friends", season: 3, episode: 20, art: { poster: pic("#974"), thumb: pic("#974"), fanart: pic("#974") } }),
+      ];
+      // Mount one Kodi card on a fake hass; `width` sets the card's width in px (a column of a dashboard section).
+      window.mountCard = async ({ state, dark = false, handlers = {}, config = {}, width = 0, name = "Living room Kodi" } = {}) => {
+        document.body.className = dark ? "t-dark" : "t-light";
+        const hass = createFakeHass({
+          states: { [ENTITY]: { state: "playing", attributes: { friendly_name: name } } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi" } },
+          handlers: {
+            "kodi/control": () => ({}),
+            "kodi/play": () => ({}),
+            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
+            "kodi/browse": (m) => ({ path: m.path, title: "x", parent: null, start: 0, total: 3, items: m.path === "kodi://continue" ? CONT : m.path === "kodi://next_episodes" ? NEXT : [] }),
+            "kodi/search": () => ({ results: {} }),
+            "kodi/subtitles/search": () => fixtures.searchAnswer,
+            ...handlers,
+          },
+        });
+        const card = document.createElement("kodi-card");
+        card.setConfig({ type: "custom:kodi-card", entity: ENTITY, ...config });
+        card.hass = hass;
+        const root = document.getElementById("root");
+        root.style.width = width ? `${width}px` : "";
+        root.replaceChildren(card);
+        window.hass = hass;
+        window.card = card;
+        window.toasts = [];
+        card.addEventListener("hass-notification", (e) => window.toasts.push(e.detail.message));
+        if (state) hass.push("kodi/subscribe", { state });
+        return true;
+      };
+      window.fixtures = fixtures;
+      window.CONT = CONT;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>

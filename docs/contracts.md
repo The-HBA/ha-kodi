@@ -640,16 +640,38 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 
 | File | Element or role | CSS prefix |
 |---|---|---|
+| `www/kodi-card.js` | `<kodi-card>`, the one Kodi card (remote and media together), and its editor `<kodi-card-editor>` in `www/kodi-card-editor.js` | `kk-` |
 | `www/kodi-media-card.js` | `<kodi-media-card>` and its editor `<kodi-media-card-editor>` | `kmc-` |
 | `www/kodi-remote-card.js` | `<kodi-remote-card>` and its editor `<kodi-remote-card-editor>` | `krc-` |
-| `www/card/<tab>.js` | one file per card tab or sheet (`now`, `streams`, `subtitles`, `remote`, `keyboard`, `search`) | `kc-<tab>-` |
+| `www/card/<tab>.js` | one file per card tab or sheet (`now`, `streams`, `subtitles`, `remote`, `keyboard`, `search`, and `faces`, the pieces the Kodi card's two layouts share: options, strip, pins, keys, dock, idle view) | `kc-<tab>-`, `kk-` for `faces` |
 | `www/kodi-panel.js` | `<kodi-remote-panel>`, the sidebar dashboard | `kp-` |
 | `www/panel/<view>.js` | one file per dashboard view (`home`, `movies`, `tv`, `music`, `addons`, `files`, `queue`, `settings`, `system`, `detail`) | `kp-<view>-` |
 | `www/shared/*.js` | shared pieces: `api.js` (the C1 calls), `state.js` (subscription and position clock), `format.js`, `icons.js`, `sheet.js`, `tokens.css` | `ks-` |
 
 - Rule: a tab or view file changes only its own file; `www/shared/` changes go through the lead of the project, since every view depends on it.
 - URLs: static files under `/kodi_static/` (cache-busted with `?v=<version>`). The two cards are registered as Lovelace resources automatically. The sidebar page is `/kodi-remote`, title "Kodi", icon `mdi:kodi`, visible to every user, shown when any entry has `show_panel` on. More than one Kodi box: a box picker at the top right of the page lists every entry from `kodi/entries` with its name and state; the selected box is kept in the URL (`/kodi-remote?entry=<entry_id>`) and per browser (`localStorage` key `kodi.entry`); without either, the first available entry with `panel` on is shown.
-- Card configuration: `{"type": "custom:kodi-media-card", "entity": "media_player.living_room_kodi"}` (likewise `custom:kodi-remote-card`). The card finds its box through the entity's `device_id` (`hass.entities`) and the other entities of the box by `translation_key` (C5). It never needs a host or a password.
+- **Kodi card YAML** (`type: custom:kodi-card`; every option but `entity` is optional, a wrong value falls back to its default):
+
+  | Option | Values | Default | Meaning |
+  |---|---|---|---|
+  | `entity` | a Kodi `media_player` | required | the box; found through the entity's `device_id` |
+  | `name` | text | the entity's name | header title |
+  | `layout` | `faces`, `tabs` | `faces` | layout of a narrow card (under 600 px): Remote face and Now face, or tabs |
+  | `show` | `{poster, times, volume, clock}`, each true or false | all true | poster pictures; position and remaining time; volume rows; "ends HH:MM" |
+  | `buttons` | list of `back`, `home`, `info`, `menu`, `keyboard`, `subtitles`, `audio`, `player`, `stop`, `queue`, `fullscreen`, `power` (in order, no repeats) | `[keyboard, back, home, info, menu]` | the dock (5 per row; in Tabs, narrow: a 3-per-row key grid in the Remote tab) |
+  | `auto_switch` | true or false | true | the Now view shows when playback starts, the remote when it stops |
+  | `idle_now` | `show`, `hide` | `show` | Tabs, narrow: the Now tab while nothing plays shows Continue watching, or is left out |
+  | `tabs` | list of `now`, `remote`, `library`, `search` (order and which) | all four | Tabs layout, narrow |
+
+  ```yaml
+  type: custom:kodi-card
+  entity: media_player.living_room_kodi
+  layout: faces
+  buttons: [keyboard, back, home, info, menu]
+  ```
+
+  The card is a fixed height (664 px narrow, 600 px wide; `--kodi-card-height` overrides) and measures its own width: at 600 px or wider both layouts show what plays on the left and the remote on the right with the dock below. Errors of actions go to Home Assistant's toast (`hass-notification`).
+- Card configuration: `{"type": "custom:kodi-media-card", "entity": "media_player.living_room_kodi"}` (likewise `custom:kodi-remote-card`; both stay until v1.0.0). The card finds its box through the entity's `device_id` (`hass.entities`) and the other entities of the box by `translation_key` (C5). It never needs a host or a password.
 - Colours, sizes and fonts come only from Home Assistant theme variables and `www/shared/tokens.css`, so the cards follow light and dark themes.
 
 ## C5 Entities, services and configuration
