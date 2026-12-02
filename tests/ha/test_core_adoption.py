@@ -7,7 +7,10 @@ entity unique id and the device identifier.
 
 from __future__ import annotations
 
+import ipaddress
+
 from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 
@@ -66,4 +69,48 @@ async def test_the_old_script_still_works(hass, kodi_sim):
         target={"device_id": dev.id},
         blocking=True,
     )
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_an_entry_without_a_websocket_port_polls(hass, kodi_sim):
+    """The built-in integration stores `ws_port: None` when the websocket is left out."""
+    entry = MockConfigEntry(
+        domain="kodi",
+        unique_id=None,
+        title=kodi_sim.host,
+        data={
+            "host": kodi_sim.host,
+            "port": kodi_sim.port,
+            "ws_port": None,
+            "username": kodi_sim.username,
+            "password": kodi_sim.password,
+            "ssl": False,
+            "name": "Box",
+        },
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state.value == "loaded"
+    assert hass.data["kodi"][entry.entry_id]._push is None
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_zeroconf_leaves_the_built_in_entry_ids_alone(hass, kodi_sim):
+    entry, _ = await core_entry(hass, kodi_sim)
+    address = ipaddress.ip_address(kodi_sim.host)
+    info = ZeroconfServiceInfo(
+        ip_address=address,
+        ip_addresses=[address],
+        hostname="kodi.local.",
+        name="Kodi._xbmc-jsonrpc-h._tcp.local.",
+        port=kodi_sim.port,
+        properties={"uuid": "announced-uuid"},
+        type="_xbmc-jsonrpc-h._tcp.local.",
+    )
+    result = await hass.config_entries.flow.async_init(
+        "kodi", context={"source": "zeroconf"}, data=info
+    )
+    assert result["reason"] == "already_configured"
+    assert entry.unique_id is None
     await hass.config_entries.async_unload(entry.entry_id)

@@ -714,7 +714,7 @@ Every action targets `kodi` media player entities (`target: entity_id` or device
 1. Zeroconf `_xbmc-jsonrpc-h._tcp.local.` (Kodi's web server announces itself): asks only for user name and password.
 2. Manual: host, port (8080), SSL (off), user name, password.
 
-The domain is `kodi`, the built-in integration's own (DECISIONS #19), so this integration replaces it: an entry the built-in integration made (no unique id, `name` in its data) loads as it is, the media player keeps the entry id as its unique id and `(kodi, <entry id>)` as its device identifier; for entries made here the unique id is `<uuid>` (the player) and `<uuid>_<key>` (every other entity). Services `call_method` and `add_to_playlist` keep the built-in fields.
+The domain is `kodi`, the built-in integration's own (DECISIONS #19), so this integration replaces it: an entry the built-in integration made (no unique id, `name` in its data) loads as it is, the media player keeps the entry id as its unique id and `(kodi, <entry id>)` as its device identifier; for entries made here the unique id is `<uuid>` (the player) and `<uuid>_<key>` (every other entity). `call_method` keeps the built-in fields (`method` plus the other fields as parameters); `add_to_playlist` takes the built-in `media_type` with `media_id` or `media_name` (and `artist_name`) as well as this integration's `kind`, `id`, `file`, `path`. An entry with `ws_port: null` polls only. Zeroconf never changes the ids of such an entry. Not carried over from the built-in integration: the `kodi_keypress` event, and `call_method` for logged-in users who are not administrators (Q10).
 
 Reauthentication when Kodi answers 401; reconfiguration of host and port.
 

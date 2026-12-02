@@ -114,9 +114,29 @@ async def play_item(entity: KodiMediaPlayer, call: ServiceCall) -> None:
         await entity.library.play(ref, call.data["mode"], call.data.get("resume"))
 
 
+async def _core_ref(entity: KodiMediaPlayer, data: dict[str, Any]) -> MediaRef:
+    """Resolve the built-in integration's fields (type, and an id or a name) to one item."""
+    kind = str(data["media_type"]).lower()
+    if kind not in MEDIA_REF_KINDS or kind not in SEARCH_KINDS:
+        raise refusal("invalid_format", f"media_type {data['media_type']}")
+    if (media_id := data.get("media_id")) is not None and str(media_id).isdigit():
+        return MediaRef(kind=kind, id=int(media_id))
+    name = data.get("media_name")
+    if not name:
+        raise refusal("invalid_format", "media_id or media_name")
+    async with entity.guard():
+        found = (await entity.library.search(name, [kind], 20))["results"][kind]
+    artist = str(data.get("artist_name") or "").casefold()
+    matches = [i for i in found if not artist or artist in (i.artist or "").casefold()]
+    exact = [i for i in matches if i.title.casefold() == str(name).casefold()]
+    if not (pick := (exact or matches)[:1]) or pick[0].id is None:
+        raise refusal("not_found", str(name))
+    return MediaRef(kind=kind, id=pick[0].id)
+
+
 async def add_to_playlist(entity: KodiMediaPlayer, call: ServiceCall) -> None:
     """Put an item after the playing one, or at the end of the queue."""
-    ref = _ref(call.data)
+    ref = await _core_ref(entity, call.data) if "media_type" in call.data else _ref(call.data)
     await entity.check_ref(ref)
     mode = "next" if call.data["position"] == "next" else "queue"
     async with entity.guard():
@@ -205,7 +225,15 @@ SERVICES: Final = {
     ),
     "add_to_playlist": (
         add_to_playlist,
-        {**REF_FIELDS, vol.Optional("position", default="end"): vol.In(("next", "end"))},
+        {
+            **REF_FIELDS,
+            vol.Optional("position", default="end"): vol.In(("next", "end")),
+            # The built-in integration's fields, so its calls keep working.
+            vol.Optional("media_type"): _text(),
+            vol.Optional("media_id"): vol.Any(_whole, _text()),
+            vol.Optional("media_name"): _text(),
+            vol.Optional("artist_name"): _text(),
+        },
         SupportsResponse.NONE,
         False,
     ),

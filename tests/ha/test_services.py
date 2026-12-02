@@ -295,6 +295,26 @@ async def test_a_plain_user_may_play_library_and_addon_items(hass, at, kodi_sim)
     assert len(kodi_sim.writes_of("Player.Open")) == 2
 
 
+async def test_add_to_playlist_with_the_built_in_fields(hass, at, eid, kodi_sim):
+    """`kodi.add_to_playlist` calls of the built-in integration: type with an id or a name."""
+    await playing(hass, eid, kodi_sim)
+    movies = kodi_sim.store.results("VideoLibrary.GetMovies")[0]["movies"]
+    first, second = [m for m in movies if m["movieid"] != 268][:2]
+    await act(
+        hass, "add_to_playlist", target=at, media_type="MOVIE", media_id=str(first["movieid"])
+    )
+    await act(hass, "add_to_playlist", target=at, media_type="movie", media_name=second["title"])
+    assert [i["id"] for i in kodi_sim.playlists[1]][-2:] == [first["movieid"], second["movieid"]]
+    with pytest.raises(ServiceValidationError):
+        await act(
+            hass, "add_to_playlist", target=at, media_type="movie", media_name="No such film zz"
+        )
+    with pytest.raises(ServiceValidationError):
+        await act(hass, "add_to_playlist", target=at, media_type="channel", media_id="1")
+    with pytest.raises(ServiceValidationError):
+        await act(hass, "add_to_playlist", target=at, media_type="movie")
+
+
 async def test_add_to_playlist_next_and_end(hass, at, eid, kodi_sim):
     await playing(hass, eid, kodi_sim)
     await act(hass, "add_to_playlist", target=at, kind="movie", id=173)
