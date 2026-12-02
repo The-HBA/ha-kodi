@@ -62,3 +62,24 @@ async def test_diagnostics_when_kodi_is_off(hass, hass_client, kodi_sim):
     entry.runtime_data = client
     diag = await async_get_config_entry_diagnostics(hass, entry)
     assert diag["kodi"] == {"reachable": False, "error": "kodi_unreachable"}
+
+
+async def test_diagnostics_hide_the_wake_address(hass, hass_client, kodi_sim):
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="mac-00005e005301",
+        data={
+            "host": kodi_sim.host,
+            "port": kodi_sim.port,
+            "ssl": False,
+            "username": kodi_sim.username,
+            "password": kodi_sim.password,
+            "ws_port": 9090,
+        },
+        options={"wake_mac": "02:00:00:00:00:01", "wake_broadcast": "192.0.2.255"},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    text = json.dumps(await get_diagnostics_for_config_entry(hass, hass_client, entry))
+    assert "02:00:00:00:00:01" not in text
+    assert "192.0.2.255" not in text

@@ -365,6 +365,72 @@ async def test_turn_on_fires_the_trigger_event_only(hass, eid, kodi_sim):
     assert kodi_sim.writes == []
 
 
+async def test_turn_on_sends_a_magic_packet_with_the_event_when_a_mac_is_set(
+    hass, kodi_entry, eid, monkeypatch
+):
+    sent = []
+
+    async def fake_send(mac, broadcast, port):
+        sent.append((mac, broadcast, port))
+
+    monkeypatch.setattr("custom_components.kodi.entity.send_magic_packet", fake_send)
+    hass.config_entries.async_update_entry(
+        kodi_entry, options={**kodi_entry.options, "wake_mac": "02:00:00:00:00:01"}
+    )
+    await hass.async_block_till_done()  # the entry reloads when its options change
+    events = []
+    hass.bus.async_listen("kodi.turn_on", events.append)
+    await service(hass, "turn_on", eid)
+    await hass.async_block_till_done()
+    assert sent == [(bytes.fromhex("020000000001"), "255.255.255.255", 9)]
+    assert len(events) == 1  # the normal on command is still sent
+
+
+async def test_turn_on_uses_the_broadcast_address_option(hass, kodi_entry, eid, monkeypatch):
+    sent = []
+
+    async def fake_send(mac, broadcast, port):
+        sent.append(broadcast)
+
+    monkeypatch.setattr("custom_components.kodi.entity.send_magic_packet", fake_send)
+    hass.config_entries.async_update_entry(
+        kodi_entry,
+        options={**kodi_entry.options, "wake_mac": "020000000001", "wake_broadcast": "192.0.2.255"},
+    )
+    await hass.async_block_till_done()
+    await service(hass, "turn_on", eid)
+    assert sent == ["192.0.2.255"]
+
+
+async def test_turn_on_without_a_mac_sends_no_packet(hass, eid, monkeypatch):
+    async def boom(*args):
+        raise AssertionError("no packet without wake_mac")
+
+    monkeypatch.setattr("custom_components.kodi.entity.send_magic_packet", boom)
+    await service(hass, "turn_on", eid)
+
+
+async def test_a_failed_packet_is_reported_but_the_event_still_fires(
+    hass, kodi_entry, eid, monkeypatch
+):
+    from homeassistant.exceptions import ServiceValidationError  # noqa: PLC0415
+
+    async def fail(*args):
+        raise OSError("network is unreachable")
+
+    monkeypatch.setattr("custom_components.kodi.entity.send_magic_packet", fail)
+    hass.config_entries.async_update_entry(
+        kodi_entry, options={**kodi_entry.options, "wake_mac": "020000000001"}
+    )
+    await hass.async_block_till_done()
+    events = []
+    hass.bus.async_listen("kodi.turn_on", events.append)
+    with pytest.raises(ServiceValidationError):
+        await service(hass, "turn_on", eid)
+    await hass.async_block_till_done()
+    assert len(events) == 1
+
+
 async def test_turn_off_fires_the_event_and_does_what_the_option_says(
     hass, kodi_sim, kodi_entry, eid
 ):

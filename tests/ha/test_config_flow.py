@@ -308,3 +308,45 @@ async def test_reconfigure_checks_stored_mac_for_uuid_entries(hass, kodi_sim):
         result["flow_id"], {"host": kodi_sim.host, "port": kodi_sim.port}
     )
     assert result["errors"] == {"base": "wrong_box"}
+
+
+async def _options_flow(hass, kodi_sim, **extra):
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=MAC_ID, data=login(kodi_sim))
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    base = {
+        "scan_interval_active": 2,
+        "scan_interval_idle": 20,
+        "use_websocket": True,
+        "show_panel": True,
+        "open_admin": False,
+        "turn_off_action": "none",
+        "subtitle_timeout": 15,
+    }
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {**base, **extra})
+    return entry, result
+
+
+async def test_options_store_the_wake_address_normalised(hass, kodi_sim):
+    entry, result = await _options_flow(
+        hass, kodi_sim, wake_mac="02-00-00-00-00-01", wake_broadcast="192.0.2.255"
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options["wake_mac"] == "02:00:00:00:00:01"
+    assert entry.options["wake_broadcast"] == "192.0.2.255"
+
+
+async def test_the_wake_address_is_optional(hass, kodi_sim):
+    entry, result = await _options_flow(hass, kodi_sim)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert not entry.options.get("wake_mac")
+
+
+async def test_a_bad_wake_address_is_refused(hass, kodi_sim):
+    _entry, result = await _options_flow(hass, kodi_sim, wake_mac="not a mac")
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"wake_mac": "invalid_mac"}
+    _entry, result = await _options_flow(
+        hass, kodi_sim, wake_mac="020000000001", wake_broadcast="nope"
+    )
+    assert result["errors"] == {"wake_broadcast": "invalid_broadcast"}

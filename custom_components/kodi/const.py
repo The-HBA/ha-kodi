@@ -30,6 +30,8 @@ CONF_SHOW_PANEL: Final = "show_panel"
 CONF_OPEN_ADMIN: Final = "open_admin"
 CONF_TURN_OFF_ACTION: Final = "turn_off_action"
 CONF_SUBTITLE_TIMEOUT: Final = "subtitle_timeout"
+CONF_WAKE_MAC: Final = "wake_mac"
+CONF_WAKE_BROADCAST: Final = "wake_broadcast"
 
 #: Event fired by the call_method action, compatible with the built-in Kodi integration.
 EVENT_CALL_METHOD_RESULT: Final = "kodi_call_method_result"

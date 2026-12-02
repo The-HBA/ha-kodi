@@ -2,7 +2,7 @@
 
 A Home Assistant integration for Kodi, with a media player card, a remote card and a sidebar dashboard: search, browse and control Kodi from your phone, tablet or laptop, including the folders of any Kodi add-on (Jellyfin, Plex, YouTube, ...).
 
-> **Status: 0.1.1-beta.** The integration, the media card and the remote card work against a Kodi simulator and are being tried on a real box; the sidebar dashboard is not built yet. Install through HACS as a custom repository (`The-HBA/ha-kodi`, type Integration, tick pre-releases), then restart. The interfaces are in [docs/contracts.md](docs/contracts.md).
+> **Status: 0.1.2-beta.** The integration, the media card and the remote card work against a Kodi simulator and are being tried on a real box; the sidebar dashboard is not built yet. Install through HACS as a custom repository (`The-HBA/ha-kodi`, type Integration, tick pre-releases), then restart. The interfaces are in [docs/contracts.md](docs/contracts.md).
 
 ## What it does
 

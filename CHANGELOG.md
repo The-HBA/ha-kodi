@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2-beta (2026-12-02)
+
+- Optional Wake-on-LAN: set the box's MAC address (and, across networks, a broadcast address) in the integration's options, and turning the player or the remote on sends a magic packet together with the usual `kodi.turn_on` trigger. Works only while the integration is loaded; a box that was off when Home Assistant started has no entity yet, so use Home Assistant's own `wake_on_lan.send_magic_packet` for that case.
+
 ## 0.1.1-beta (2026-12-02)
 
 Fixes found on the first real install.
