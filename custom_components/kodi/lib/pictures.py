@@ -10,6 +10,23 @@ MAX_CACHE_BYTES: Final = 64 * 1024 * 1024
 MAX_PICTURE_BYTES: Final = 10 * 1024 * 1024
 
 
+def sniff_image_type(body: bytes) -> str | None:
+    """Name a picture by its first bytes: PNG, JPEG, GIF or WebP, else None.
+
+    Kodi's web server sends pictures without any Content-Type header. SVG is never named: it
+    can carry script.
+    """
+    if body.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if body.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if body.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
 @dataclass(frozen=True, slots=True)
 class Picture:
     """One cached picture."""

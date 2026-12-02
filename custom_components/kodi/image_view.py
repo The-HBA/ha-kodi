@@ -17,7 +17,7 @@ from .const import DOMAIN
 from .lib import image_path
 from .lib.client import KodiPayloadTooLarge
 from .lib.exceptions import KodiAuthError, KodiError, KodiTimeoutError
-from .lib.pictures import MAX_PICTURE_BYTES, Picture
+from .lib.pictures import MAX_PICTURE_BYTES, Picture, sniff_image_type
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -50,7 +50,11 @@ def signed_picture_url(hass: HomeAssistant, entry_id: str, kodi_url: str | None)
     quoted = quote(str(kodi_url), safe="")
 
     def sign() -> str:
-        signed = async_sign_path(hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR)
+        # The link is cached and shared by every client, so it is signed with Home Assistant's
+        # content user, never with the token of whoever happened to ask first.
+        signed = async_sign_path(
+            hass, f"{IMAGE_PATH}{entry_id}?u={quoted}", SIGN_FOR, use_content_user=True
+        )
         # Home Assistant rebuilds the query with yarl, which leaves a "%3a" inside the Kodi URL
         # unescaped and so breaks the signature. Keep its signature, write the query ourselves.
         return f"{IMAGE_PATH}{entry_id}?u={quoted}&authSig={URL(signed).query['authSig']}"
@@ -90,6 +94,8 @@ async def _load(coordinator: Any, kodi_url: str) -> Picture | HTTPStatus:  # noq
         return HTTPStatus.NOT_FOUND
     body, content_type = fetched
     media_type = content_type.split(";")[0].strip().lower()
+    if media_type in ("", "application/octet-stream"):
+        media_type = sniff_image_type(body) or media_type  # Kodi names no type at all
     if not media_type.startswith("image/"):
         return HTTPStatus.UNSUPPORTED_MEDIA_TYPE
     picture = Picture(body, media_type)
