@@ -231,3 +231,23 @@ test("Kodi's own virtual folders cannot be pinned", async ({ page }) => {
   await expect(c.locator(".kk-p-library .kc-search-bar")).toBeVisible();
   await expect(c.locator(".kk-p-library .kc-search-pin")).toBeHidden();
 });
+
+test("a failed Send keeps the sheet and the text, and raises the toast", async ({ page }) => {
+  const c = await mount(page, { keyboard: KEYBOARD, setup: `() => ({ "kodi/control": (m) => { if (m.action === "send_text" && m.value.done) throw { code: "kodi_error", message: "Kodi refused the text" }; return {}; } })` });
+  const sheet = c.locator("dialog.kc-ksheet");
+  await sheet.locator(".kc-ks-input").fill("dune");
+  await sheet.locator("[data-ks=send]").click();
+  await expect.poll(() => page.evaluate(() => window.toasts)).toEqual(["Kodi refused the text"]);
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator(".kc-ks-input")).toHaveValue("dune");
+  await expect(sheet.locator("[data-ks=send]")).toBeEnabled();
+});
+
+test("a password is never carried into the next text prompt", async ({ page }) => {
+  const c = await mount(page, { keyboard: { title: "Password", type: "password", value: "" } });
+  const sheet = c.locator("dialog.kc-ksheet");
+  await sheet.locator(".kc-ks-input").fill("hunter2");
+  await push(page, { keyboard: { title: "Name", type: "keyboard", value: "" } });
+  await expect(sheet.locator(".kc-ks-hint")).toHaveText("Name");
+  await expect(sheet.locator(".kc-ks-input")).toHaveValue("");
+});

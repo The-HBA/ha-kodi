@@ -49,6 +49,7 @@ const LAYOUTS = [["faces", "Two faces"], ["tabs", "Tabs"]];
 const SHOW = [["poster", "Poster"], ["times", "Times and \"ends at\""], ["volume", "Volume"], ["clock", "Clock"]];
 const TAB_LABELS = { now: "Now", remote: "Remote", library: "Library", search: "Search" };
 const IDLE = [["show", "Shows what to watch"], ["hide", "Hides the tab"]];
+const MAX_PINS = 30;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** "Calibration & Tests" -> "calibration-tests", unique among `taken` (shortcut ids are a-z, 0-9, _ and -). */
@@ -75,6 +76,13 @@ class KodiCardEditor extends HTMLElement {
     root.addEventListener("change", (e) => this._change(e));
     root.addEventListener("keydown", (e) => this._keydown(e));
     root.addEventListener("pointerdown", (e) => this._pointerdown(e));
+    root.addEventListener("focusout", (e) => {
+      // Clicking elsewhere ends a keyboard pick-up (moving a row refocuses its handle at once, so wait a frame).
+      if (!this._grab || this._grab.pointer || !e.target.closest?.("[data-handle]")) return;
+      setTimeout(() => {
+        if (this._grab && !this._grab.pointer && !this.shadowRoot.activeElement?.closest?.("[data-handle]")) this._drop(true);
+      }, 50);
+    });
   }
 
   setConfig(config) {
@@ -170,7 +178,7 @@ class KodiCardEditor extends HTMLElement {
     let body;
     if (!this._config.entity) body = `<div class="kk-ed-status">Choose a Kodi player to see its pinned folders.</div>`;
     else if (p.state === "loading") body = `<div class="kk-ed-status">Loading the pinned folders</div>`;
-    else if (p.state === "failed") body = `<div class="kk-ed-status err" role="alert">${esc(p.error || "The pinned folders could not be read.")}</div>`;
+    else if (p.state === "failed") body = `<div class="kk-ed-status err" role="alert">${esc(p.error || "The pinned folders could not be read.")}</div><button class="ks-btn line" data-pins-retry>Try again</button>`;
     else {
       body = `${shown.length
         ? `<ul class="kk-ed-list" data-list="pins" aria-labelledby="kk-ed-pins">${shown
@@ -280,6 +288,9 @@ class KodiCardEditor extends HTMLElement {
     } else if (d.more) {
       this._rows.buttons.push({ id: d.more, on: true });
       this._writeList("buttons");
+    } else if (d.pinsRetry !== undefined) {
+      this._pinsKey = "";
+      this._loadPins();
     } else if (d.unpin) this._savePins((all) => all.filter((s) => s.id !== d.unpin));
     else if (d.browseOpen !== undefined) this._openBrowse();
     else if (d.browseClose !== undefined) this._closeBrowse("pin-open");
@@ -418,9 +429,10 @@ class KodiCardEditor extends HTMLElement {
     this._browse = null;
     this._pins = { state: "loading", layout: null, revision: 0, error: "" };
     this._render();
+    const pins = this._pins;
     try {
-      await this._reload();
-      if (this._pinsKey === key) this._pins.state = "ready";
+      await this._reload(pins);
+      if (this._pinsKey === key) pins.state = "ready";
     } catch (err) {
       if (this._pinsKey !== key) return;
       this._pins = { state: "failed", layout: null, revision: 0, error: "" };
@@ -428,21 +440,24 @@ class KodiCardEditor extends HTMLElement {
     if (this._pinsKey === key) this._render();
   }
 
-  async _reload() {
+  async _reload(pins = this._pins) {
     const answer = await call(this._hass, this._target(), "home/get");
-    this._pins.layout = answer.layout;
-    this._pins.revision = answer.revision;
+    pins.layout = answer.layout;
+    pins.revision = answer.revision;
   }
 
   /** Change the shortcuts with `edit(all)` and save; a revision conflict reloads the layout and retries once. */
   async _savePins(edit) {
-    if (this._busy || !this._pins.layout) return;
+    const pins = this._pins;
+    const target = this._target();
+    if (this._busy || !pins.layout) return;
     this._busy = true;
-    this._pins.error = "";
+    pins.error = "";
     this._render();
     const attempt = () => {
-      const layout = { ...this._pins.layout, shortcuts: edit(this._pins.layout.shortcuts || []) };
-      return call(this._hass, this._target(), "home/set", { layout, revision: this._pins.revision });
+      const shortcuts = edit(pins.layout.shortcuts || []);
+      if (shortcuts.length > MAX_PINS) throw { message: `${MAX_PINS} pinned folders is the most.` };
+      return call(this._hass, target, "home/set", { layout: { ...pins.layout, shortcuts }, revision: pins.revision });
     };
     try {
       let answer;
@@ -450,27 +465,28 @@ class KodiCardEditor extends HTMLElement {
         answer = await attempt();
       } catch (err) {
         if (err?.code !== "conflict") throw err;
-        await this._reload();
+        await this._reload(pins);
         answer = await attempt();
       }
-      this._pins.layout = answer.layout;
-      this._pins.revision = answer.revision;
+      pins.layout = answer.layout;
+      pins.revision = answer.revision;
     } catch (err) {
-      this._pins.error = err?.code === "conflict" ? "The pins were changed somewhere else. Try again." : err?.message || "The pins could not be saved.";
+      pins.error = err?.code === "conflict" ? "The pins were changed somewhere else. Try again." : err?.message || "The pins could not be saved.";
       try {
-        await this._reload();
+        await this._reload(pins);
       } catch {
         /* keep what is shown */
       }
     }
     this._busy = false;
-    this._render();
+    // The Kodi player changed while this was saving: the answer belongs to the old box.
+    if (this._pins === pins) this._render();
   }
 
   _pinCurrent() {
     const b = this._browse;
     if (!b || b.path == null) return;
-    const title = (b.title || b.path).slice(0, 200);
+    const title = (b.title || b.path).slice(0, 80);
     this._savePins((all) => {
       if (all.some((s) => s.path === b.path)) return all;
       return [...all, { id: slug(title, new Set(all.map((s) => s.id))), title, path: b.path, icon: "mdi:folder" }];

@@ -115,13 +115,14 @@ class KodiCard extends HTMLElement {
         get library() { return card._homeShortcuts; },
         pins: {
           has: (path) => card._homeShortcuts.some((x) => x.path === path),
-          add: (folder) => card._editShortcuts((list) => [...list, newShortcut(list, folder)]),
+          add: (folder) => card._editShortcuts((list) => (list.some((x) => x.path === folder.path) ? list : [...list, newShortcut(list, folder)])),
           remove: (path) => card._editShortcuts((list) => list.filter((x) => x.path !== path)),
         },
         get elapsed() { return card._feed?.elapsed ?? 0; },
         get tz() { return card._hass?.config?.time_zone; },
         toast: (err) => card._toast(err),
         send: (action, value) => card._send(action, value),
+        request: (action, value) => (card._target && card._hass ? control(card._hass, card._target, action, value) : Promise.reject(new Error("Kodi is not reachable"))),
         tab: (name) => card._go(name),
       };
     }

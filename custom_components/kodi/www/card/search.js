@@ -354,13 +354,13 @@ export class SearchTab {
     call(hass, target, "browse", { path: "kodi://addons/video", limit: 50 })
       .then((answer) => {
         const all = (answer?.items || []).filter((x) => x.path && String(x.path).startsWith("plugin://"));
-        return Promise.all(all.map((a) => addonSearchPath(hass, target, a).then((searchPath) => ({ ...a, searchPath }), () => ({ ...a, searchPath: "" }))));
+        return Promise.all(all.map((a) => addonSearchPath(hass, target, a).then((searchPath) => ({ ...a, searchPath }), () => ({ ...a, failed: true, searchPath: "" }))));
       })
       .then(
         (found) => {
           if (n !== this._n.a) return;
           this._addons = found.filter((a) => a.searchPath);
-          this._skipped = found.filter((a) => !a.searchPath).map((a) => a.title);
+          this._skipped = found.filter((a) => !a.searchPath && !a.failed).map((a) => a.title);
           this._paint();
         },
         () => {

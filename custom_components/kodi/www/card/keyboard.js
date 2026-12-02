@@ -95,7 +95,9 @@ export class KeyboardSheet {
     this._on = false;
     for (const box of [dialog, group]) {
       box.addEventListener("click", (event) => this._click(event));
-      box.addEventListener("input", () => this._typed());
+      box.addEventListener("input", (event) => {
+        if (!event.isComposing) this._typed();
+      });
       box.addEventListener("keydown", (event) => {
         if (event.key === "Enter" && event.target.closest?.(".kc-ks-input") && !event.isComposing && event.keyCode !== 229) {
           event.preventDefault();
@@ -119,7 +121,10 @@ export class KeyboardSheet {
    * button was pressed. Kodi's prompt wins; the sheet closes by itself when neither applies (Kodi closed its keyboard).
    */
   sync({ asked, local, focus = false, group = false }) {
-    if (this._on && group !== (this._box === this._group)) this._close(false);
+    if (this._on && group !== (this._box === this._group)) {
+      this._carry = this._input()?.value || "";
+      this._close(false);
+    }
     if (!asked) this._dismissed = "";
     if (asked) {
       // Cancel and Send close the sheet for this prompt; Kodi's state may still show it for a poll or two.
@@ -137,8 +142,10 @@ export class KeyboardSheet {
   }
 
   _open(mode, keyboard, key, group) {
-    const keep = this._on ? this._input()?.value || "" : "";
     const type = keyboard.type || "keyboard";
+    // Typed text carries over a resize (dialog to group) and a prompt of the same kind, never into or out of a password.
+    const keep = this._carry || (this._on && this._type === type && type !== "password" ? this._input()?.value || "" : "");
+    this._carry = "";
     const asked = mode === "asked";
     const attrs = type === "password" ? ' type="password" autocomplete="off"' : type === "number" ? ' type="text" inputmode="numeric"' : ' type="text"';
     const value = type === "password" ? "" : keep || keyboard.value || "";
@@ -235,14 +242,19 @@ export class KeyboardSheet {
     const input = this._input();
     if (!view || !input) return;
     clearTimeout(this._timer);
+    const key = this._key;
     const buttons = this._box.querySelectorAll("[data-ks]");
     buttons.forEach((b) => (b.disabled = true));
     try {
-      await view.send("send_text", { text: input.value, done: true });
-    } finally {
+      // A failed send keeps the sheet open with the text, and says why.
+      await (view.request ? view.request("send_text", { text: input.value, done: true }) : view.send("send_text", { text: input.value, done: true }));
+    } catch (err) {
       buttons.forEach((b) => (b.disabled = false));
+      view.toast?.(err);
+      return;
     }
-    this._close();
+    buttons.forEach((b) => (b.disabled = false));
+    if (this._key === key) this._close();
   }
 
   _close(byUser = true) {
