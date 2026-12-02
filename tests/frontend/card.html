@@ -12,7 +12,7 @@
     <script type="module">
       import { createFakeHass } from "./fake-hass.js";
       import * as fixtures from "./kodi-fixtures.js";
-      import "/custom_components/kodi_remote/www/kodi-media-card.js";
+      import "/custom_components/kodi/www/kodi-media-card.js";
 
       const ENTITY = "media_player.living_room_kodi";
       // Mount one card on a fake hass; `handlers` extend the websocket fakes; returns the hass.
@@ -20,11 +20,11 @@
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
-          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi" } },
           handlers: {
-            "kodi_remote/control": () => ({}),
-            "kodi_remote/subtitles/search": () => fixtures.searchAnswer,
-            "kodi_remote/subtitles/load": () => ({ subtitle: 4, path: "/x.srt" }),
+            "kodi/control": () => ({}),
+            "kodi/subtitles/search": () => fixtures.searchAnswer,
+            "kodi/subtitles/load": () => ({ subtitle: 4, path: "/x.srt" }),
             ...handlers,
           },
         });
@@ -36,7 +36,7 @@
         root.append(card);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi_remote/subscribe", { state });
+        if (state) hass.push("kodi/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

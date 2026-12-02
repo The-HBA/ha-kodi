@@ -1,6 +1,6 @@
 # Contracts
 
-The fixed interfaces between the parts of Kodi Remote: the Home Assistant integration (`custom_components/kodi_remote/`), its Kodi client (`lib/`), the cards and the sidebar dashboard (`www/`), and the test tools (`tools/`). Code on either side of an interface follows this file; a change to it is made here first.
+The fixed interfaces between the parts of Kodi: the Home Assistant integration (`custom_components/kodi/`), its Kodi client (`lib/`), the cards and the sidebar dashboard (`www/`), and the test tools (`tools/`). Code on either side of an interface follows this file; a change to it is made here first.
 
 Contract version **1** (locked 2026-12-01). Adding a field, a command, an action or an error code is a minor change and keeps old clients working. Renaming or removing anything, or changing a type, is a breaking change: it needs a new contract version and a note in `CHANGELOG.md`.
 
@@ -21,11 +21,11 @@ Words used here:
 
 ## C1 Websocket commands
 
-The cards and the dashboard talk to the integration over Home Assistant's websocket (`hass.callWS` and `hass.connection.subscribeMessage`). Every command type starts with `kodi_remote/`.
+The cards and the dashboard talk to the integration over Home Assistant's websocket (`hass.callWS` and `hass.connection.subscribeMessage`). Every command type starts with `kodi/`.
 
-**Target.** Every command except `kodi_remote/entries` names one Kodi box by `entry_id` (config entry id) or `device_id` (Home Assistant device id); exactly one of the two. An unknown id, or a box whose entry is not loaded, answers `not_found`.
+**Target.** Every command except `kodi/entries` names one Kodi box by `entry_id` (config entry id) or `device_id` (Home Assistant device id); exactly one of the two. An unknown id, or a box whose entry is not loaded, answers `not_found`.
 
-**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi_remote/raw`, which always needs an administrator. A refused command answers `unauthorized`. The same rule covers the `kodi_remote.call_method` action (C5), which can run any Kodi method. "user" commands are meant for a household remote: anyone who may use Home Assistant may control playback, browse Kodi's library, add-ons and sources, and open Kodi windows. Paths on the box's own file system (`special://`, `/...`) are browsed by administrators only.
+**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi/raw`, which always needs an administrator. A refused command answers `unauthorized`. The same rule covers the `kodi.call_method` action (C5), which can run any Kodi method. "user" commands are meant for a household remote: anyone who may use Home Assistant may control playback, browse Kodi's library, add-ons and sources, and open Kodi windows. Paths on the box's own file system (`special://`, `/...`) are browsed by administrators only.
 
 **Answers.** A successful command answers the JSON object shown. A failed command answers Home Assistant's standard error message with one of the codes in [Errors](#errors) and a readable `message`.
 
@@ -35,36 +35,36 @@ The cards and the dashboard talk to the integration over Home Assistant's websoc
 
 | Command | Access | Purpose | Main Kodi calls |
 |---|---|---|---|
-| `kodi_remote/entries` | user | List the Kodi boxes and what this user may do | none (cached) |
-| `kodi_remote/subscribe` | user | Live `KodiState` of one box | `Player.*`, `Application.GetProperties`, `GUI.GetProperties`, `XBMC.GetInfoLabels`, `XBMC.GetInfoBooleans` |
-| `kodi_remote/search` | user | Search the library | `VideoLibrary.Get*`, `AudioLibrary.Get*` with a title filter, one batch |
-| `kodi_remote/browse` | user | List a folder (library, add-on, source, our own lists) | `Files.GetDirectory`, `Addons.GetAddons`, `Files.GetSources`, `VideoLibrary.Get*` |
-| `kodi_remote/item` | user | Details of one item | `VideoLibrary.Get*Details`, `AudioLibrary.Get*Details`, `Files.GetFileDetails` |
-| `kodi_remote/play` | user | Play now, next or at the end of the queue | `Player.Open`, `Playlist.Insert`, `Playlist.Add` |
-| `kodi_remote/control` | user | Navigation, transport, volume, streams, queue edits | `Input.*`, `Player.*`, `Application.*`, `Playlist.*`, `GUI.ActivateWindow` |
-| `kodi_remote/queue` | user | The current play queue | `Playlist.GetItems` |
-| `kodi_remote/watched` | user | Mark a library item watched or not watched | `VideoLibrary.Set*Details` |
-| `kodi_remote/subtitles/search` | user | Search every installed subtitle add-on for the playing video | `Addons.GetAddons`, `Files.GetDirectory` |
-| `kodi_remote/subtitles/load` | user | Download one result and switch to it | `Files.GetDirectory`, `Player.AddSubtitle` |
-| `kodi_remote/home/get` | user | Dashboard home layout and card shortcuts | none (Home Assistant storage) |
-| `kodi_remote/home/set` | user | Save the layout | none (Home Assistant storage) |
-| `kodi_remote/settings/get` | admin | Kodi settings with labels and help | `Settings.GetSections`, `Settings.GetCategories`, `Settings.GetSettings` |
-| `kodi_remote/settings/set` | admin | Change one setting, read back | `Settings.SetSettingValue`, `Settings.GetSettingValue` |
-| `kodi_remote/settings/reset` | admin | Reset one setting to its default | `Settings.ResetSettingValue` |
-| `kodi_remote/addons/list` | admin | Installed add-ons | `Addons.GetAddons` |
-| `kodi_remote/addons/execute` | admin | Run an add-on | `Addons.ExecuteAddon` |
-| `kodi_remote/addons/enable` | admin | Enable or disable an add-on | `Addons.SetAddonEnabled` |
-| `kodi_remote/system` | admin | Power and library maintenance | `System.*`, `Application.Quit`, `VideoLibrary.Scan`/`Clean`, `AudioLibrary.Scan`/`Clean` |
-| `kodi_remote/backup/list` | admin | CoreELEC backups and the Backup add-on | `Files.GetDirectory`, `Addons.GetAddonDetails` |
-| `kodi_remote/backup/run` | admin | Start a backup through the Backup add-on | `Addons.ExecuteAddon` |
-| `kodi_remote/raw` | admin only | Any JSON-RPC call | the given method |
+| `kodi/entries` | user | List the Kodi boxes and what this user may do | none (cached) |
+| `kodi/subscribe` | user | Live `KodiState` of one box | `Player.*`, `Application.GetProperties`, `GUI.GetProperties`, `XBMC.GetInfoLabels`, `XBMC.GetInfoBooleans` |
+| `kodi/search` | user | Search the library | `VideoLibrary.Get*`, `AudioLibrary.Get*` with a title filter, one batch |
+| `kodi/browse` | user | List a folder (library, add-on, source, our own lists) | `Files.GetDirectory`, `Addons.GetAddons`, `Files.GetSources`, `VideoLibrary.Get*` |
+| `kodi/item` | user | Details of one item | `VideoLibrary.Get*Details`, `AudioLibrary.Get*Details`, `Files.GetFileDetails` |
+| `kodi/play` | user | Play now, next or at the end of the queue | `Player.Open`, `Playlist.Insert`, `Playlist.Add` |
+| `kodi/control` | user | Navigation, transport, volume, streams, queue edits | `Input.*`, `Player.*`, `Application.*`, `Playlist.*`, `GUI.ActivateWindow` |
+| `kodi/queue` | user | The current play queue | `Playlist.GetItems` |
+| `kodi/watched` | user | Mark a library item watched or not watched | `VideoLibrary.Set*Details` |
+| `kodi/subtitles/search` | user | Search every installed subtitle add-on for the playing video | `Addons.GetAddons`, `Files.GetDirectory` |
+| `kodi/subtitles/load` | user | Download one result and switch to it | `Files.GetDirectory`, `Player.AddSubtitle` |
+| `kodi/home/get` | user | Dashboard home layout and card shortcuts | none (Home Assistant storage) |
+| `kodi/home/set` | user | Save the layout | none (Home Assistant storage) |
+| `kodi/settings/get` | admin | Kodi settings with labels and help | `Settings.GetSections`, `Settings.GetCategories`, `Settings.GetSettings` |
+| `kodi/settings/set` | admin | Change one setting, read back | `Settings.SetSettingValue`, `Settings.GetSettingValue` |
+| `kodi/settings/reset` | admin | Reset one setting to its default | `Settings.ResetSettingValue` |
+| `kodi/addons/list` | admin | Installed add-ons | `Addons.GetAddons` |
+| `kodi/addons/execute` | admin | Run an add-on | `Addons.ExecuteAddon` |
+| `kodi/addons/enable` | admin | Enable or disable an add-on | `Addons.SetAddonEnabled` |
+| `kodi/system` | admin | Power and library maintenance | `System.*`, `Application.Quit`, `VideoLibrary.Scan`/`Clean`, `AudioLibrary.Scan`/`Clean` |
+| `kodi/backup/list` | admin | CoreELEC backups and the Backup add-on | `Files.GetDirectory`, `Addons.GetAddonDetails` |
+| `kodi/backup/run` | admin | Start a backup through the Backup add-on | `Addons.ExecuteAddon` |
+| `kodi/raw` | admin only | Any JSON-RPC call | the given method |
 
-### `kodi_remote/entries`
+### `kodi/entries`
 
-No target. Lists every loaded Kodi Remote entry (every user sees every entry).
+No target. Lists every loaded Kodi entry (every user sees every entry).
 
 ```json
-{"type": "kodi_remote/entries"}
+{"type": "kodi/entries"}
 ```
 
 ```json
@@ -87,16 +87,16 @@ No target. Lists every loaded Kodi Remote entry (every user sees every entry).
 
 - `connection`: `websocket` (push on Kodi's port 9090), `polling` (HTTP only) or `offline`.
 - `entities`: entity ids by `translation_key` (C5), only for enabled entities.
-- `admin`: this user may use the admin commands (an administrator, or the entry has `open_admin`). `kodi_remote/raw` still needs `is_admin`.
+- `admin`: this user may use the admin commands (an administrator, or the entry has `open_admin`). `kodi/raw` still needs `is_admin`.
 - `panel`: the sidebar dashboard is on for this entry (option `show_panel`).
 - No host, port, user name or password ever appears in any answer.
 
-### `kodi_remote/subscribe`
+### `kodi/subscribe`
 
 Live state. Sends one event at once and one after every change; ends when the frontend unsubscribes. While at least one subscription is open, polling runs at the fast interval (C5 option `scan_interval_active`).
 
 ```json
-{"type": "kodi_remote/subscribe", "entry_id": "01K..."}
+{"type": "kodi/subscribe", "entry_id": "01K..."}
 ```
 
 Event:
@@ -111,7 +111,7 @@ Event:
 - `keyboard` is not null while Kodi shows its on-screen keyboard (for example an add-on's own search). The card then shows a text box and sends the text with `control` action `send_text`. This is how searching inside any add-on works (Jellyfin, Plex, YouTube, ...).
 - When Kodi cannot be reached, events keep coming with `available: false`, `connection: "offline"` and `player.state: "off"`.
 
-### `kodi_remote/search`
+### `kodi/search`
 
 Searches Kodi's database (every library item, whichever add-on synced it) by title, all kinds in one Kodi batch call.
 
@@ -122,7 +122,7 @@ Searches Kodi's database (every library item, whichever add-on synced it) by tit
 | `limit` | int | 20 | per kind, 1 to 100 |
 
 ```json
-{"type": "kodi_remote/search", "entry_id": "01K...", "query": "odyssey", "kinds": ["movie", "tvshow"]}
+{"type": "kodi/search", "entry_id": "01K...", "query": "odyssey", "kinds": ["movie", "tvshow"]}
 ```
 
 ```json
@@ -138,7 +138,7 @@ Searches Kodi's database (every library item, whichever add-on synced it) by tit
 - `results` and `totals` contain every requested kind, empty when nothing matched.
 - Searching inside an add-on that is not synced to the library goes through the add-on's own search folder and the keyboard (see `subscribe`); this command does not call add-ons.
 
-### `kodi_remote/browse`
+### `kodi/browse`
 
 Lists one folder, paged. The integration fetches the whole folder from Kodi once, keeps it 60 s per `(entry, path)`, and pages, sorts and filters from that copy, so paging a slow add-on folder does not ask the add-on again.
 
@@ -152,7 +152,7 @@ Lists one folder, paged. The integration fetches the whole folder from Kodi once
 | `refresh` | bool | false | true skips the 60 s copy |
 
 ```json
-{"type": "kodi_remote/browse", "entry_id": "01K...", "path": "plugin://plugin.video.jellyfin/", "limit": 50}
+{"type": "kodi/browse", "entry_id": "01K...", "path": "plugin://plugin.video.jellyfin/", "limit": 50}
 ```
 
 ```json
@@ -167,7 +167,7 @@ Lists one folder, paged. The integration fetches the whole folder from Kodi once
 ```
 
 - `parent`: the path one level up, or null at a top level.
-- Errors: `not_found` for an unknown `kodi_remote://` path or a folder Kodi reports missing; `unauthorized` for `special://` and file-system paths from a non-administrator; `kodi_error` when Kodi refuses the path; `timeout` after 30 s for a `plugin://` folder, 10 s otherwise.
+- Errors: `not_found` for an unknown `kodi://` path or a folder Kodi reports missing; `unauthorized` for `special://` and file-system paths from a non-administrator; `kodi_error` when Kodi refuses the path; `timeout` after 30 s for a `plugin://` folder, 10 s otherwise.
 - `total`: number of items after the filter, before paging. Folders are read up to 5000 items; when Kodi reports more, the answer adds the optional `kodi_total` (Kodi's own count).
 - `items`: folders and playable entries, all as `MediaItem` (C2). A folder has `browsable: true` and a `path`; a playable entry has `playable: true` and, when it is not a library item, a `file`.
 - Library folders (`videodb://`, `musicdb://`, `library://`) return library items with their database `id`, so `item`, `play` with resume and `watched` work on them.
@@ -177,41 +177,41 @@ Lists one folder, paged. The integration fetches the whole folder from Kodi once
 
 | Title | Path |
 |---|---|
-| Continue watching | `kodi_remote://continue` |
-| Next episodes | `kodi_remote://next_episodes` |
-| Recently added movies | `kodi_remote://recent/movie` |
-| Recently added episodes | `kodi_remote://recent/episode` |
+| Continue watching | `kodi://continue` |
+| Next episodes | `kodi://next_episodes` |
+| Recently added movies | `kodi://recent/movie` |
+| Recently added episodes | `kodi://recent/episode` |
 | Movies | `videodb://movies/titles/` |
 | TV shows | `videodb://tvshows/titles/` |
 | Music videos | `videodb://musicvideos/titles/` |
 | Music | `musicdb://` |
 | Library nodes (synced add-on libraries such as Jellyfin's appear here) | `library://video/` |
-| Video add-ons | `kodi_remote://addons/video` |
-| Music add-ons | `kodi_remote://addons/audio` |
-| Video sources | `kodi_remote://sources/video` |
-| Music sources | `kodi_remote://sources/music` |
+| Video add-ons | `kodi://addons/video` |
+| Music add-ons | `kodi://addons/audio` |
+| Video sources | `kodi://sources/video` |
+| Music sources | `kodi://sources/music` |
 
-**Our own paths** (`kodi_remote://`), answered by the integration:
+**Our own paths** (`kodi://`), answered by the integration:
 
 | Path | Content |
 |---|---|
-| `kodi_remote://continue` | Movies and episodes with a resume point, newest first |
-| `kodi_remote://next_episodes` | For each show in progress, its next unwatched episode, newest first |
-| `kodi_remote://recent/movie`, `kodi_remote://recent/episode`, `kodi_remote://recent/album` | Recently added, newest first |
-| `kodi_remote://addons/video`, `kodi_remote://addons/audio`, `kodi_remote://addons/image` | Enabled add-ons with that content, each a folder with path `plugin://<addon id>/` |
-| `kodi_remote://sources/video`, `kodi_remote://sources/music` | `Files.GetSources` |
+| `kodi://continue` | Movies and episodes with a resume point, newest first |
+| `kodi://next_episodes` | For each show in progress, its next unwatched episode, newest first |
+| `kodi://recent/movie`, `kodi://recent/episode`, `kodi://recent/album` | Recently added, newest first |
+| `kodi://addons/video`, `kodi://addons/audio`, `kodi://addons/image` | Enabled add-ons with that content, each a folder with path `plugin://<addon id>/` |
+| `kodi://sources/video`, `kodi://sources/music` | `Files.GetSources` |
 
-### `kodi_remote/item`
+### `kodi/item`
 
 Details of one item, for the detail sheet.
 
 ```json
-{"type": "kodi_remote/item", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}}
+{"type": "kodi/item", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}}
 ```
 
 `item` is a `MediaRef` (C2). Answer: `{"item": MediaItem}` with the detail fields filled (`plot`, `tagline`, `genres`, `cast`, `directors`, `studios`, `mpaa`, `streams`, `trailer`, `date_added`, `last_played`). An add-on item (`{"file": ...}`) answers what `Files.GetFileDetails` gives, which may be little. Errors: an unknown id, or an add-on item Kodi has no details for, answers `not_found`.
 
-### `kodi_remote/play`
+### `kodi/play`
 
 | Field | Type | Default | Rule |
 |---|---|---|---|
@@ -220,7 +220,7 @@ Details of one item, for the detail sheet.
 | `resume` | bool or null | null | for `now` on an item with a resume point: true continues, false starts over, null lets Kodi decide |
 
 ```json
-{"type": "kodi_remote/play", "entry_id": "01K...", "item": {"kind": "episode", "id": 812}, "mode": "now", "resume": true}
+{"type": "kodi/play", "entry_id": "01K...", "item": {"kind": "episode", "id": 812}, "mode": "now", "resume": true}
 ```
 
 ```json
@@ -233,7 +233,7 @@ Details of one item, for the detail sheet.
 - `resume` on an item without a resume point is ignored (it starts from the beginning).
 - Errors: `not_found` for an unknown library id; `not_playable` for an `action` entry or a ref Kodi cannot open; `kodi_error` when Kodi refuses the file.
 
-### `kodi_remote/control`
+### `kodi/control`
 
 One fixed list of actions. `value` is required where the table gives a type.
 
@@ -264,15 +264,15 @@ One fixed list of actions. `value` is required where the table gives a type.
 | `queue_clear` | none | `Playlist.Clear` | no |
 
 ```json
-{"type": "kodi_remote/control", "entry_id": "01K...", "action": "subtitle", "value": 3}
+{"type": "kodi/control", "entry_id": "01K...", "action": "subtitle", "value": 3}
 ```
 
 Answer: `{}`. A new `subscribe` event shows the effect. `next` on the last item and `previous` on the first are passed to Kodi as they are (Kodi ignores them; no error). An action that needs a player while nothing plays answers `no_player`; a wrong `value` answers `invalid_format`. Queue actions work on the queue of the active player, else on the video queue.
 
-### `kodi_remote/queue`
+### `kodi/queue`
 
 ```json
-{"type": "kodi_remote/queue", "entry_id": "01K..."}
+{"type": "kodi/queue", "entry_id": "01K..."}
 ```
 
 ```json
@@ -281,15 +281,15 @@ Answer: `{}`. A new `subscribe` event shows the effect. `next` on the last item 
 
 `position` is the playing item's position, or null when the queue is not playing. The queue of the active player, else the video queue; an empty queue answers `items: []`.
 
-### `kodi_remote/watched`
+### `kodi/watched`
 
 ```json
-{"type": "kodi_remote/watched", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}, "watched": true}
+{"type": "kodi/watched", "entry_id": "01K...", "item": {"kind": "movie", "id": 327}, "watched": true}
 ```
 
 Answer: `{"item": MediaItem}` read back after the change. Works for `movie`, `episode`, `musicvideo` (`VideoLibrary.SetMovieDetails`, `SetEpisodeDetails`, `SetMusicVideoDetails`), and `tvshow` and `season`: their episodes from `VideoLibrary.GetEpisodes` (`tvshowid`, `season`), set in Kodi batch calls of at most 50. Sets `playcount` to 1 or 0 and clears the resume point. An unknown id answers `not_found`; other refs answer `not_supported`; a sync add-on such as Jellyfin for Kodi passes the change on to its server itself.
 
-### `kodi_remote/subtitles/search`
+### `kodi/subtitles/search`
 
 Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playing video, all at once, each with its own timeout. Works with any subtitle add-on and needs no skin support.
 
@@ -300,7 +300,7 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 | `timeout` | int | 15 | seconds per add-on, 5 to 60 |
 
 ```json
-{"type": "kodi_remote/subtitles/search", "entry_id": "01K..."}
+{"type": "kodi/subtitles/search", "entry_id": "01K..."}
 ```
 
 ```json
@@ -330,10 +330,10 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 - `status`: `ok`, `empty`, `timeout` or `error` (with `message`). One add-on failing never fails the command.
 - Answers `no_player` when no video plays, `not_supported` when no subtitle add-on is installed.
 
-### `kodi_remote/subtitles/load`
+### `kodi/subtitles/load`
 
 ```json
-{"type": "kodi_remote/subtitles/load", "entry_id": "01K...", "download": "plugin://service.subtitles.opensubtitles-com/?action=download&id=123&language=ar"}
+{"type": "kodi/subtitles/load", "entry_id": "01K...", "download": "plugin://service.subtitles.opensubtitles-com/?action=download&id=123&language=ar"}
 ```
 
 ```json
@@ -344,25 +344,25 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 - The integration calls `Files.GetDirectory(download)`, takes the one file it returns (its path as the add-on gives it, passed on unchanged), loads it with `Player.AddSubtitle`, switches to it and switches subtitles on. `subtitle` is its new index.
 - Answers `no_player` when no video plays, `download_failed` when the add-on returns no file.
 
-### `kodi_remote/home/get` and `kodi_remote/home/set`
+### `kodi/home/get` and `kodi/home/set`
 
-The dashboard home and the card shortcuts of one box, kept in Home Assistant storage (`.storage/kodi_remote.home.<entry_id>`), shared by every user.
+The dashboard home and the card shortcuts of one box, kept in Home Assistant storage (`.storage/kodi.home.<entry_id>`), shared by every user.
 
 ```json
-{"type": "kodi_remote/home/get", "entry_id": "01K..."}
+{"type": "kodi/home/get", "entry_id": "01K..."}
 ```
 
 Answer: `{"layout": HomeLayout, "revision": 3}` (C2). A box that has none answers the default layout with `revision: 0`.
 
 ```json
-{"type": "kodi_remote/home/set", "entry_id": "01K...", "layout": {"...": "HomeLayout"}, "revision": 3}
+{"type": "kodi/home/set", "entry_id": "01K...", "layout": {"...": "HomeLayout"}, "revision": 3}
 ```
 
 Answer: `{"layout": HomeLayout, "revision": 4}`. `revision` must equal the stored one, else `conflict` (someone saved in between; reload and try again). A layout that breaks the C2 rules, or a missing `revision`, answers `invalid_format`.
 
 A plain user (not an administrator, `open_admin` off) can save a layout, but cannot add a file-system path (a `path` ref or shortcut of a system path) that is not already in the stored layout; such a layout answers `unauthorized`. Invalid shapes, over-long strings and bad ids answer `invalid_format`; a layout that fails validation on load is replaced by the default one with the stored revision kept.
 
-### `kodi_remote/settings/get` (admin)
+### `kodi/settings/get` (admin)
 
 | Field | Type | Default | Rule |
 |---|---|---|---|
@@ -379,37 +379,37 @@ A plain user (not an administrator, `open_admin` off) can save a layout, but can
 
 Note: `SettingInfo.group` is always null (Kodi does not report groups); `action` settings come back with `settable` false instead of being skipped, and setting or resetting one answers `not_supported`.
 
-### `kodi_remote/settings/set` (admin)
+### `kodi/settings/set` (admin)
 
 `{"setting": "subtitles.languages", "value": ["English", "Arabic"]}` (the field is `setting`, not `id`, because `id` is Home Assistant's own message id). The integration sets the value, reads it back and answers `{"setting": SettingInfo}`. A read-back that differs answers `setting_rejected`; an `action` setting answers `not_supported`; a value of the wrong type answers `invalid_format`.
 
-### `kodi_remote/settings/reset` (admin)
+### `kodi/settings/reset` (admin)
 
 `{"setting": "subtitles.languages"}`. Answer: `{"setting": SettingInfo}` read back.
 
-### `kodi_remote/addons/list` (admin)
+### `kodi/addons/list` (admin)
 
-`{"type": "kodi_remote/addons/list", "entry_id": "01K...", "content": "video"}`; `content` optional: `video`, `audio`, `image`, `executable`, `subtitle`, `service`, `all` (default).
+`{"type": "kodi/addons/list", "entry_id": "01K...", "content": "video"}`; `content` optional: `video`, `audio`, `image`, `executable`, `subtitle`, `service`, `all` (default).
 
 ```json
-{"addons": [{"id": "plugin.video.jellyfin", "name": "Jellyfin", "type": "xbmc.python.pluginsource", "content": ["video", "audio"], "version": "2.2.0", "enabled": true, "summary": "...", "thumb": "/api/kodi_remote/image/...", "path": "plugin://plugin.video.jellyfin/"}]}
+{"addons": [{"id": "plugin.video.jellyfin", "name": "Jellyfin", "type": "xbmc.python.pluginsource", "content": ["video", "audio"], "version": "2.2.0", "enabled": true, "summary": "...", "thumb": "/api/kodi/image/...", "path": "plugin://plugin.video.jellyfin/"}]}
 ```
 
 `path` is set for add-ons that can be browsed; null otherwise.
 
-### `kodi_remote/addons/execute` (admin)
+### `kodi/addons/execute` (admin)
 
 `{"addon": "script.xbmcbackup", "params": {"mode": "backup"}}`; `params` optional (object, or a string passed as is). Answer: `{}`. Answers `not_found` for an add-on that is not installed.
 
-### `kodi_remote/addons/enable` (admin)
+### `kodi/addons/enable` (admin)
 
 `{"addon": "service.subtitles.opensubtitles", "enabled": false}`. Answer: `{"enabled": false}` read back. An add-on that is not installed answers `not_found`.
 
-### `kodi_remote/system` (admin)
+### `kodi/system` (admin)
 
 `{"action": "scan_video"}`; `action` is one of `reboot`, `shutdown`, `suspend`, `hibernate`, `quit`, `scan_video`, `scan_music`, `clean_video`, `clean_music`. Answer: `{}`. `suspend` and `hibernate` answer `not_supported` when `System.GetProperties` says the box cannot do them.
 
-### `kodi_remote/backup/list` (admin)
+### `kodi/backup/list` (admin)
 
 ```json
 {
@@ -421,11 +421,11 @@ Note: `SettingInfo.group` is always null (Kodi does not report groups); `action`
 - `backups`: files in `/storage/backup/` (CoreELEC and LibreELEC), newest first; an empty list when the folder does not exist.
 - `backup_addon`: `"script.xbmcbackup"` when the Backup add-on is installed and enabled, else null.
 
-### `kodi_remote/backup/run` (admin)
+### `kodi/backup/run` (admin)
 
 Runs the Backup add-on (`Addons.ExecuteAddon {"addonid": "script.xbmcbackup", "params": {"mode": "backup"}}`). Answer: `{}`. Answers `not_supported` when it is not installed. Starting CoreELEC's own backup remotely is not known to be possible; if a way is found, it is added here.
 
-### `kodi_remote/raw` (always admin)
+### `kodi/raw` (always admin)
 
 `{"method": "JSONRPC.Version", "params": {}}`. Answer: `{"result": <Kodi's result>}`. A Kodi error answers `kodi_error`. The option `open_admin` does not open this command.
 
@@ -456,7 +456,7 @@ A `MediaItem` gives its own ref: `kind` and `id` when `id` is not null, else `fi
   "year": 2026,
   "runtime": 10800,
   "rating": 7.9,
-  "art": {"poster": "/api/kodi_remote/image/01K...?u=image%3A%2F%2F...&authSig=...", "fanart": "/api/kodi_remote/image/...", "thumb": null, "clearlogo": null},
+  "art": {"poster": "/api/kodi/image/01K...?u=image%3A%2F%2F...&authSig=...", "fanart": "/api/kodi/image/...", "thumb": null, "clearlogo": null},
   "resume": {"position": 1840.0, "total": 10800.0},
   "watched": false,
   "playable": true,
@@ -490,7 +490,7 @@ A `MediaItem` gives its own ref: `kind` and `id` when `id` is not null, else `fi
 | `show`, `season`, `episode` | string, int, int | episodes and seasons |
 | `artist`, `album` | string | songs, albums, music videos |
 
-Detail fields, filled only by `kodi_remote/item` (null or empty elsewhere): `plot`, `tagline`, `genres` (list), `directors` (list), `studios` (list), `mpaa`, `trailer`, `date_added`, `last_played`, `cast` (list of `{"name", "role", "thumb"}`), `streams` (`{"video": [{"codec", "width", "height", "hdr", "aspect"}], "audio": [Stream], "subtitle": [Stream]}`), `episodes` (int, for shows and seasons), `watched_episodes` (int).
+Detail fields, filled only by `kodi/item` (null or empty elsewhere): `plot`, `tagline`, `genres` (list), `directors` (list), `studios` (list), `mpaa`, `trailer`, `date_added`, `last_played`, `cast` (list of `{"name", "role", "thumb"}`), `streams` (`{"video": [{"codec", "width", "height", "hdr", "aspect"}], "audio": [Stream], "subtitle": [Stream]}`), `episodes` (int, for shows and seasons), `watched_episodes` (int).
 
 ### `Stream`
 
@@ -601,7 +601,7 @@ When `state` is `off` or `idle`, every other field is null, 0, false or an empty
 {
   "version": 1,
   "rows": [
-    {"id": "continue", "title": null, "path": "kodi_remote://continue", "style": "landscape", "limit": 20},
+    {"id": "continue", "title": null, "path": "kodi://continue", "style": "landscape", "limit": 20},
     {"id": "jf-home-videos", "title": "Home videos", "path": "plugin://plugin.video.jellyfin/?mode=browse&type=homevideos&id=...", "style": "poster", "limit": 40}
   ],
   "shortcuts": [
@@ -636,7 +636,7 @@ Recorded answers of a real Kodi box, used by the tests and the simulator.
 
 ## C4 Front-end files
 
-Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_components/kodi_remote/www/` and served by the integration.
+Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_components/kodi/www/` and served by the integration.
 
 | File | Element or role | CSS prefix |
 |---|---|---|
@@ -648,7 +648,7 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 | `www/shared/*.js` | shared pieces: `api.js` (the C1 calls), `state.js` (subscription and position clock), `format.js`, `icons.js`, `sheet.js`, `tokens.css` | `ks-` |
 
 - Rule: a tab or view file changes only its own file; `www/shared/` changes go through the lead of the project, since every view depends on it.
-- URLs: static files under `/kodi_remote_static/` (cache-busted with `?v=<version>`). The two cards are registered as Lovelace resources automatically. The sidebar page is `/kodi-remote`, title "Kodi", icon `mdi:kodi`, visible to every user, shown when any entry has `show_panel` on. More than one Kodi box: a box picker at the top right of the page lists every entry from `kodi_remote/entries` with its name and state; the selected box is kept in the URL (`/kodi-remote?entry=<entry_id>`) and per browser (`localStorage` key `kodi_remote.entry`); without either, the first available entry with `panel` on is shown.
+- URLs: static files under `/kodi_static/` (cache-busted with `?v=<version>`). The two cards are registered as Lovelace resources automatically. The sidebar page is `/kodi-remote`, title "Kodi", icon `mdi:kodi`, visible to every user, shown when any entry has `show_panel` on. More than one Kodi box: a box picker at the top right of the page lists every entry from `kodi/entries` with its name and state; the selected box is kept in the URL (`/kodi-remote?entry=<entry_id>`) and per browser (`localStorage` key `kodi.entry`); without either, the first available entry with `panel` on is shown.
 - Card configuration: `{"type": "custom:kodi-media-card", "entity": "media_player.living_room_kodi"}` (likewise `custom:kodi-remote-card`). The card finds its box through the entity's `device_id` (`hass.entities`) and the other entities of the box by `translation_key` (C5). It never needs a host or a password.
 - Colours, sizes and fonts come only from Home Assistant theme variables and `www/shared/tokens.css`, so the cards follow light and dark themes.
 
@@ -656,11 +656,11 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 
 ### Device
 
-One device per Kodi box: identifier `("kodi_remote", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, `mac-<address>` from `XBMC.GetInfoLabels ["Network.MacAddress"]` (lower case, no separators; Kodi does not expose `services.deviceuuid` over JSON-RPC, see "Open points"); the config entry's unique id is the same value. A zeroconf discovery whose host and port match a manual entry updates that entry instead of adding a second one.
+One device per Kodi box: identifier `("kodi", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, `mac-<address>` from `XBMC.GetInfoLabels ["Network.MacAddress"]` (lower case, no separators; Kodi does not expose `services.deviceuuid` over JSON-RPC, see "Open points"); the config entry's unique id is the same value. A zeroconf discovery whose host and port match a manual entry updates that entry instead of adding a second one.
 
 ### Entities
 
-Every entity has `has_entity_name: true` and a `translation_key`; its unique id is `<uuid>_<translation_key>`. Cards find entities by device and `translation_key`, never by entity id.
+Every entity has `has_entity_name: true` and a `translation_key`; its unique id is `<uuid>_<translation_key>`, except the media player, whose unique id is `<uuid>` (as the built-in integration). Cards find entities by device and `translation_key`, never by entity id.
 
 | `translation_key` | Platform | Category | On by default | State and attributes |
 |---|---|---|---|---|
@@ -681,39 +681,40 @@ Every entity has `has_entity_name: true` and a `translation_key`; its unique id 
 - Features: turn on, turn off, play, pause, stop, previous, next, seek, volume set, volume step, volume mute, shuffle set, repeat set, play media, browse media, search media, media enqueue, clear playlist.
 - Attributes: `media_content_id`, `media_content_type` (`movie`, `tvshow` for episodes, `music`, `video`), `media_title`, `media_series_title`, `media_season`, `media_episode`, `media_artist`, `media_album_name`, `media_duration`, `media_position`, `media_position_updated_at`, `volume_level`, `is_volume_muted`, `shuffle`, `repeat`, `app_name` ("Kodi").
 - `play_media`: `media_content_type` `movie`, `episode`, `tvshow`, `season`, `musicvideo`, `song`, `album`, `artist` with the database id as `media_content_id` (as Home Assistant's built-in Kodi integration), or `file`, `url`, `video`, `music`, `directory` with a Kodi path or URL; `media-source://` ids are resolved first. `enqueue` `play`/`replace` = `now`, `next` = `next`, `add` = `queue`.
-- Media browser: ids are Kodi paths (the root of `browse`), so library, add-on folders and sources all show in Home Assistant's media browser. `search_media` uses `kodi_remote/search`.
+- Media browser: ids are Kodi paths (the root of `browse`), so library, add-on folders and sources all show in Home Assistant's media browser. `search_media` uses `kodi/search`.
 - `turn_off` does what the option `turn_off_action` says: `none` (default; fires the device trigger only), `quit`, `shutdown`, `suspend`, `hibernate`, `reboot`. `turn_on` fires the device trigger `turn_on` (Kodi cannot be woken over JSON-RPC; an automation does it, as with the built-in integration).
 - Device triggers: `turn_on`, `turn_off` (as the built-in Kodi integration).
-- Deviations settled in P2.S5: `media_content_id` is the database id only (or null; a file path or address is never put in a state attribute, because attributes are visible to every user); the picture comes through Home Assistant's own `entity_picture` proxy, which reads it from our signed picture proxy; a container (show, season, album, folder) is played as a Kodi `directory` in order, not as "next unwatched episode"; the events are `kodi_remote.turn_on` and `kodi_remote.turn_off`; non-administrators cannot reach file-system paths through `play_media`, the media browser or the actions (same allow-list as C1), and `call_method` is administrator-only; `remote.send_command` checks authorisation for the whole sequence before the first key and refuses delays that add up to more than 60 s.
+- Deviations settled in P2.S5: `media_content_id` is the database id only (or null; a file path or address is never put in a state attribute, because attributes are visible to every user); the picture comes through Home Assistant's own `entity_picture` proxy, which reads it from our signed picture proxy; a container (show, season, album, folder) is played as a Kodi `directory` in order, not as "next unwatched episode"; the events are `kodi.turn_on` and `kodi.turn_off`; non-administrators cannot reach file-system paths through `play_media`, the media browser or the actions (same allow-list as C1), and `call_method` is administrator-only; `remote.send_command` checks authorisation for the whole sequence before the first key and refuses delays that add up to more than 60 s.
 
 **Remote `remote`.** `send_command` keys: `up`, `down`, `left`, `right`, `select`, `back`, `home`, `info`, `menu` (Kodi's context menu, `Input.ContextMenu`), `osd`, `play_pause`, `stop`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `fullscreen`. Any other command is sent as a Kodi action name with `Input.ExecuteAction` (for example `screenshot`, `togglewatched`); an unknown action raises `invalid_format`. `num_repeats` and `delay_secs` are honoured. `turn_on` and `turn_off` behave as on the media player.
 
 ### Actions (services)
 
-Every action targets `kodi_remote` media player entities (`target: entity_id` or device). Actions with a response return it keyed by entity id, as Home Assistant does for entity actions.
+Every action targets `kodi` media player entities (`target: entity_id` or device). Actions with a response return it keyed by entity id, as Home Assistant does for entity actions.
 
 | Action | Fields | Response |
 |---|---|---|
-| `kodi_remote.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi.call_method`); administrators only (see below) | optional: `{"result": ...}`; also fires the event `kodi_call_method_result` |
-| `kodi_remote.play_item` | `kind` + `id`, or `file`, or `path` (a `MediaRef`); `mode` `now`/`next`/`queue` (default `now`); `resume` bool | none |
-| `kodi_remote.add_to_playlist` | a `MediaRef` as above; `position` `next` or `end` (default `end`) | none |
-| `kodi_remote.send_text` | `text` (string, required), `done` (bool, default true) | none |
-| `kodi_remote.execute_action` | `action` (Kodi action name, required) | none |
-| `kodi_remote.activate_window` | `window` (string, required), `parameters` (list of strings) | none |
-| `kodi_remote.search` | `query` (required), `kinds`, `limit` (as `kodi_remote/search`) | required: the `kodi_remote/search` answer |
-| `kodi_remote.search_subtitles` | `languages`, `addons`, `timeout` (as `kodi_remote/subtitles/search`) | required: the `kodi_remote/subtitles/search` answer |
-| `kodi_remote.load_subtitle` | `download` (string, required) | optional: the `kodi_remote/subtitles/load` answer |
+| `kodi.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi.call_method`); administrators only (see below) | optional: `{"result": ...}`; also fires the event `kodi_call_method_result` |
+| `kodi.play_item` | `kind` + `id`, or `file`, or `path` (a `MediaRef`); `mode` `now`/`next`/`queue` (default `now`); `resume` bool | none |
+| `kodi.add_to_playlist` | a `MediaRef` as above; `position` `next` or `end` (default `end`) | none |
+| `kodi.send_text` | `text` (string, required), `done` (bool, default true) | none |
+| `kodi.execute_action` | `action` (Kodi action name, required) | none |
+| `kodi.activate_window` | `window` (string, required), `parameters` (list of strings) | none |
+| `kodi.search` | `query` (required), `kinds`, `limit` (as `kodi/search`) | required: the `kodi/search` answer |
+| `kodi.search_subtitles` | `languages`, `addons`, `timeout` (as `kodi/subtitles/search`) | required: the `kodi/subtitles/search` answer |
+| `kodi.load_subtitle` | `download` (string, required) | optional: the `kodi/subtitles/load` answer |
 
 - Errors from actions are raised as `ServiceValidationError` (wrong input, `no_player`, `not_playable`) or `HomeAssistantError` (Kodi unreachable, Kodi error, timeout), with a translated message whose key is the error code from [Errors](#errors).
 - Event `kodi_call_method_result` (same data as the built-in Kodi integration): `{"result": ..., "result_ok": bool, "input": {"method": ..., "params": ...}, "entity_id": ...}`. Home Assistant lets only administrators subscribe to this event; the response is the way for everyone else.
-- `call_method` runs any Kodi method, so a call made by a logged-in user who is not an administrator answers `unauthorized` (as `kodi_remote/raw`; `open_admin` does not open it). Calls without a user (automations, scripts started by Home Assistant) are allowed. The other actions are open to every user, as in the built-in integration.
+- `call_method` runs any Kodi method, so a call made by a logged-in user who is not an administrator answers `unauthorized` (as `kodi/raw`; `open_admin` does not open it). Calls without a user (automations, scripts started by Home Assistant) are allowed. The other actions are open to every user, as in the built-in integration.
 
 ### Configuration
 
-**Config flow.** Three ways in, each ending with a version check (JSON-RPC 13 or newer, `JSONRPC.Version`) and a permission check (`JSONRPC.Permission`; `ReadData` and `ControlPlayback` are required, the others turn their features off):
+**Config flow.** Two ways in, each ending with a version check (JSON-RPC 13 or newer, `JSONRPC.Version`) and a permission check (`JSONRPC.Permission`; `ReadData` and `ControlPlayback` are required, the others turn their features off):
 1. Zeroconf `_xbmc-jsonrpc-h._tcp.local.` (Kodi's web server announces itself): asks only for user name and password.
 2. Manual: host, port (8080), SSL (off), user name, password.
-3. Import from an entry of Home Assistant's built-in Kodi integration: copies host, port, SSL, user name, password and websocket port; the built-in entry stays as it is and both run side by side.
+
+The domain is `kodi`, the built-in integration's own (DECISIONS #19), so this integration replaces it: an entry the built-in integration made (no unique id, `name` in its data) loads as it is, the media player keeps the entry id as its unique id and `(kodi, <entry id>)` as its device identifier; for entries made here the unique id is `<uuid>` (the player) and `<uuid>_<key>` (every other entity). Services `call_method` and `add_to_playlist` keep the built-in fields.
 
 Reauthentication when Kodi answers 401; reconfiguration of host and port.
 
@@ -733,7 +734,7 @@ Reauthentication when Kodi answers 401; reconfiguration of host and port.
 
 ### Picture proxy
 
-`GET /api/kodi_remote/image/<entry_id>?u=<url-encoded Kodi image URL>&authSig=<signature>`
+`GET /api/kodi/image/<entry_id>?u=<url-encoded Kodi image URL>&authSig=<signature>`
 
 - Every picture URL in C1 and C2 is already signed (Home Assistant `async_sign_path`, valid 24 h), so an `<img>` tag can load it without a token; an unsigned or expired request answers 401.
 - `u` must be an `image://` URL that Kodi gave; anything else answers 400. The integration fetches `GET /image/<u>` from Kodi with its login and never passes the login or the address to the browser.
@@ -772,7 +773,7 @@ Checked on the owner's box (Kodi 21.2, JSON-RPC 13.5) on 2026-12-01; the recordi
 - The title of the open keyboard while polling (window 10103).
   - `XBMC.GetInfoLabels ["Control.GetLabel(311)"]` gives the heading (recorded: `Title`) while `GUI.GetProperties` shows window 10103 "Virtual keyboard". `Control.GetLabel(312)` was empty with nothing typed; whether it gives typed text is not known. The keyboard was opened from the videos window's filter dialog (window 10152).
 - The search filter field names per kind (`title`, `artist`, `tvshow`) for `VideoLibrary.Get*` and `AudioLibrary.Get*`.
-  - `movie`, `tvshow`, `musicvideo`, `song`: `title`. `artist`: `artist`. `episode`: an `or` of `title` and `tvshow` works. `album`: the field is **`album`**; `title` is refused with error -32602. This replaces `title` for albums in the C1 `kodi_remote/search` match rule.
+  - `movie`, `tvshow`, `musicvideo`, `song`: `title`. `artist`: `artist`. `episode`: an `or` of `title` and `tvshow` works. `album`: the field is **`album`**; `title` is refused with error -32602. This replaces `title` for albums in the C1 `kodi/search` match rule.
 - The parameters of `Player.SetAudioDelay` and `Player.SetViewMode` (the survey proved only that `GetAudioDelay` and `GetViewMode` take no `playerid`).
   - From `JSONRPC.Introspect` (not called on the box): `Player.SetAudioDelay {"playerid": int, "offset": seconds | "increment" | "decrement"}`, offset a multiple of 0.025 within -10 to 10. `Player.SetViewMode {"viewmode": name}` with no `playerid`; the names are the nine in C1, or an object with `zoom`, `pixelratio`, `verticalshift`, `nonlinearstretch`. `Player.GetAudioDelay` answers `{"offset"}`; `Player.GetViewMode` answers `{"viewmode", "zoom", "pixelratio", "verticalshift", "nonlinearstretch"}`.
 

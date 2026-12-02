@@ -13,8 +13,8 @@ from typing import Any
 
 import pytest
 
-from custom_components.kodi_remote.lib.exceptions import KodiRpcError
-from custom_components.kodi_remote.lib.library import (
+from custom_components.kodi.lib.exceptions import KodiRpcError
+from custom_components.kodi.lib.library import (
     Library,
     LibraryError,
     clean,
@@ -25,7 +25,7 @@ from custom_components.kodi_remote.lib.library import (
     parent_of,
     ref_is_system,
 )
-from custom_components.kodi_remote.lib.models import MediaRef
+from custom_components.kodi.lib.models import MediaRef
 
 FILM = MediaRef(kind="movie", id=268)
 JELLYFIN = "plugin://plugin.video.jellyfin/"
@@ -62,7 +62,7 @@ def test_clean_removes_kodi_formatting_tags():
         ("plugin://plugin.video.jellyfin/", False),
         ("videodb://movies/titles/", False),
         ("smb://nas/films/", False),
-        ("kodi_remote://continue", False),
+        ("kodi://continue", False),
     ],
 )
 def test_system_paths(path, system):
@@ -78,7 +78,7 @@ def test_system_paths(path, system):
         ("videodb://tvshows/titles/1/1/", "videodb://tvshows/titles/1/"),
         ("videodb://movies/sets/1/?setid=1", "videodb://movies/sets/"),
         ("videodb://", None),
-        ("kodi_remote://recent/movie", None),
+        ("kodi://recent/movie", None),
         ("/storage/backup/", "/storage/"),
     ],
 )
@@ -191,18 +191,18 @@ async def test_root_lists_the_fixed_folders(library):
     root = await library.browse(None)
     paths = [i.path for i in root["items"]]
     assert paths == [
-        "kodi_remote://continue",
-        "kodi_remote://next_episodes",
-        "kodi_remote://recent/movie",
-        "kodi_remote://recent/episode",
+        "kodi://continue",
+        "kodi://next_episodes",
+        "kodi://recent/movie",
+        "kodi://recent/episode",
         "videodb://movies/titles/",
         "videodb://tvshows/titles/",
         "musicdb://",
         "library://video/",
-        "kodi_remote://addons/video",
-        "kodi_remote://addons/audio",
-        "kodi_remote://sources/video",
-        "kodi_remote://sources/music",
+        "kodi://addons/video",
+        "kodi://addons/audio",
+        "kodi://sources/video",
+        "kodi://sources/music",
     ]  # no music videos in the recording: that folder is left out
     assert all(i.kind == "folder" and i.browsable for i in root["items"])
     assert root["total"] == 12
@@ -331,22 +331,22 @@ async def test_a_plugin_folder_gets_thirty_seconds_and_others_the_default(client
 
 async def test_unknown_folders_are_not_found(library):
     assert (await fail(library.browse("videodb://movies/no-such-folder/"))).code == "not_found"
-    assert (await fail(library.browse("kodi_remote://nothing"))).code == "not_found"
-    assert (await fail(library.browse("kodi_remote://recent/song"))).code == "not_found"
+    assert (await fail(library.browse("kodi://nothing"))).code == "not_found"
+    assert (await fail(library.browse("kodi://recent/song"))).code == "not_found"
 
 
 async def test_our_own_lists(library):
-    cont = await library.browse("kodi_remote://continue", limit=500)
+    cont = await library.browse("kodi://continue", limit=500)
     assert cont["title"] == "Continue watching"
     assert cont["items"]
     assert {i.kind for i in cont["items"]} <= {"movie", "episode"}
     assert all(i.resume for i in cont["items"] if i.kind == "movie")
-    recent = await library.browse("kodi_remote://recent/movie")
+    recent = await library.browse("kodi://recent/movie")
     assert {i.kind for i in recent["items"]} == {"movie"}
     assert recent["items"][0].id == 317
-    albums = await library.browse("kodi_remote://recent/album")
+    albums = await library.browse("kodi://recent/album")
     assert albums["items"][0].kind == "album"
-    addons = await library.browse("kodi_remote://addons/video")
+    addons = await library.browse("kodi://addons/video")
     first = addons["items"][0]
     assert (first.kind, first.title, first.path) == ("addon", "Jellyfin", JELLYFIN)
     assert addons["items"][0].source == "plugin.video.jellyfin"
@@ -356,7 +356,7 @@ async def test_our_own_lists(library):
         "plugin.video.themoviedb.helper",
         "script.embuary.info",
     ]
-    sources = await library.browse("kodi_remote://sources/video")
+    sources = await library.browse("kodi://sources/video")
     assert [(i.title, i.path) for i in sources["items"]] == [
         ("Videos", "/storage/source-2/"),
         ("TV Shows", "/storage/source-3/"),
@@ -391,7 +391,7 @@ async def test_next_episodes_are_the_first_unwatched_of_each_show_in_progress():
         return {"episodes": [episode]}
 
     stub = Stub({"VideoLibrary.GetTVShows": shows, "VideoLibrary.GetEpisodes": episodes})
-    answer = await Library(stub).browse("kodi_remote://next_episodes")
+    answer = await Library(stub).browse("kodi://next_episodes")
     assert [i.id for i in answer["items"]] == [70, 30]  # the show played last first
     assert answer["items"][0].subtitle == "S01E02 · Show 7"
     sent = [p for m, p in stub.calls if m == "VideoLibrary.GetEpisodes"]
@@ -874,7 +874,7 @@ def test_system_path_variants_are_all_caught(path):
         "videodb://movies/titles/",
         "musicdb://",
         "library://video/",
-        "kodi_remote://continue",
+        "kodi://continue",
         "smb://nas/films/",
         "nfs://nas/films/",
         "https://example.invalid/a.mkv",

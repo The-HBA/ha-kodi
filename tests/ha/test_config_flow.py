@@ -11,7 +11,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
-from custom_components.kodi_remote.const import DOMAIN
+from custom_components.kodi.const import DOMAIN
 
 MAC_ID = "mac-00005e005301"
 
@@ -34,7 +34,7 @@ async def start(hass, source=config_entries.SOURCE_USER, data=None):
 
 @pytest.fixture(autouse=True)
 def no_setup():
-    with patch("custom_components.kodi_remote.async_setup_entry", return_value=True):
+    with patch("custom_components.kodi.async_setup_entry", return_value=True):
         yield
 
 
@@ -66,7 +66,7 @@ async def test_manual_errors_then_recovers(hass, kodi_sim, change, error):
 
 async def test_old_version(hass, kodi_sim):
     with patch(
-        "custom_components.kodi_remote.lib.client.KodiClient.version",
+        "custom_components.kodi.lib.client.KodiClient.version",
         return_value=(12, 0, 0),
     ):
         result = await start(hass)
@@ -76,7 +76,7 @@ async def test_old_version(hass, kodi_sim):
 
 async def test_missing_permission(hass, kodi_sim):
     with patch(
-        "custom_components.kodi_remote.lib.client.KodiClient.permissions",
+        "custom_components.kodi.lib.client.KodiClient.permissions",
         return_value={"ReadData": True, "ControlPlayback": False},
     ):
         result = await start(hass)
@@ -85,9 +85,7 @@ async def test_missing_permission(hass, kodi_sim):
 
 
 async def test_no_mac_cannot_identify(hass, kodi_sim):
-    with patch(
-        "custom_components.kodi_remote.lib.client.KodiClient.mac_address", return_value=None
-    ):
+    with patch("custom_components.kodi.lib.client.KodiClient.mac_address", return_value=None):
         result = await start(hass)
         result = await hass.config_entries.flow.async_configure(result["flow_id"], login(kodi_sim))
     assert result["errors"] == {"base": "cannot_identify"}
@@ -166,35 +164,6 @@ async def test_zeroconf_without_uuid_aborts(hass, kodi_sim):
     info.properties.clear()
     result = await start(hass, config_entries.SOURCE_ZEROCONF, info)
     assert result["reason"] == "no_uuid"
-
-
-async def test_import_from_core_kodi(hass, kodi_sim):
-    core = {
-        "host": kodi_sim.host,
-        "port": kodi_sim.port,
-        "ssl": False,
-        "username": kodi_sim.username,
-        "password": kodi_sim.password,
-        "ws_port": 9091,
-        "name": "Living room",
-    }
-    result = await start(hass, config_entries.SOURCE_IMPORT, core)
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"]["ws_port"] == 9091
-    assert "name" not in result["data"]
-
-
-async def test_import_failure_aborts(hass, kodi_sim):
-    result = await start(hass, config_entries.SOURCE_IMPORT, login(kodi_sim, password="no"))
-    assert result["type"] is FlowResultType.ABORT
-    assert result["reason"] == "invalid_auth"
-
-
-async def test_runs_beside_core_kodi(hass, kodi_sim):
-    MockConfigEntry(domain="kodi", unique_id="core-uuid", data=login(kodi_sim)).add_to_hass(hass)
-    result = await start(hass)
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], login(kodi_sim))
-    assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
 async def test_reauth(hass, kodi_sim):
@@ -293,12 +262,6 @@ async def test_zeroconf_then_manual_same_address_aborts(hass, kodi_sim):
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1
-
-
-async def test_import_same_address_aborts(hass, kodi_sim):
-    MockConfigEntry(domain=DOMAIN, unique_id="some-uuid", data=login(kodi_sim)).add_to_hass(hass)
-    result = await start(hass, config_entries.SOURCE_IMPORT, login(kodi_sim))
-    assert result["reason"] == "already_configured"
 
 
 async def test_zeroconf_leaves_ignored_entry_alone(hass, kodi_sim):

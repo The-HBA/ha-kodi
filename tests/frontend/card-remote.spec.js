@@ -16,10 +16,10 @@ async function mount(page, kind = "playing", { keyboard = null, dark = false, co
 }
 
 const push = (page, kind, keyboard = null, extra = {}) =>
-  page.evaluate(([k, kb, e]) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState(k), keyboard: kb, ...e } }), [kind, keyboard, extra]);
+  page.evaluate(([k, kb, e]) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState(k), keyboard: kb, ...e } }), [kind, keyboard, extra]);
 
 const controlCalls = (page) =>
-  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/control").map(({ action, value, device_id }) => ({ action, value, device_id })));
+  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/control").map(({ action, value, device_id }) => ({ action, value, device_id })));
 
 const count = (page, action) => controlCalls(page).then((l) => l.filter((x) => x.action === action).length);
 // Wait until at least `n` calls of `action` arrived (a repeat needs time; a loaded machine needs more).
@@ -81,8 +81,8 @@ test("a shortcut opens its folder on the TV in the right window", async ({ page 
     { action: "activate_window", value: { window: "music", parameters: ["musicdb://albums/"] }, device_id: "dev1" },
     { action: "activate_window", value: { window: "videos", parameters: ["plugin://plugin.video.jellyfin/?mode=browse&id=9"] }, device_id: "dev1" },
   ]);
-  const get = await page.evaluate(() => window.hass.calls.filter((x) => x.type === "kodi_remote/home/get"));
-  expect(get).toEqual([{ type: "kodi_remote/home/get", device_id: "dev1" }]);
+  const get = await page.evaluate(() => window.hass.calls.filter((x) => x.type === "kodi/home/get"));
+  expect(get).toEqual([{ type: "kodi/home/get", device_id: "dev1" }]);
 });
 
 test("holding an arrow or volume key repeats; a tap sends once", async ({ page }) => {
@@ -203,12 +203,12 @@ test("idle player still shows the remote", async ({ page }) => {
   expect((await controlCalls(page)).map((x) => x.action)).toEqual(["select"]);
 });
 
-test("an entity that is not a Kodi Remote player shows a note and subscribes to nothing", async ({ page }) => {
+test("an entity that is not a Kodi player shows a note and subscribes to nothing", async ({ page }) => {
   await page.goto("/tests/frontend/remote.html");
   await expect(page.locator("body")).toHaveAttribute("data-ready", "true");
   await page.evaluate(() => window.mountCard({ entity: "media_player.other", device: null }));
-  await expect(page.locator("kodi-remote-card .ks-note.error")).toContainText("is not a Kodi Remote player");
-  expect(await page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/subscribe").length)).toBe(0);
+  await expect(page.locator("kodi-remote-card .ks-note.error")).toContainText("is not a Kodi player");
+  expect(await page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/subscribe").length)).toBe(0);
 });
 
 test("two cards on two boxes keep separate state and targets", async ({ page }) => {
@@ -222,13 +222,13 @@ test("two cards on two boxes keep separate state and targets", async ({ page }) 
   await expect(cards.nth(0).locator(".krc-state")).toHaveText("Playing · The Odyssey");
   await expect(cards.nth(1).locator(".krc-state")).toHaveText("Off · not reachable");
   await cards.nth(0).locator("[data-key=home]").click();
-  await page.evaluate(() => window.hasses[1].push("kodi_remote/subscribe", { state: window.fixtures.kodiState("paused") }));
+  await page.evaluate(() => window.hasses[1].push("kodi/subscribe", { state: window.fixtures.kodiState("paused") }));
   await expect(cards.nth(1).locator(".krc-state")).toHaveText("Paused · The Odyssey");
   await cards.nth(1).locator("[data-key=info]").click();
-  const sent = await page.evaluate(() => window.hasses.map((h) => h.calls.filter((c) => c.type === "kodi_remote/control").map((c) => [c.action, c.device_id])));
+  const sent = await page.evaluate(() => window.hasses.map((h) => h.calls.filter((c) => c.type === "kodi/control").map((c) => [c.action, c.device_id])));
   expect(sent).toEqual([[["home", "dev1"]], [["info", "dev2"]]]);
   // the first card's keyboard prompt does not show on the second
-  await page.evaluate((kb) => window.hasses[0].push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
+  await page.evaluate((kb) => window.hasses[0].push("kodi/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
   await expect(cards.nth(0).locator(".kc-keyboard")).toBeVisible();
   await expect(cards.nth(1).locator(".kc-keyboard")).toHaveCount(0);
   await shot(page, "remote-two-cards");
@@ -247,7 +247,7 @@ test("removing the card unsubscribes; events after that change nothing", async (
   expect(await page.evaluate(() => window.__card.shadowRoot.querySelector(".krc-state").textContent)).toBe("Playing · The Odyssey");
   // put it back: it subscribes again
   await page.evaluate(() => document.getElementById("root").append(window.__card));
-  await expect.poll(() => page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/subscribe").length)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/subscribe").length)).toBe(2);
 });
 
 test("a subscription that resolves after removal is ended at once", async ({ page }) => {
@@ -279,7 +279,7 @@ test("Kodi-provided text is escaped: shortcut titles, keyboard prompt, item titl
     const item = window.fixtures.item({ title: e });
     await window.mountCard({
       state: { ...window.fixtures.kodiState("playing", { item }), keyboard: { title: e, type: "keyboard", value: e } },
-      handlers: { "kodi_remote/home/get": () => ({ layout: { shortcuts: [{ id: "x", title: e, path: "videodb://x/", icon: "mdi:movie" }] } }) },
+      handlers: { "kodi/home/get": () => ({ layout: { shortcuts: [{ id: "x", title: e, path: "videodb://x/", icon: "mdi:movie" }] } }) },
       config: { friendlyName: e },
     });
   }, evil);
@@ -299,7 +299,7 @@ test("a failing home/get leaves the remote working without shortcuts", async ({ 
   await page.evaluate(async () => {
     window.hass.callWS = async (msg) => {
       window.hass.calls.push(msg);
-      if (msg.type === "kodi_remote/home/get") throw { code: "not_found", message: "gone" };
+      if (msg.type === "kodi/home/get") throw { code: "not_found", message: "gone" };
       return {};
     };
     window.card.remove();
@@ -326,7 +326,7 @@ test("editor: choose the player", async ({ page }) => {
   const config = await page.evaluate(async () => {
     const ed = document.createElement("kodi-remote-card-editor");
     document.body.append(ed);
-    ed.hass = { states: { "media_player.a": { attributes: { friendly_name: "A" } }, "media_player.b": { attributes: {} } }, entities: { "media_player.a": { platform: "kodi_remote" } } };
+    ed.hass = { states: { "media_player.a": { attributes: { friendly_name: "A" } }, "media_player.b": { attributes: {} } }, entities: { "media_player.a": { platform: "kodi" } } };
     ed.setConfig({ type: "custom:kodi-remote-card", entity: "" });
     let got;
     ed.addEventListener("config-changed", (e) => (got = e.detail.config));
@@ -391,18 +391,18 @@ test("a mouse hold stops on pointercancel and on window blur", async ({ page }) 
   }
 });
 
-test("shortcuts: library://music opens the music window; our own kodi_remote:// paths and unknown schemes", async ({ page }) => {
+test("shortcuts: library://music opens the music window; our own kodi:// paths and unknown schemes", async ({ page }) => {
   await page.goto("/tests/frontend/remote.html");
   await expect(page.locator("body")).toHaveAttribute("data-ready", "true");
   await page.evaluate(() =>
     window.mountCard({
       state: window.fixtures.kodiState("playing"),
       handlers: {
-        "kodi_remote/home/get": () => ({
+        "kodi/home/get": () => ({
           layout: {
             shortcuts: [
               { id: "a", title: "Library music", path: "library://music/albums.xml", icon: null },
-              { id: "b", title: "Continue", path: "kodi_remote://continue", icon: null },
+              { id: "b", title: "Continue", path: "kodi://continue", icon: null },
               { id: "c", title: "Odd scheme", path: "foo://bar/", icon: null },
             ],
           },

@@ -8,7 +8,7 @@ from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, UrlManager
 from homeassistant.setup import async_setup_component
 import pytest
 
-from custom_components.kodi_remote.frontend import (
+from custom_components.kodi.frontend import (
     CARD_MODULES,
     STATIC_URL,
     WWW_DIR,

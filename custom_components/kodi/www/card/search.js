@@ -1,6 +1,6 @@
 // Search and Library tabs of the remote card (prefix kc-search-).
-// Search: one box (300 ms pause) over kodi_remote/search; Library: Continue watching, Next episodes and the pinned folders.
-// Both open folders inside the card with kodi_remote/browse (paged, filtered, back arrow) and play with kodi_remote/play.
+// Search: one box (300 ms pause) over kodi/search; Library: Continue watching, Next episodes and the pinned folders.
+// Both open folders inside the card with kodi/browse (paged, filtered, back arrow) and play with kodi/play.
 // One SearchTab per card and mode: no module state, so two cards never share anything but the browser's recent searches.
 import { ic } from "../shared/icons.js";
 import { esc, sourceName } from "../shared/format.js";
@@ -10,7 +10,7 @@ import { iconName } from "./remote.js";
 const PAUSE = 300;
 const PAGE = 50;
 const MAX_RECENT = 6;
-const RECENT_KEY = "kodi_remote.recent_searches";
+const RECENT_KEY = "kodi.recent_searches";
 const FILTERS = [
   ["all", "All", null],
   ["movie", "Movies", ["movie"]],
@@ -23,8 +23,8 @@ const KIND = {
   song: "Song", set: "Collection", genre: "Genre", video: "Video", audio: "Audio", picture: "Picture", folder: "Folder", addon: "Add-on",
 };
 const FIXED = [
-  ["kodi_remote://continue", "Continue watching", "play"],
-  ["kodi_remote://next_episodes", "Next episodes", "skipNext"],
+  ["kodi://continue", "Continue watching", "play"],
+  ["kodi://next_episodes", "Next episodes", "skipNext"],
 ];
 
 export const SEARCH_CSS = `
@@ -81,7 +81,7 @@ function writeRecent(list) {
 
 const safeUrl = (u) => (typeof u === "string" && /^(\/|data:image\/|https?:)/i.test(u) ? u : "");
 
-/** The ref `kodi_remote/play` takes for an item (C2 MediaRef rules). */
+/** The ref `kodi/play` takes for an item (C2 MediaRef rules). */
 const REF_KINDS = new Set(["movie", "tvshow", "season", "episode", "musicvideo", "artist", "album", "song", "set"]);
 export function refOf(item) {
   if (item.id != null && REF_KINDS.has(item.kind)) return { kind: item.kind, id: item.id };
@@ -323,7 +323,7 @@ export class SearchTab {
     if (this._addons || !this._view.target || !this._view.hass) return;
     const n = ++this._n.a;
     this._addons = [];
-    call(this._view.hass, this._view.target, "browse", { path: "kodi_remote://addons/video", limit: 50 }).then(
+    call(this._view.hass, this._view.target, "browse", { path: "kodi://addons/video", limit: 50 }).then(
       (answer) => {
         if (n !== this._n.a) return;
         this._addons = (answer?.items || []).filter((x) => x.path && String(x.path).startsWith("plugin://"));

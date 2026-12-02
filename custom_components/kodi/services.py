@@ -148,7 +148,7 @@ async def activate_window(entity: KodiMediaPlayer, call: ServiceCall) -> None:
 
 
 async def search(entity: KodiMediaPlayer, call: ServiceCall) -> dict[str, Any]:
-    """Search the library by title (the answer of `kodi_remote/search`)."""
+    """Search the library by title (the answer of `kodi/search`)."""
     async with entity.guard(kick=False):
         answer = await entity.library.search(
             call.data["query"], call.data.get("kinds"), call.data["limit"]

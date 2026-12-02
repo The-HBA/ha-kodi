@@ -1,7 +1,7 @@
 {
   "name": "kodi-remote-frontend-tests",
   "private": true,
-  "description": "Browser tests of the Kodi Remote cards and dashboard against a fake Home Assistant.",
+  "description": "Browser tests of the Kodi cards and dashboard against a fake Home Assistant.",
   "type": "module",
   "scripts": {
     "test": "playwright test"

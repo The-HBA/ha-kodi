@@ -1,4 +1,4 @@
-"""`kodi_remote/addons/list`, `execute` and `enable` against the simulator.
+"""`kodi/addons/list`, `execute` and `enable` against the simulator.
 
 The simulator answers add-on lists from the recording (the owner's box: Jellyfin, TMDb Helper,
 the subtitle add-ons, ...). It keeps the enabled flag that `Addons.SetAddonEnabled` sets; real
@@ -11,7 +11,7 @@ import pytest
 
 from .helpers import call
 
-LIST, EXECUTE, ENABLE = ("kodi_remote/addons/" + n for n in ("list", "execute", "enable"))
+LIST, EXECUTE, ENABLE = ("kodi/addons/" + n for n in ("list", "execute", "enable"))
 JELLYFIN = "plugin.video.jellyfin"
 SUBTITLES = "service.subtitles.opensubtitles"
 
@@ -40,7 +40,7 @@ async def test_list_has_type_content_version_state_and_a_signed_picture(ws, kodi
     assert jellyfin["content"] == ["video", "audio", "image"]
     assert jellyfin["version"] == "2.2.0+py3"
     assert (jellyfin["enabled"], jellyfin["broken"], jellyfin["installed"]) == (True, False, True)
-    assert jellyfin["thumb"].startswith("/api/kodi_remote/image/")
+    assert jellyfin["thumb"].startswith("/api/kodi/image/")
     assert jellyfin["path"] == "plugin://plugin.video.jellyfin/"
     assert found[SUBTITLES]["path"] is None
     assert addon_writes(kodi_sim) == []

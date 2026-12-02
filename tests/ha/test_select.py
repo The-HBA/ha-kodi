@@ -7,8 +7,8 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 import pytest
 
-from custom_components.kodi_remote.lib.labels import audio_label, label_map, subtitle_label
-from custom_components.kodi_remote.lib.models import Stream
+from custom_components.kodi.lib.labels import audio_label, label_map, subtitle_label
+from custom_components.kodi.lib.models import Stream
 
 from .helpers import entity_id, settle
 
@@ -100,7 +100,7 @@ async def test_selecting_a_subtitle_and_off(hass, kodi_sim, subtitle):
 
 async def test_the_options_change_when_the_tracks_change_mid_play(hass, kodi_sim, audio):
     player = await play(hass, kodi_sim)
-    coordinator = hass.data["kodi_remote"][next(iter(hass.data["kodi_remote"]))]
+    coordinator = hass.data["kodi"][next(iter(hass.data["kodi"]))]
     state = coordinator.data
     state.player.audio_streams = [
         Stream(index=0, language="ara", codec="dtshd_ma", channels=6),
@@ -160,7 +160,7 @@ async def test_unavailable_again_when_playback_ends(hass, kodi_sim, audio):
 async def test_a_kodi_error_becomes_a_home_assistant_error(hass, kodi_sim, audio):
     await play(hass, kodi_sim)
     entity = hass.data["select"].get_entity(audio)
-    coordinator = hass.data["kodi_remote"][next(iter(hass.data["kodi_remote"]))]
+    coordinator = hass.data["kodi"][next(iter(hass.data["kodi"]))]
     # Kodi refuses a stream that is not there: the list the entity saw was stale.
     coordinator.data.player.audio_streams = [Stream(index=99, language="eng")]
     with pytest.raises(HomeAssistantError):

@@ -1,4 +1,4 @@
-"""The Kodi Remote integration: search, browse and control Kodi from Home Assistant.
+"""The Kodi integration: search, browse and control Kodi from Home Assistant.
 
 Contract version 1: the coordinator and the platforms arrive with the later build steps;
 see docs/contracts.md for what each part will offer.

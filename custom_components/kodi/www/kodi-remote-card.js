@@ -43,7 +43,7 @@ class KodiRemoteCard extends HTMLElement {
 
   static getStubConfig(hass) {
     const ids = Object.keys(hass?.states || {}).filter((id) => id.startsWith("media_player."));
-    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi_remote");
+    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi");
     return { type: "custom:kodi-remote-card", entity: own || ids[0] || "" };
   }
 
@@ -161,7 +161,7 @@ class KodiRemoteCard extends HTMLElement {
       if (key !== this._feedKey) return;
       const all = Array.isArray(answer?.layout?.shortcuts) ? answer.layout.shortcuts.filter((x) => x && typeof x.path === "string") : [];
       this._homeShortcuts = all;
-      this._shortcuts = all.filter((x) => !x.path.startsWith("kodi_remote://"));
+      this._shortcuts = all.filter((x) => !x.path.startsWith("kodi://"));
     } catch {
       if (key !== this._feedKey) return;
       this._shortcuts = [];
@@ -235,7 +235,7 @@ class KodiRemoteCard extends HTMLElement {
 
   _stateLine() {
     const s = this._state;
-    if (!this._target) return "Not a Kodi Remote entity";
+    if (!this._target) return "Not a Kodi entity";
     if (!s) return this._failed ? "Not reachable" : "Connecting";
     if (this._isOff()) return "Off · not reachable";
     const p = s.player || {};
@@ -292,7 +292,7 @@ class KodiRemoteCard extends HTMLElement {
     const s = this._state;
     const note = (cls, icon, text) => `<div class="ks-note ${cls}">${ic(icon, 16)}<span>${esc(text)}</span></div>`;
     let status = "";
-    if (!this._target) status = note("error", "alertCircleOutline", `${this._config.entity} is not a Kodi Remote player.`);
+    if (!this._target) status = note("error", "alertCircleOutline", `${this._config.entity} is not a Kodi player.`);
     else if (!s) {
       status = this._failed
         ? note("error", "alertCircleOutline", "Could not reach Home Assistant.")

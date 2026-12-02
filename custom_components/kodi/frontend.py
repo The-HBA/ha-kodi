@@ -2,7 +2,7 @@
 
 The integration's `__init__.py` calls `async_register_frontend(hass)` once from
 `async_setup` (it needs no config entry). The files live in `www/` and are
-served under `/kodi_remote_static/` (docs/contracts.md, C4).
+served under `/kodi_static/` (docs/contracts.md, C4).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .const import DOMAIN
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
-STATIC_URL: Final = "/kodi_remote_static"
+STATIC_URL: Final = "/kodi_static"
 WWW_DIR: Final = Path(__file__).parent / "www"
 #: Modules loaded on every page; each defines its card (and editor) element.
 CARD_MODULES: Final = ("kodi-media-card.js", "kodi-remote-card.js")
@@ -49,7 +49,7 @@ class _WwwView(HomeAssistantView):
     """
 
     url = STATIC_URL + "/{path:.+}"
-    name = "kodi_remote:static"
+    name = "kodi:static"
     requires_auth = False
 
     async def get(self, request: web.Request, path: str) -> web.StreamResponse:  # noqa: ARG002

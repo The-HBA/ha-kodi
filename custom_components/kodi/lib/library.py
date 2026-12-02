@@ -304,24 +304,24 @@ OPEN_FIELDS: Final = {
 }
 AUDIO_KINDS: Final = frozenset({"song", "album", "artist"})
 ROOT_FOLDERS: Final = (
-    ("Continue watching", "kodi_remote://continue"),
-    ("Next episodes", "kodi_remote://next_episodes"),
-    ("Recently added movies", "kodi_remote://recent/movie"),
-    ("Recently added episodes", "kodi_remote://recent/episode"),
+    ("Continue watching", "kodi://continue"),
+    ("Next episodes", "kodi://next_episodes"),
+    ("Recently added movies", "kodi://recent/movie"),
+    ("Recently added episodes", "kodi://recent/episode"),
     ("Movies", "videodb://movies/titles/"),
     ("TV shows", "videodb://tvshows/titles/"),
     ("Music videos", "videodb://musicvideos/titles/"),
     ("Music", "musicdb://"),
     ("Library nodes", "library://video/"),
-    ("Video add-ons", "kodi_remote://addons/video"),
-    ("Music add-ons", "kodi_remote://addons/audio"),
-    ("Video sources", "kodi_remote://sources/video"),
-    ("Music sources", "kodi_remote://sources/music"),
+    ("Video add-ons", "kodi://addons/video"),
+    ("Music add-ons", "kodi://addons/audio"),
+    ("Video sources", "kodi://sources/video"),
+    ("Music sources", "kodi://sources/music"),
 )
 FOLDER_TITLES: Final = {
     **{path: title for title, path in ROOT_FOLDERS},
-    "kodi_remote://recent/album": "Recently added albums",
-    "kodi_remote://addons/image": "Picture add-ons",
+    "kodi://recent/album": "Recently added albums",
+    "kodi://addons/image": "Picture add-ons",
 }
 
 
@@ -343,7 +343,7 @@ def clean(text: Any) -> str:
 
 _OPEN_SCHEMES: Final = frozenset(
     {
-        "plugin", "videodb", "musicdb", "library", "kodi_remote",
+        "plugin", "videodb", "musicdb", "library", "kodi",
         "smb", "nfs", "http", "https", "ftp", "ftps", "sftp", "upnp", "dav", "davs", "afp",
     }
 )  # fmt: skip
@@ -616,7 +616,7 @@ def _virtual_folder(title: str, path: str, source: str = "library") -> MediaItem
 
 def parent_of(path: str) -> str | None:  # noqa: PLR0911
     """Return the folder one level up, or None at a top level."""
-    if path.startswith("kodi_remote://"):
+    if path.startswith("kodi://"):
         return None
     scheme, sep, rest = path.partition("://")
     if not sep:
@@ -819,7 +819,7 @@ class Library:
             self._copies.move_to_end(path)
             return cached
         total = 0
-        if path.startswith("kodi_remote://"):
+        if path.startswith("kodi://"):
             title, rows = await self._virtual(path)
         else:
             title = await self._title(path)
@@ -888,17 +888,17 @@ class Library:
 
         movies, shows, episodes, videos, _artists, a_video, a_audio, s_video, s_music = answers
         present = {
-            "kodi_remote://continue": total(movies) + total(episodes),
-            "kodi_remote://next_episodes": total(shows),
-            "kodi_remote://recent/movie": total(movies),
-            "kodi_remote://recent/episode": total(episodes),
+            "kodi://continue": total(movies) + total(episodes),
+            "kodi://next_episodes": total(shows),
+            "kodi://recent/movie": total(movies),
+            "kodi://recent/episode": total(episodes),
             "videodb://movies/titles/": total(movies),
             "videodb://tvshows/titles/": total(shows),
             "videodb://musicvideos/titles/": total(videos),
-            "kodi_remote://addons/video": len(_plugins(a_video)),
-            "kodi_remote://addons/audio": len(_plugins(a_audio)),
-            "kodi_remote://sources/video": len(_sources(s_video)),
-            "kodi_remote://sources/music": len(_sources(s_music)),
+            "kodi://addons/video": len(_plugins(a_video)),
+            "kodi://addons/audio": len(_plugins(a_audio)),
+            "kodi://sources/video": len(_sources(s_video)),
+            "kodi://sources/music": len(_sources(s_music)),
         }
         return [
             _virtual_folder(title, path) for title, path in ROOT_FOLDERS if present.get(path, 1)
@@ -912,7 +912,7 @@ class Library:
         ]
 
     async def _virtual(self, path: str) -> tuple[str, list[Row]]:
-        parts = path.removeprefix("kodi_remote://").strip("/").split("/")
+        parts = path.removeprefix("kodi://").strip("/").split("/")
         title = FOLDER_TITLES.get(path.rstrip("/"), "")
         match parts:
             case ["continue"]:

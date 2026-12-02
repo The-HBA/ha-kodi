@@ -1,4 +1,4 @@
-"""The base entity of every Kodi Remote platform, and what all of them share.
+"""The base entity of every Kodi platform, and what all of them share.
 
 One device per Kodi box; unique id `<uuid>_<translation_key>`; availability from the coordinator.
 Also here: how Kodi errors become Home Assistant errors, who the caller of an action is, and the
@@ -43,7 +43,7 @@ VALIDATION_CODES: Final = frozenset(
 )
 
 #: `Input.ExecuteAction` names that shut Kodi or the box down; administrators only, because the
-#: same power is behind `kodi_remote/system` (contracts C1).
+#: same power is behind `kodi/system` (contracts C1).
 POWER_ACTIONS: Final = frozenset(
     {
         "quit",
@@ -116,14 +116,16 @@ class KodiEntity(CoordinatorEntity["KodiCoordinator"]):
         self.entry = entry
         uuid = entry.unique_id or entry.entry_id
         self._attr_translation_key = key
-        self._attr_unique_id = f"{uuid}_{key}"
+        # The player keeps the unique id of the built-in Kodi integration's player, so an
+        # existing entry, its entity id and its automations carry over unchanged.
+        self._attr_unique_id = uuid if key == "player" else f"{uuid}_{key}"
         details = coordinator.details
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, uuid)},
             manufacturer="Kodi",
             model=details.get("model"),
             sw_version=details.get("sw_version"),
-            name=entry.title,
+            name=entry.data.get("name") or entry.title,
         )
 
     # --- shortcuts ---------------------------------------------------------------------

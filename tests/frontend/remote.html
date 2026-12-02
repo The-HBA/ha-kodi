@@ -12,7 +12,7 @@
     <script type="module">
       import { createFakeHass } from "./fake-hass.js";
       import * as fixtures from "./kodi-fixtures.js";
-      import "/custom_components/kodi_remote/www/kodi-remote-card.js";
+      import "/custom_components/kodi/www/kodi-remote-card.js";
 
       const ENTITY = "media_player.living_room_kodi";
       const SHORTCUTS = [
@@ -28,10 +28,10 @@
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [entity]: { state: "playing", attributes: { friendly_name: config.friendlyName || "Living room Kodi" } } },
-          entities: { [entity]: { device_id: device, platform: "kodi_remote" } },
+          entities: { [entity]: { device_id: device, platform: "kodi" } },
           handlers: {
-            "kodi_remote/control": () => ({}),
-            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
+            "kodi/control": () => ({}),
+            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
             ...handlers,
           },
         });
@@ -44,7 +44,7 @@
         (window.hasses ||= []).push(hass);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi_remote/subscribe", { state });
+        if (state) hass.push("kodi/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

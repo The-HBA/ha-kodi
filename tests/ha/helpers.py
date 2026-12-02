@@ -10,9 +10,7 @@ ADDON = {"file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=
 
 async def subscribe(ws, entry, **extra):
     """Subscribe to one box; returns ``(message id, first state)``."""
-    await ws.send_json_auto_id(
-        {"type": "kodi_remote/subscribe", "entry_id": entry.entry_id, **extra}
-    )
+    await ws.send_json_auto_id({"type": "kodi/subscribe", "entry_id": entry.entry_id, **extra})
     result = await ws.receive_json()
     assert result["success"], result
     message_id = result["id"]
@@ -52,7 +50,7 @@ async def call(ws, entry, type_, **fields):
 
 async def control(ws, entry, action, **fields):
     """Send a `control` command and return the whole answer."""
-    return await call(ws, entry, "kodi_remote/control", action=action, **fields)
+    return await call(ws, entry, "kodi/control", action=action, **fields)
 
 
 LIBRARY_PREFIXES = ("VideoLibrary.", "AudioLibrary.", "Files.", "Addons.", "Playlist.")
@@ -75,7 +73,7 @@ def entity_id(hass, entry, domain, key):
     from homeassistant.helpers import entity_registry as er  # noqa: PLC0415
 
     found = er.async_get(hass).async_get_entity_id(
-        domain, "kodi_remote", f"{entry.unique_id}_{key}"
+        domain, "kodi", entry.unique_id if key == "player" else f"{entry.unique_id}_{key}"
     )
     assert found, f"no {domain} entity {key}"
     return found
@@ -96,7 +94,7 @@ async def enable(hass, entry, domain, *keys):
 
     registry = er.async_get(hass)
     for key in keys:
-        found = registry.async_get_entity_id(domain, "kodi_remote", f"{entry.unique_id}_{key}")
+        found = registry.async_get_entity_id(domain, "kodi", f"{entry.unique_id}_{key}")
         assert found, f"no {domain} entity {key}"
         registry.async_update_entity(found, disabled_by=None)
     await hass.config_entries.async_reload(entry.entry_id)

@@ -1,4 +1,4 @@
-"""Config flow: zeroconf, manual setup, import from the built-in Kodi integration."""
+"""Config flow: zeroconf and manual setup; entries of the built-in Kodi integration load as is."""
 
 from __future__ import annotations
 
@@ -202,23 +202,6 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
             description_placeholders={"host": self._discovered[CONF_HOST]},
         )
-
-    # --- import from the built-in Kodi integration -------------------------------------
-
-    async def async_step_import(self, import_data: dict[str, Any]) -> ConfigFlowResult:
-        """Copy host, port, SSL, login and websocket port of a core Kodi entry."""
-        data = {
-            CONF_HOST: import_data[CONF_HOST],
-            CONF_PORT: import_data.get(CONF_PORT, DEFAULT_PORT),
-            CONF_SSL: import_data.get(CONF_SSL, False),
-            CONF_USERNAME: import_data.get(CONF_USERNAME, ""),
-            CONF_PASSWORD: import_data.get(CONF_PASSWORD, ""),
-            CONF_WS_PORT: import_data.get("ws_port") or DEFAULT_WS_PORT,
-        }
-        try:
-            return await self._create(data)
-        except FlowError as err:
-            return self.async_abort(reason=err.key)
 
     # --- reauthentication and reconfiguration ------------------------------------------
 

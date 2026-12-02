@@ -12,7 +12,7 @@ import asyncio
 import aiohttp
 import pytest
 
-from custom_components.kodi_remote.lib.push import KodiPush
+from custom_components.kodi.lib.push import KodiPush
 
 FILM = {"movieid": 268}
 
@@ -195,7 +195,7 @@ async def test_backoff_grows_then_holds(session, kodi_sim, listener, monkeypatch
             waits.append(delay)
         await real_sleep(0.001)
 
-    monkeypatch.setattr("custom_components.kodi_remote.lib.push.asyncio.sleep", sleep)
+    monkeypatch.setattr("custom_components.kodi.lib.push.asyncio.sleep", sleep)
     push = make(session, kodi_sim, listener, port=1, backoff=(1, 2, 5))
     push.start()
     await listener.until(lambda: len(waits) >= 5)

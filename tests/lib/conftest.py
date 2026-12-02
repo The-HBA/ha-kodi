@@ -5,7 +5,7 @@ from __future__ import annotations
 import aiohttp
 import pytest
 
-from custom_components.kodi_remote.lib.client import KodiClient
+from custom_components.kodi.lib.client import KodiClient
 from tools.kodi_sim.pytest_plugin import kodi_client, kodi_sim  # noqa: F401
 
 

@@ -10,7 +10,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 import pytest
 
-from custom_components.kodi_remote import sensor as sensor_module
+from custom_components.kodi import sensor as sensor_module
 
 from .conftest import setup_kodi
 from .helpers import enable, entity_id, plain_user, settle

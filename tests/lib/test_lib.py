@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from custom_components.kodi_remote.lib import JSONRPC_PATH, image_path
+from custom_components.kodi.lib import JSONRPC_PATH, image_path
 
 
 def test_jsonrpc_path() -> None:

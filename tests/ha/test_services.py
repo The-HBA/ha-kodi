@@ -19,7 +19,7 @@ import voluptuous as vol
 
 from .helpers import ADDON, entity_id, plain_user, settle
 
-DOMAIN = "kodi_remote"
+DOMAIN = "kodi"
 COM = "service.subtitles.opensubtitles-com"
 DOWNLOAD = f"plugin://{COM}/?action=download&id=8370539&language=Arabic"
 NAMES = (
@@ -60,7 +60,7 @@ async def playing(hass, eid, kodi_sim):
 
 
 def test_the_registered_actions_match_the_contract(hass):
-    from custom_components.kodi_remote.services import SERVICES  # noqa: PLC0415
+    from custom_components.kodi.services import SERVICES  # noqa: PLC0415
 
     assert set(SERVICES) == set(NAMES)
 
@@ -163,7 +163,7 @@ async def test_call_method_is_for_administrators_by_every_way_of_naming_the_box(
                 hass, "call_method", target=target, context=context, response=True,
                 method="Application.Quit",
             )  # fmt: skip
-    # `open_admin` does not open it, as for `kodi_remote/raw`.
+    # `open_admin` does not open it, as for `kodi/raw`.
     hass.config_entries.async_update_entry(
         kodi_entry, options={**kodi_entry.options, "open_admin": True}
     )
@@ -388,7 +388,7 @@ async def test_search_returns_the_answer_with_signed_pictures(hass, at, eid, kod
     art = [u for u in movie["art"].values() if u]
     assert art
     coordinator = hass.data[DOMAIN][kodi_entry.entry_id]
-    assert all(u.startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=") for u in art)
+    assert all(u.startswith(f"/api/kodi/image/{kodi_entry.entry_id}?u=") for u in art)
     assert coordinator._issued  # the proxy will serve what was handed out
 
 

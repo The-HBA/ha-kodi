@@ -12,11 +12,11 @@
     <script type="module">
       import { createFakeHass } from "./fake-hass.js";
       import * as fixtures from "./kodi-fixtures.js";
-      import "/custom_components/kodi_remote/www/kodi-remote-card.js";
+      import "/custom_components/kodi/www/kodi-remote-card.js";
 
       const ENTITY = "media_player.living_room_kodi";
       const SHORTCUTS = [
-        { id: "continue", title: "Continue watching", path: "kodi_remote://continue", icon: "mdi:play" },
+        { id: "continue", title: "Continue watching", path: "kodi://continue", icon: "mdi:play" },
         { id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" },
         { id: "tv", title: "TV shows", path: "videodb://tvshows/titles/", icon: "mdi:television" },
         { id: "tests", title: "Calibration & Tests", path: "plugin://plugin.video.jellyfin/?mode=browse&id=9", icon: "mdi:hammer" },
@@ -76,7 +76,7 @@
       const browse = (msg) => {
         const path = msg.path;
         let items = [];
-        if (path === "kodi_remote://addons/video") {
+        if (path === "kodi://addons/video") {
           items = [
             media({ kind: "addon", id: null, title: "Jellyfin", subtitle: "Jellyfin", playable: false, browsable: true, path: "plugin://plugin.video.jellyfin/" }),
             media({ kind: "addon", id: null, title: "YouTube", playable: false, browsable: true, path: "plugin://plugin.video.youtube/" }),
@@ -85,7 +85,7 @@
           items = [1, 2].map((n) => media({ kind: "season", id: 90 + n, title: `Season ${n}`, subtitle: "8 episodes", year: null, playable: true, browsable: true, path: `videodb://tvshows/titles/9/${n}/` }));
         } else if (path === "videodb://tvshows/titles/9/1/") {
           items = [episode, { ...episode, id: 81, title: "The Second", subtitle: "S01E02 · Odyssey 5", episode: 2 }];
-        } else if (path === "kodi_remote://continue") {
+        } else if (path === "kodi://continue") {
           items = [space, odyssey];
         } else if (path === "plugin://plugin.video.jellyfin/?mode=browse&id=9") {
           items = [
@@ -100,25 +100,25 @@
         const text = msg.filter?.text?.toLowerCase();
         if (text) items = items.filter((x) => x.title.toLowerCase().includes(text));
         const start = msg.start || 0;
-        return { path, title: path === "kodi_remote://continue" ? "Continue watching" : path.includes("jellyfin/?mode=browse") ? "Calibration & Tests" : path.includes("9/1/") ? "Season 1" : path.includes("9/") ? "Odyssey 5" : "Folder", parent: null, items: items.slice(start, start + (msg.limit || 100)), start, total: items.length };
+        return { path, title: path === "kodi://continue" ? "Continue watching" : path.includes("jellyfin/?mode=browse") ? "Calibration & Tests" : path.includes("9/1/") ? "Season 1" : path.includes("9/") ? "Odyssey 5" : "Folder", parent: null, items: items.slice(start, start + (msg.limit || 100)), start, total: items.length };
       };
 
       window.mountCard = async ({ state, dark = false, shortcuts = SHORTCUTS, extra = {}, append = false } = {}) => {
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
-          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi" } },
           handlers: {
-            "kodi_remote/control": () => ({}),
-            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
-            "kodi_remote/search": search,
-            "kodi_remote/browse": async (msg) => {
+            "kodi/control": () => ({}),
+            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
+            "kodi/search": search,
+            "kodi/browse": async (msg) => {
               const held = browseHolds[msg.path];
               const answer = browse(msg);
               if (held) await new Promise((release) => held.push(release));
               return answer;
             },
-            "kodi_remote/play": () => ({ playlist: 1, position: 0 }),
+            "kodi/play": () => ({ playlist: 1, position: 0 }),
             ...extra,
           },
         });
@@ -131,7 +131,7 @@
         (window.hasses ||= []).push(hass);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi_remote/subscribe", { state });
+        if (state) hass.push("kodi/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

@@ -22,8 +22,8 @@ from .lib.pictures import MAX_PICTURE_BYTES, Picture
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
-IMAGE_URL: Final = "/api/kodi_remote/image/{entry_id}"
-IMAGE_PATH: Final = "/api/kodi_remote/image/"
+IMAGE_URL: Final = "/api/kodi/image/{entry_id}"
+IMAGE_PATH: Final = "/api/kodi/image/"
 SIGN_FOR: Final = timedelta(hours=24)
 MAX_URL_LENGTH: Final = 4096
 HEADERS: Final = {
@@ -101,7 +101,7 @@ class KodiImageView(HomeAssistantView):
     """The picture proxy; Home Assistant checks the signature (or the login)."""
 
     url = IMAGE_URL
-    name = "api:kodi_remote:image"
+    name = "api:kodi:image"
     requires_auth = True
 
     async def get(self, request: web.Request, entry_id: str) -> web.Response:
