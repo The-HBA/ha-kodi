@@ -2,7 +2,7 @@
 // serve.mjs serves the repository root on 127.0.0.1, so www/ files load as ES modules.
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 8765;
+const PORT = Number(process.env.KODI_TEST_PORT || 8765);
 
 export default defineConfig({
   testDir: ".",

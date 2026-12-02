@@ -290,22 +290,36 @@ test("a folder that fails shows the error, and back still works", async ({ page 
   await expect(card.locator(".kc-search-library .kc-search-empty")).toHaveText("This folder is empty.");
 });
 
-test("add-on search: the row opens the add-on's search on the TV and the keyboard prompt follows", async ({ page }) => {
+test("add-on search lists only add-ons with a search entry and names the others", async ({ page }) => {
   const card = await mount(page);
   const addons = card.locator(".kc-search-addons .kc-search-row");
-  await expect(addons).toHaveCount(2);
+  await expect(addons).toHaveCount(1);
+  await expect(addons).toContainText("YouTube");
   await expect(card.locator(".kc-search-addons .ks-gh b")).toHaveText("Search inside an add-on");
-  await expect(card.locator(".kc-search-addons")).toContainText("Opens its search on the TV; you type here when Kodi asks");
-  await addons.nth(0).click();
+  await expect(card.locator(".kc-search-addon-note")).toHaveText("Jellyfin has no search of its own: search it in the library above.");
+  // Each add-on's root is browsed once.
+  const roots = (await calls(page, "browse")).filter((c) => c.path.endsWith("youtube/") || c.path.endsWith("jellyfin/"));
+  expect(roots.map((c) => c.path).sort()).toEqual(["plugin://plugin.video.jellyfin/", "plugin://plugin.video.youtube/"]);
+});
+
+test("add-on search: the row opens the add-on's search entry; Kodi's keyboard cancels the wait", async ({ page }) => {
+  const card = await mount(page);
+  await card.locator(".kc-search-addons .kc-search-row").click();
   const control = (await calls(page, "control")).at(-1);
-  expect(control).toMatchObject({ action: "activate_window", value: { window: "videos", parameters: ["plugin://plugin.video.jellyfin/?action=search"] }, device_id: "dev1" });
-  await expect(card.locator(".kc-keyboard")).toHaveCount(0);
+  expect(control).toMatchObject({ action: "activate_window", value: { window: "videos", parameters: ["plugin://plugin.video.youtube/?action=search"] }, device_id: "dev1" });
   await page.evaluate((kb) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
   await expect(card.locator(".kc-keyboard")).toBeVisible();
-  await expect(card.locator(".kc-search-input")).toBeVisible();
   await card.locator(".kc-keyboard-input").fill("arcane");
   await card.locator("[data-kb=send]").click();
   expect((await calls(page, "control")).at(-1)).toMatchObject({ action: "send_text", value: { text: "arcane", done: true } });
+  await page.waitForTimeout(5400);
+  await expect(card).not.toContainText("did not ask for text");
+});
+
+test("add-on search: no keyboard within 5 s gives the toast", async ({ page }) => {
+  const card = await mount(page);
+  await card.locator(".kc-search-addons .kc-search-row").click();
+  await expect(card).toContainText("YouTube did not ask for text", { timeout: 8000 });
 });
 
 test("recent searches: kept in this browser, tap to search again, Clear forgets them", async ({ page }) => {

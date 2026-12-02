@@ -11,12 +11,23 @@ import { bindNow, renderNow, tickNow } from "./card/now.js";
 import { bindRemote, paintVolume, renderVolume } from "./card/remote.js";
 import { closeSearch, handleStreams, renderAudioGroup, renderSubsGroup, renderTracks } from "./card/streams.js";
 import { SearchTab, SEARCH_CSS, refOf } from "./card/search.js";
-import { bindKeyboard, keyboardKey, renderKeyboard } from "./card/keyboard.js";
+import { KEYBOARD_CSS, KeyboardSheet } from "./card/keyboard.js";
 import { CSS, normalizeConfig, renderDock, renderIdle, renderKeys3, renderKeysList, renderPad, renderPins, renderStrip } from "./card/faces.js";
 
 const WIDE = 600;
 const TAB_LABELS = { now: "Now", remote: "Remote", library: "Library", search: "Search" };
 const LEFT = ["library", "search", "tracks"];
+
+const MAX_PINS = 30;
+
+// A new shortcut for a folder: an id of 1 to 64 characters [a-z0-9_-] that no other shortcut uses.
+function newShortcut(list, { path, title }) {
+  if (list.length >= MAX_PINS) throw { code: "invalid_format", message: `${MAX_PINS} pinned folders is the most` };
+  const base = String(title || "folder").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "folder";
+  let id = base;
+  for (let n = 2; list.some((x) => x.id === id); n++) id = `${base}-${n}`;
+  return { id, title: String(title || "Folder").slice(0, 80), path, icon: "mdi:folder" };
+}
 
 const hasItem = (state) => !!state?.available && !!state.player?.item && !["idle", "off"].includes(state.player.state);
 
@@ -102,10 +113,16 @@ class KodiCard extends HTMLElement {
         get root() { return card._el; },
         get shortcuts() { return card._shortcuts; },
         get library() { return card._homeShortcuts; },
+        pins: {
+          has: (path) => card._homeShortcuts.some((x) => x.path === path),
+          add: (folder) => card._editShortcuts((list) => (list.some((x) => x.path === folder.path) ? list : [...list, newShortcut(list, folder)])),
+          remove: (path) => card._editShortcuts((list) => list.filter((x) => x.path !== path)),
+        },
         get elapsed() { return card._feed?.elapsed ?? 0; },
         get tz() { return card._hass?.config?.time_zone; },
         toast: (err) => card._toast(err),
         send: (action, value) => card._send(action, value),
+        request: (action, value) => (card._target && card._hass ? control(card._hass, card._target, action, value) : Promise.reject(new Error("Kodi is not reachable"))),
         tab: (name) => card._go(name),
       };
     }
@@ -185,6 +202,32 @@ class KodiCard extends HTMLElement {
     this._render();
   }
 
+  // Pin and Unpin: read the layout, change its shortcuts, save with the revision it was read at; a conflict (someone saved in
+  // between) reads again and retries once. Pins belong to the box (C1), so every card and the dashboard show the same ones.
+  async _editShortcuts(change) {
+    const key = this._feedKey;
+    const hass = this._hass;
+    const target = this._target;
+    if (!hass || !target) return;
+    for (let attempt = 0; ; attempt++) {
+      const got = await call(hass, target, "home/get");
+      const layout = got?.layout || { version: 1, rows: [], shortcuts: [], pinned: [] };
+      const shortcuts = change(Array.isArray(layout.shortcuts) ? layout.shortcuts : []);
+      try {
+        const saved = await call(hass, target, "home/set", { layout: { ...layout, shortcuts }, revision: got?.revision ?? 0 });
+        if (key !== this._feedKey) return;
+        const list = Array.isArray(saved?.layout?.shortcuts) ? saved.layout.shortcuts : shortcuts;
+        this._homeShortcuts = list.filter((x) => x && typeof x.path === "string");
+        this._shortcuts = this._homeShortcuts.filter((x) => !x.path.startsWith("kodi://"));
+        this._render();
+        return;
+      } catch (err) {
+        if (err?.code === "conflict" && attempt === 0) continue;
+        throw err;
+      }
+    }
+  }
+
   // Continue watching and Next episodes, read when the box is idle (again after each stop).
   async _loadIdle() {
     const key = this._feedKey;
@@ -239,9 +282,10 @@ class KodiCard extends HTMLElement {
       </div><div class="kk-dock" hidden></div></div>`;
     this._el = root.firstElementChild;
     const q = (sel) => this._el.querySelector(sel);
+    this._sheet = new KeyboardSheet(this._el, this._el.querySelector(".kk-kb"), () => (this._state?.available ? this._view : null), () => (this._typing = false));
     this._p = { now: q(".kk-p-now"), tracks: q(".kk-p-tracks"), library: q(".kk-p-library"), search: q(".kk-p-search"), remote: q(".kk-p-remote") };
     this._slot = Object.fromEntries(["strip", "pins", "pad", "keys", "vol"].map((n) => [n, q(`.kk-s-${n}`)]));
-    await adoptStyles(root, `${SEARCH_CSS}${CSS}`);
+    await adoptStyles(root, `${SEARCH_CSS}${CSS}${KEYBOARD_CSS}`);
     this._tabs = {
       library: new SearchTab(this._p.library, this._view, "library"),
       search: new SearchTab(this._p.search, this._view, "search"),
@@ -251,7 +295,6 @@ class KodiCard extends HTMLElement {
     // Transport and bars act inside the Now pane only, so a result's "Play next" in Search never skips on the TV.
     bindNow(this._p.now, () => (this._state ? this._view : null), () => this._render());
     this._stopRepeat = bindRemote(this._el, () => (this._state?.available ? this._view : null));
-    bindKeyboard(this._el, () => (this._state?.keyboard ? this._view : null));
     this._observe();
     this._render();
   }
@@ -287,8 +330,6 @@ class KodiCard extends HTMLElement {
   _click(event) {
     const tab = event.target.closest("[data-tab]");
     if (tab) return this._go(tab.dataset.tab);
-    const kb = event.target.closest("[data-kb]");
-    if (kb && this._typing && !this._state?.keyboard) return this._localKeyboard(kb.dataset.kb);
     const play = event.target.closest("[data-play]");
     if (play) return this._playTile(play.dataset.play);
     const b = event.target.closest("[data-btn]");
@@ -317,20 +358,7 @@ class KodiCard extends HTMLElement {
     if (id === "queue") return this._send("activate_window", { window: "videoplaylist" });
   }
 
-  // The Keyboard button's text box (Kodi did not ask): Send puts the text into the field selected on the TV.
-  async _localKeyboard(what) {
-    const input = this._el.querySelector(".kk-kb input");
-    const text = input?.value ?? "";
-    if (what === "send" && text) await this._send("send_text", { text, done: true });
-    this._typing = false;
-    this._render();
-  }
-
   _tabKey(event) {
-    if (event.key === "Enter" && this._typing && event.target.closest?.(".kk-kb input") && !event.isComposing && event.keyCode !== 229) {
-      event.preventDefault();
-      return this._localKeyboard("send");
-    }
     const button = event.target.closest?.(".kk-tabs [role=tab]");
     if (!button || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     const ids = this._tabsNow();
@@ -470,7 +498,10 @@ class KodiCard extends HTMLElement {
     card.querySelector(".kk-body").hidden = !show;
     const dock = card.querySelector(".kk-dock");
     dock.hidden = !show || tabsNarrow;
-    if (!show) return;
+    if (!show) {
+      this._sheet?.sync({});
+      return;
+    }
     if (this._isOff()) this._stopRepeat?.();
 
     this._renderKeyboard(focusKeyboard);
@@ -529,16 +560,12 @@ class KodiCard extends HTMLElement {
     this._slot.vol.classList.add("kk-vol");
   }
 
-  // Kodi's own prompt, and the Keyboard button's: the prompt group above the panes (the sheet comes in P3.S7).
+  // Kodi's own prompt and the Keyboard button's: the keyboard sheet; in the narrow Tabs layout the prompt group above the panes.
   _renderKeyboard(focus) {
-    const s = this._state;
-    const asking = !this._isOff() && s.keyboard;
-    const local = !asking && this._typing && !this._isOff();
+    const asked = !this._isOff() && this._state?.keyboard ? this._state.keyboard : null;
+    const local = !asked && this._typing && !this._isOff();
     if (!local) this._typing = false;
-    const kb = asking ? s.keyboard : local ? { title: "Goes to the text field selected on the TV", type: "keyboard", value: "" } : null;
-    const slot = this._el.querySelector(".kk-kb");
-    this._fill(slot, kb ? renderKeyboard(kb) : "", kb ? `${keyboardKey(kb)}|${local}` : "");
-    if (focus && local) slot.querySelector("input")?.focus();
+    this._sheet.sync({ asked, local, focus, group: this._config.layout === "tabs" && !this._wide });
   }
 
   _tick() {

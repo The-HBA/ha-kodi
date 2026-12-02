@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kodi card editor test page</title>
+    <link rel="stylesheet" href="ha-theme-standin.css" />
+    <style>body { margin: 0; padding: 8px; background: var(--primary-background-color); color: var(--primary-text-color); font-family: Roboto, "Noto Sans", sans-serif; }</style>
+  </head>
+  <body class="t-light">
+    <div id="root"></div>
+    <script type="module">
+      import { createFakeHass } from "./fake-hass.js";
+      import "/custom_components/kodi/www/kodi-card-editor.js";
+
+      const ENTITY = "media_player.living_room_kodi";
+      const SHORTCUTS = [
+        { id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" },
+        { id: "tv", title: "TV shows", path: "videodb://tvshows/titles/", icon: "mdi:television" },
+        { id: "music", title: "Music", path: "musicdb://albums/", icon: "mdi:music" },
+      ];
+      // Mount the editor on a fake hass. `handlers` override the websocket fakes; `config` is the card YAML so far.
+      window.mountEditor = async ({ config = { type: "custom:kodi-card", entity: ENTITY }, dark = false, handlers = {}, failSet = false } = {}) => {
+        document.body.className = dark ? "t-dark" : "t-light";
+        const state = { layout: { version: 1, rows: [], shortcuts: SHORTCUTS.map((s) => ({ ...s })), pinned: [] }, revision: 3 };
+        window.homeState = state;
+        const hass = createFakeHass({
+          states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi" } },
+          handlers: {
+            "kodi/home/get": () => JSON.parse(JSON.stringify(state)),
+            "kodi/home/set": (m) => {
+              if (failSet) throw { code: "conflict", message: "conflict" };
+              if (m.revision !== state.revision) throw { code: "conflict", message: "the layout was saved by someone else; reload it" };
+              state.revision += 1;
+              state.layout = JSON.parse(JSON.stringify(m.layout));
+              return JSON.parse(JSON.stringify(state));
+            },
+            "kodi/browse": (m) => {
+              const dir = (title, path) => ({ kind: "folder", title, path, browsable: true, playable: false });
+              if (m.path == null) return { path: null, title: "Kodi", parent: null, start: 0, total: 2, items: [dir("Videos", "library://video/"), dir("Add-ons", "addons://")] };
+              if (m.path === "library://video/") return { path: m.path, title: "Videos", parent: null, start: 0, total: 2, items: [dir("Movies", "videodb://movies/titles/"), dir("Calibration & Tests", "plugin://plugin.video.jellyfin/?id=9")] };
+              return { path: m.path, title: m.path, parent: "library://video/", start: 0, total: 0, items: [] };
+            },
+            ...handlers,
+          },
+        });
+        const ed = document.createElement("kodi-card-editor");
+        window.configs = [];
+        ed.addEventListener("config-changed", (e) => window.configs.push(e.detail.config));
+        ed.setConfig(config);
+        ed.hass = hass;
+        document.getElementById("root").replaceChildren(ed);
+        window.hass = hass;
+        window.editor = ed;
+        return true;
+      };
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>
