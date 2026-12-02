@@ -17,7 +17,7 @@ from .const import DOMAIN
 from .lib import image_path
 from .lib.client import KodiPayloadTooLarge
 from .lib.exceptions import KodiAuthError, KodiError, KodiTimeoutError
-from .lib.pictures import MAX_PICTURE_BYTES, Picture
+from .lib.pictures import MAX_PICTURE_BYTES, Picture, sniff_image_type
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -94,6 +94,8 @@ async def _load(coordinator: Any, kodi_url: str) -> Picture | HTTPStatus:  # noq
         return HTTPStatus.NOT_FOUND
     body, content_type = fetched
     media_type = content_type.split(";")[0].strip().lower()
+    if media_type in ("", "application/octet-stream"):
+        media_type = sniff_image_type(body) or media_type  # Kodi names no type at all
     if not media_type.startswith("image/"):
         return HTTPStatus.UNSUPPORTED_MEDIA_TYPE
     picture = Picture(body, media_type)

@@ -133,7 +133,7 @@ async def test_images_need_the_login_and_are_recorded(
     assert kodi_sim.image_requests == []
     async with kodi_client.session.get(url, headers=kodi_sim.auth_header) as response:
         assert response.status == 200
-        assert response.content_type == "image/png"
+        assert response.content_type == "application/octet-stream"
         body = await response.read()
     assert body.startswith(b"\x89PNG\r\n\x1a\n")
     assert kodi_sim.image_requests == [

@@ -158,6 +158,10 @@ class StubClient:
     [
         ((b"<html>", "text/html"), 415),
         ((b"x", ""), 415),
+        ((b"\x89PNG\r\n\x1a\n" + b"0" * 8, ""), 200),  # Kodi sends no Content-Type at all
+        ((b"\xff\xd8\xff\xfe" + b"0" * 8, "application/octet-stream"), 200),
+        ((b"<svg onload=alert(1)>", ""), 415),
+        ((b"\x89PNG\r\n\x1a\n", "text/html"), 415),
         ((b"x", "application/octet-stream"), 415),
         ((b"x", "image/jpeg; charset=binary"), 200),
         (None, 404),
@@ -173,7 +177,7 @@ async def test_what_kodi_sends_is_checked(hass, hass_client, kodi_entry, outcome
     response = await client.get(url_for(kodi_entry, POSTER))
     assert response.status == status
     if status == 200:
-        assert response.content_type == "image/jpeg"
+        assert response.content_type in ("image/jpeg", "image/png")
     else:
         assert len(hass.data["kodi"][kodi_entry.entry_id].pictures) == 0
 
@@ -189,7 +193,7 @@ async def test_the_client_stops_reading_past_the_limit(kodi_sim, socket_enabled)
         )
         body, content_type = await client.get_bytes(image_path(POSTER), max_bytes=10_000)
         assert body.startswith(b"\x89PNG")
-        assert content_type == "image/png"
+        assert content_type == "application/octet-stream"
         with pytest.raises(KodiPayloadTooLarge):
             await client.get_bytes(image_path(POSTER), max_bytes=10)
 

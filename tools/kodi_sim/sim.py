@@ -301,7 +301,8 @@ class KodiSim(InfoMixin):
             return self._unauthorized()
         # aiohttp has taken off the one level of URL encoding Kodi takes off too.
         self.image_requests.append(request.match_info["tail"])
-        return web.Response(body=PLACEHOLDER_IMAGE, content_type="image/png")
+        # The real Kodi names no content type for pictures (aiohttp then says octet-stream).
+        return web.Response(body=PLACEHOLDER_IMAGE)
 
     async def _ws(self, request: web.Request) -> web.WebSocketResponse:
         socket = web.WebSocketResponse()
