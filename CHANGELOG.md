@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3-beta (2026-12-02)
+
+The Kodi card (`kodi-card`): one card for the remote, the media view, search and the library, tied to one box through its entity. The earlier media card and remote card stay for now.
+
+- Layouts for a phone (tabs), a tablet and a wide screen, with an editor for Show chips, layout, buttons (order and visibility), More buttons and tabs.
+- Keyboard sheet: type or paste text for Kodi (for example a long SMB address) and send it live or with Send; Cancel closes Kodi's keyboard only when Kodi asked for it.
+- Pin and Unpin a library folder from the card, and browse to a folder to pin it in the editor. Pins are stored on the Kodi box's entry in Home Assistant, not in the card's YAML.
+- Add-on search lists only the add-ons whose root folder has a search entry and opens that entry's keyboard; an add-on that never asks for text gives a toast after 5 seconds.
+
 ## 0.1.2-beta (2026-12-02)
 
 - Optional Wake-on-LAN: set the box's MAC address (and, across networks, a broadcast address) in the integration's options, and turning the player or the remote on sends a magic packet together with the usual `kodi.turn_on` trigger. Works only while the integration is loaded; a box that was off when Home Assistant started has no entity yet, so use Home Assistant's own `wake_on_lan.send_magic_packet` for that case.
