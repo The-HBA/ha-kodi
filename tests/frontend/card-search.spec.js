@@ -21,7 +21,7 @@ async function mount(page, { kind = "playing", dark = false, keyboard = null, ta
   return card;
 }
 
-const calls = (page, type) => page.evaluate((t) => window.hass.calls.filter((c) => c.type === `kodi/${t}`), type);
+const calls = (page, type) => page.evaluate((t) => window.hass.calls.filter((c) => c.type === `kodi_remote/${t}`), type);
 const searches = (page) => calls(page, "search");
 const rowTitles = (card, scope = ".kc-search-search") => card.locator(`${scope} [data-row] .tx b`).allTextContents();
 const type = (card, text) => card.locator(".kc-search-input").pressSequentially(text, { delay: 15 });
@@ -38,7 +38,7 @@ test("typing waits for a 300 ms pause, then sends one search with all kinds", as
   await type(card, "odyssey");
   await expect(card.locator(".kc-search-results")).toBeVisible();
   const sent = await searches(page);
-  expect(sent).toEqual([{ type: "kodi/search", device_id: "dev1", query: "odyssey", limit: 20 }]);
+  expect(sent).toEqual([{ type: "kodi_remote/search", device_id: "dev1", query: "odyssey", limit: 20 }]);
   expect(await rowTitles(card)).toEqual(["The Odyssey", "2001: A Space Odyssey", "Odyssey 5", "Pilot"]);
   await expect(card.locator(".kc-search-results .ks-gh span")).toHaveText("4 results");
 });
@@ -114,7 +114,7 @@ test("the Playing badge follows the player", async ({ page }) => {
   await type(card, "odyssey");
   const first = card.locator(".kc-search-results [data-row]").first();
   await expect(first.locator(".ks-badge")).toHaveText("Playing");
-  await page.evaluate(() => window.hass.push("kodi/subscribe", { state: window.fixtures.kodiState("idle") }));
+  await page.evaluate(() => window.hass.push("kodi_remote/subscribe", { state: window.fixtures.kodiState("idle") }));
   await expect(first.locator("[data-act=play]")).toHaveText("Play");
 });
 
@@ -307,7 +307,7 @@ test("add-on search: the row opens the add-on's search entry; Kodi's keyboard ca
   await card.locator(".kc-search-addons .kc-search-row").click();
   const control = (await calls(page, "control")).at(-1);
   expect(control).toMatchObject({ action: "activate_window", value: { window: "videos", parameters: ["plugin://plugin.video.youtube/?action=search"] }, device_id: "dev1" });
-  await page.evaluate((kb) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
+  await page.evaluate((kb) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
   await expect(card.locator(".kc-keyboard")).toBeVisible();
   await card.locator(".kc-keyboard-input").fill("arcane");
   await card.locator("[data-kb=send]").click();
@@ -394,7 +394,7 @@ test("with the keyboard prompt open the card keeps its height and the list still
       return { height: Math.round(c.height), bottom: c.bottom, list: sc.clientHeight, canScroll: sc.scrollHeight > sc.clientHeight, kbInside: kb ? kb.top >= c.top && kb.bottom <= c.bottom : null, page: document.documentElement.scrollHeight };
     });
   const closed = await measure();
-  await page.evaluate((kb) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
+  await page.evaluate((kb) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState("playing"), keyboard: kb } }), KEYBOARD);
   await expect(card.locator(".kc-keyboard")).toBeVisible();
   const open = await measure();
   expect(open.height).toBe(closed.height);
@@ -498,7 +498,7 @@ test("two cards on one page keep separate searches, folders and calls", async ({
   await expect(one.locator(".kc-search-results [data-row]")).toHaveCount(4);
   await expect(two.locator(".kc-search-results [data-row] .tx b")).toHaveText("Fast result");
   await expect(two.locator(".kc-search-results [data-row] .ks-badge")).toHaveCount(0);
-  const queries = await page.evaluate(() => window.hasses.map((h) => h.calls.filter((c) => c.type === "kodi/search").map((c) => c.query)));
+  const queries = await page.evaluate(() => window.hasses.map((h) => h.calls.filter((c) => c.type === "kodi_remote/search").map((c) => c.query)));
   expect(queries).toEqual([["odyssey"], ["fast"]]);
   await two.locator("[data-tab=library]").click();
   await two.getByRole("button", { name: /Calibration/ }).click();
@@ -567,7 +567,7 @@ test("a folder answer that arrives after the box changed is ignored", async ({ p
   });
   await page.evaluate((p) => window.releaseBrowse(p), PATH);
   await page.evaluate(() => new Promise((r) => setTimeout(r, 100)));
-  await page.evaluate(() => window.hass.push("kodi/subscribe", { state: window.fixtures.kodiState("playing") }));
+  await page.evaluate(() => window.hass.push("kodi_remote/subscribe", { state: window.fixtures.kodiState("playing") }));
   await expect(lib.locator(".kc-search-fixed")).toBeVisible();
   await expect(lib.locator("[data-row]")).toHaveCount(0);
   await expect(lib.locator(".kc-search-ftop")).toBeHidden();

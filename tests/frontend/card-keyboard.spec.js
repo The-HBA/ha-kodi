@@ -22,9 +22,9 @@ async function mount(page, { config = {}, keyboard = null, width = 0, dark = fal
   return page.locator("kodi-card");
 }
 
-const push = (page, extra) => page.evaluate((e) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState("idle"), ...e } }), extra);
+const push = (page, extra) => page.evaluate((e) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState("idle"), ...e } }), extra);
 const controls = (page) =>
-  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/control").map(({ action, value }) => ({ action, value })));
+  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/control").map(({ action, value }) => ({ action, value })));
 const sends = async (page) => (await controls(page)).filter((c) => c.action === "send_text");
 
 test.beforeEach(() => {
@@ -171,18 +171,18 @@ const PIN_SETUP = `() => {
   window.store = { revision: 1, shortcuts: [{ id: "movies", title: "Movies", path: "videodb://movies/titles/", icon: "mdi:movie" }, { id: "yt", title: "YouTube", path: "plugin://plugin.video.youtube/", icon: "mdi:youtube" }] };
   window.conflicts = 0;
   return {
-    "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: window.store.shortcuts, pinned: [] }, revision: window.store.revision }),
-    "kodi/home/set": (m) => {
+    "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: window.store.shortcuts, pinned: [] }, revision: window.store.revision }),
+    "kodi_remote/home/set": (m) => {
       if (window.conflicts > 0) { window.conflicts--; window.store.revision++; throw { code: "conflict", message: "Layout changed" }; }
       if (m.revision !== window.store.revision) throw { code: "conflict", message: "Layout changed" };
       window.store = { revision: m.revision + 1, shortcuts: m.layout.shortcuts };
       return { layout: m.layout, revision: window.store.revision };
     },
-    "kodi/browse": (m) => ({ path: m.path, title: m.path.includes("tvshows") ? "TV shows" : "Calibration", parent: null, start: 0, total: 0, items: [] }),
+    "kodi_remote/browse": (m) => ({ path: m.path, title: m.path.includes("tvshows") ? "TV shows" : "Calibration", parent: null, start: 0, total: 0, items: [] }),
   };
 }`;
 
-const sets = (page) => page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/home/set"));
+const sets = (page) => page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/home/set"));
 
 async function openFolder(c, name) {
   await c.locator(".kk-head [data-btn=library]").click();
@@ -233,7 +233,7 @@ test("Kodi's own virtual folders cannot be pinned", async ({ page }) => {
 });
 
 test("a failed Send keeps the sheet and the text, and raises the toast", async ({ page }) => {
-  const c = await mount(page, { keyboard: KEYBOARD, setup: `() => ({ "kodi/control": (m) => { if (m.action === "send_text" && m.value.done) throw { code: "kodi_error", message: "Kodi refused the text" }; return {}; } })` });
+  const c = await mount(page, { keyboard: KEYBOARD, setup: `() => ({ "kodi_remote/control": (m) => { if (m.action === "send_text" && m.value.done) throw { code: "kodi_error", message: "Kodi refused the text" }; return {}; } })` });
   const sheet = c.locator("dialog.kc-ksheet");
   await sheet.locator(".kc-ks-input").fill("dune");
   await sheet.locator("[data-ks=send]").click();

@@ -1,6 +1,6 @@
 // <kodi-card-editor>: the settings of the Kodi card (DESIGN.md, "Kodi card", Settings): the player, a name, Show,
 // the layout and what it does, the buttons, the tabs and the pinned folders of the box.
-// Only values that differ from the defaults are written to the YAML. Pins belong to the box (kodi/home/set), never to the YAML.
+// Only values that differ from the defaults are written to the YAML. Pins belong to the box (kodi_remote/home/set), never to the YAML.
 import { esc } from "./shared/format.js";
 import { ic } from "./shared/icons.js";
 import { adoptStyles } from "./shared/styles.js";
@@ -411,7 +411,7 @@ class KodiCardEditor extends HTMLElement {
     this.shadowRoot.querySelector(`[data-fk="h-${kind}-${CSS_escape(g.id)}"]`)?.focus();
   }
 
-  // ---------- pinned folders (kodi/home/get and kodi/home/set; the layout has a revision) ----------
+  // ---------- pinned folders (kodi_remote/home/get and kodi_remote/home/set; the layout has a revision) ----------
 
   _shown() {
     return (this._pins.layout?.shortcuts || []).filter((s) => s && typeof s.path === "string" && !s.path.startsWith("kodi://"));

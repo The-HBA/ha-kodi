@@ -163,7 +163,7 @@ async def test_call_method_is_for_administrators_by_every_way_of_naming_the_box(
                 hass, "call_method", target=target, context=context, response=True,
                 method="Application.Quit",
             )  # fmt: skip
-    # `open_admin` does not open it, as for `kodi/raw`.
+    # `open_admin` does not open it, as for `kodi_remote/raw`.
     hass.config_entries.async_update_entry(
         kodi_entry, options={**kodi_entry.options, "open_admin": True}
     )
@@ -408,7 +408,7 @@ async def test_search_returns_the_answer_with_signed_pictures(hass, at, eid, kod
     art = [u for u in movie["art"].values() if u]
     assert art
     coordinator = hass.data[DOMAIN][kodi_entry.entry_id]
-    assert all(u.startswith(f"/api/kodi/image/{kodi_entry.entry_id}?u=") for u in art)
+    assert all(u.startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=") for u in art)
     assert coordinator._issued  # the proxy will serve what was handed out
 
 

@@ -38,7 +38,7 @@ async def async_setup_entry(
 
 
 class KodiButton(KodiEntity, ButtonEntity):
-    """One system action of the fixed list (the same list `kodi/system` uses)."""
+    """One system action of the fixed list (the same list `kodi_remote/system` uses)."""
 
     _attr_entity_category = EntityCategory.CONFIG
 

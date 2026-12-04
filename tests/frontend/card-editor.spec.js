@@ -155,11 +155,11 @@ test("a config set by the card (setConfig round trip) keeps hidden rows", async 
   await expect(ed(page).locator("[data-list=buttons] > li[data-id=home]")).toHaveClass(/is-off/);
 });
 
-test("pins: unpin and reorder save with kodi/home/set and the revision; the YAML is untouched", async ({ page }) => {
+test("pins: unpin and reorder save with kodi_remote/home/set and the revision; the YAML is untouched", async ({ page }) => {
   await mount(page);
   await ed(page).locator("[data-unpin=tv]").click();
   await expect(ed(page).locator("[data-list=pins] > li")).toHaveCount(2);
-  let sets = await calls(page, "kodi/home/set");
+  let sets = await calls(page, "kodi_remote/home/set");
   expect(sets).toHaveLength(1);
   expect(sets[0].revision).toBe(3);
   expect(sets[0].layout.shortcuts.map((s) => s.id)).toEqual(["movies", "music"]);
@@ -169,8 +169,8 @@ test("pins: unpin and reorder save with kodi/home/set and the revision; the YAML
   await page.keyboard.press("Space");
   await page.keyboard.press("ArrowUp");
   await page.keyboard.press("Space");
-  await expect.poll(async () => (await calls(page, "kodi/home/set")).length).toBe(2);
-  sets = await calls(page, "kodi/home/set");
+  await expect.poll(async () => (await calls(page, "kodi_remote/home/set")).length).toBe(2);
+  sets = await calls(page, "kodi_remote/home/set");
   expect(sets[1].revision).toBe(4);
   expect(sets[1].layout.shortcuts.map((s) => s.id)).toEqual(["music", "movies"]);
   expect(await order(page, "pins")).toEqual(["music", "movies"]);
@@ -190,10 +190,10 @@ test("pins: pin a folder by browsing Kodi", async ({ page }) => {
   await ed(page).locator("[data-browse-in]", { hasText: "Calibration" }).click();
   await ed(page).locator("[data-browse-pin]").click();
   await expect(ed(page).locator("[data-list=pins] > li")).toHaveCount(4);
-  const browses = await calls(page, "kodi/browse");
+  const browses = await calls(page, "kodi_remote/browse");
   expect(browses[0].path).toBeNull();
   expect(browses[1].path).toBe("library://video/");
-  const sets = await calls(page, "kodi/home/set");
+  const sets = await calls(page, "kodi_remote/home/set");
   expect(sets).toHaveLength(1);
   const added = sets[0].layout.shortcuts.at(-1);
   expect(added).toMatchObject({ title: expect.any(String), path: "plugin://plugin.video.jellyfin/?id=9", icon: "mdi:folder" });
@@ -214,9 +214,9 @@ test("pins: a revision conflict reloads the layout and retries once", async ({ p
   await ed(page).locator("[data-unpin=tv]").click();
   await expect(ed(page).locator("[data-list=pins] > li")).toHaveCount(3);
   expect(await order(page, "pins")).toEqual(["movies", "music", "other"]);
-  const sets = await calls(page, "kodi/home/set");
+  const sets = await calls(page, "kodi_remote/home/set");
   expect(sets.map((s) => s.revision)).toEqual([3, 7]);
-  expect(await calls(page, "kodi/home/get")).toHaveLength(2);
+  expect(await calls(page, "kodi_remote/home/get")).toHaveLength(2);
   expect(await page.evaluate(() => window.homeState.revision)).toBe(8);
 });
 
@@ -224,7 +224,7 @@ test("pins: a second conflict is shown, not retried forever", async ({ page }) =
   await mount(page, { failSet: true });
   await ed(page).locator("[data-unpin=tv]").click();
   await expect(ed(page).locator("[role=alert]")).toContainText("changed somewhere else");
-  expect(await calls(page, "kodi/home/set")).toHaveLength(2);
+  expect(await calls(page, "kodi_remote/home/set")).toHaveLength(2);
 });
 
 test("every control is reachable with Tab and shows a focus ring", async ({ page }) => {

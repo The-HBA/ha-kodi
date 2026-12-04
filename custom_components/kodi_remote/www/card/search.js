@@ -1,6 +1,6 @@
 // Search and Library tabs of the remote card (prefix kc-search-).
-// Search: one box (300 ms pause) over kodi/search; Library: Continue watching, Next episodes and the pinned folders.
-// Both open folders inside the card with kodi/browse (paged, filtered, back arrow) and play with kodi/play.
+// Search: one box (300 ms pause) over kodi_remote/search; Library: Continue watching, Next episodes and the pinned folders.
+// Both open folders inside the card with kodi_remote/browse (paged, filtered, back arrow) and play with kodi_remote/play.
 // One SearchTab per card and mode: no module state, so two cards never share anything but the browser's recent searches.
 import { ic } from "../shared/icons.js";
 import { esc, sourceName } from "../shared/format.js";
@@ -81,7 +81,7 @@ function writeRecent(list) {
 
 const safeUrl = (u) => (typeof u === "string" && /^(\/|data:image\/|https?:)/i.test(u) ? u : "");
 
-/** The ref `kodi/play` takes for an item (C2 MediaRef rules). */
+/** The ref `kodi_remote/play` takes for an item (C2 MediaRef rules). */
 const REF_KINDS = new Set(["movie", "tvshow", "season", "episode", "musicvideo", "artist", "album", "song", "set"]);
 export function refOf(item) {
   if (item.id != null && REF_KINDS.has(item.kind)) return { kind: item.kind, id: item.id };

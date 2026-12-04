@@ -592,7 +592,7 @@ async def test_a_library_folder_gives_playable_items_with_signed_pictures(
     assert movie["media_content_id"].isdigit()
     assert (movie["can_play"], movie["can_expand"]) == (True, False)
     with_art = next(c for c in children if c["thumbnail"])
-    assert with_art["thumbnail"].startswith("/api/kodi/image/")
+    assert with_art["thumbnail"].startswith("/api/kodi_remote/image/")
     client = await hass_client_no_auth()
     assert (await client.get(with_art["thumbnail"])).status == 200
     # what the browser hands back to play_media is what a movie id is

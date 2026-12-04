@@ -1,5 +1,5 @@
 # ruff: noqa: ASYNC109
-"""`kodi/subtitles/search` and `/load` against the recorded subtitle add-ons."""
+"""`kodi_remote/subtitles/search` and `/load` against the recorded subtitle add-ons."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from custom_components.kodi_remote.lib.library import Library
 from .conftest import setup_kodi
 from .helpers import call
 
-SEARCH = "kodi/subtitles/search"
-LOAD = "kodi/subtitles/load"
+SEARCH = "kodi_remote/subtitles/search"
+LOAD = "kodi_remote/subtitles/load"
 COM = "service.subtitles.opensubtitles-com"
 DOWNLOAD = f"plugin://{COM}/?action=download&id=8370539&language=Arabic"
 LANGUAGES = ["English", "Arabic"]
@@ -24,7 +24,7 @@ async def ws(hass, hass_ws_client, kodi_entry):
 
 @pytest.fixture
 async def playing(ws, kodi_entry, kodi_sim):
-    answer = await call(ws, kodi_entry, "kodi/play", item={"kind": "movie", "id": 268})
+    answer = await call(ws, kodi_entry, "kodi_remote/play", item={"kind": "movie", "id": 268})
     assert answer["success"]
     return kodi_sim.player
 

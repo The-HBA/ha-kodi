@@ -1,4 +1,4 @@
-"""`kodi/backup/list` and `run` against the simulator.
+"""`kodi_remote/backup/list` and `run` against the simulator.
 
 The owner's box has one CoreELEC backup in `/storage/backup/` (recorded as a folder entry
 `archive://...20260918002130.tar/`, without size or date) and no Backup add-on (recorded:
@@ -15,7 +15,7 @@ from tools.kodi_sim.core import invalid_params
 
 from .helpers import call
 
-LIST, RUN = "kodi/backup/list", "kodi/backup/run"
+LIST, RUN = "kodi_remote/backup/list", "kodi_remote/backup/run"
 ADDON = {
     "addonid": "script.xbmcbackup",
     "name": "Backup",

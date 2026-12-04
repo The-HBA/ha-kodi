@@ -22,9 +22,9 @@
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
           entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
           handlers: {
-            "kodi/control": () => ({}),
-            "kodi/subtitles/search": () => fixtures.searchAnswer,
-            "kodi/subtitles/load": () => ({ subtitle: 4, path: "/x.srt" }),
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/subtitles/search": () => fixtures.searchAnswer,
+            "kodi_remote/subtitles/load": () => ({ subtitle: 4, path: "/x.srt" }),
             ...handlers,
           },
         });
@@ -36,7 +36,7 @@
         root.append(card);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi/subscribe", { state });
+        if (state) hass.push("kodi_remote/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

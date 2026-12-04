@@ -19,7 +19,7 @@ async function mount(page, kind, { extra, dark = false, config } = {}) {
 }
 
 const controlCalls = (page) =>
-  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi/control").map(({ action, value, device_id }) => ({ action, value, device_id })));
+  page.evaluate(() => window.hass.calls.filter((c) => c.type === "kodi_remote/control").map(({ action, value, device_id }) => ({ action, value, device_id })));
 
 const noOverflow = (page) =>
   page.evaluate(() => {
@@ -136,7 +136,7 @@ test("audio and subtitle choice are one tap each", async ({ page }) => {
   ]);
   // a new state from Kodi moves the selection
   await page.evaluate(() => {
-    window.hass.push("kodi/subscribe", { state: window.fixtures.kodiState("playing", { current_audio: 1, subtitles_on: false }) });
+    window.hass.push("kodi_remote/subscribe", { state: window.fixtures.kodiState("playing", { current_audio: 1, subtitles_on: false }) });
   });
   await expect(audio.locator("button[aria-pressed=true]")).toContainText("Arabic");
   await expect(subs.locator("button[aria-pressed=true]")).toHaveText("Off");
@@ -172,8 +172,8 @@ test("subtitle search: results from every add-on, pick one, loaded at once", asy
   await expect(sheet.locator(".kc-streams-results .ks-li")).toHaveCount(1);
   await sheet.locator("[data-act=subs-load]").click();
   await expect(sheet).toBeHidden();
-  const calls = await page.evaluate(() => window.hass.calls.filter((x) => x.type.startsWith("kodi/subtitles")));
-  expect(calls.map((x) => x.type)).toEqual(["kodi/subtitles/search", "kodi/subtitles/load"]);
+  const calls = await page.evaluate(() => window.hass.calls.filter((x) => x.type.startsWith("kodi_remote/subtitles")));
+  expect(calls.map((x) => x.type)).toEqual(["kodi_remote/subtitles/search", "kodi_remote/subtitles/load"]);
   expect(calls[1].download).toContain("id=1&language=ar");
   expect(calls[1].device_id).toBe("dev1");
 });
@@ -209,8 +209,8 @@ test("long and Arabic titles at 360 px wide", async ({ page }) => {
 
 test("the card is tied to one box through its entity", async ({ page }) => {
   await mount(page, "playing");
-  const subscribed = await page.evaluate(() => window.hass.calls.find((x) => x.type === "kodi/subscribe"));
-  expect(subscribed).toEqual({ type: "kodi/subscribe", device_id: "dev1" });
+  const subscribed = await page.evaluate(() => window.hass.calls.find((x) => x.type === "kodi_remote/subscribe"));
+  expect(subscribed).toEqual({ type: "kodi_remote/subscribe", device_id: "dev1" });
   await page.goto("/tests/frontend/card.html");
   await page.evaluate(() => window.mountCard({ state: null, config: { entity: "media_player.other" } }));
   await expect(page.locator("kodi-media-card .ks-note.error")).toContainText("is not a Kodi player");

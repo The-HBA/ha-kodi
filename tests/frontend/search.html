@@ -113,16 +113,16 @@
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
           entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
           handlers: {
-            "kodi/control": () => ({}),
-            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
-            "kodi/search": search,
-            "kodi/browse": async (msg) => {
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts, pinned: [] }, revision: 1 }),
+            "kodi_remote/search": search,
+            "kodi_remote/browse": async (msg) => {
               const held = browseHolds[msg.path];
               const answer = browse(msg);
               if (held) await new Promise((release) => held.push(release));
               return answer;
             },
-            "kodi/play": () => ({ playlist: 1, position: 0 }),
+            "kodi_remote/play": () => ({ playlist: 1, position: 0 }),
             ...extra,
           },
         });
@@ -135,7 +135,7 @@
         (window.hasses ||= []).push(hass);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi/subscribe", { state });
+        if (state) hass.push("kodi_remote/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

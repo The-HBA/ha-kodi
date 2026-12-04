@@ -17,10 +17,10 @@ async function mount(page, kind = "playing", { dark = false, config = {}, width 
 }
 
 const push = (page, kind, extra = {}) =>
-  page.evaluate(([k, e]) => window.hass.push("kodi/subscribe", { state: { ...window.fixtures.kodiState(k), ...e } }), [kind, extra]);
+  page.evaluate(([k, e]) => window.hass.push("kodi_remote/subscribe", { state: { ...window.fixtures.kodiState(k), ...e } }), [kind, extra]);
 
 const calls = (page, type) => page.evaluate((t) => window.hass.calls.filter((c) => c.type === t), type);
-const controls = (page) => calls(page, "kodi/control").then((l) => l.map(({ action, value }) => ({ action, value })));
+const controls = (page) => calls(page, "kodi_remote/control").then((l) => l.map(({ action, value }) => ({ action, value })));
 
 // The card is the fixed height, nothing leaves the page, and no control sticks out of the card or its scroll pane.
 const fits = (page, height) =>
@@ -149,8 +149,8 @@ test("the Pin tile opens Library; Resume plays with resume from the strip and th
   await mount(page, "idle");
   const c = page.locator("kodi-card");
   await c.locator(".kk-resume").click();
-  await expect.poll(() => calls(page, "kodi/play")).toHaveLength(1);
-  expect((await calls(page, "kodi/play"))[0]).toMatchObject({ item: { kind: "movie", id: 11 }, mode: "now", resume: true });
+  await expect.poll(() => calls(page, "kodi_remote/play")).toHaveLength(1);
+  expect((await calls(page, "kodi_remote/play"))[0]).toMatchObject({ item: { kind: "movie", id: 11 }, mode: "now", resume: true });
   await c.locator(".kk-pin").click();
   await expect(c.locator(".kc-search-library")).toBeVisible();
   await expect(c.locator(".kk-back")).toBeVisible();
@@ -328,7 +328,7 @@ for (const [theme, dark] of [["light", false], ["dark", true]]) {
         dark, size, name: "Chamber's Box with a very long name that keeps going", config: { auto_switch: false },
       });
       await page.evaluate(() => {
-        window.hass.push("kodi/subscribe", {
+        window.hass.push("kodi_remote/subscribe", {
           state: window.fixtures.kodiState("playing", { item: window.fixtures.item({ title: "قصص الأنبياء مع عنوان طويل جدا جدا جدا", subtitle: "x", source: "plugin.video.jellyfin" }) }),
         });
       });
@@ -378,7 +378,7 @@ test("a tile resumes the item by id; setConfig while playing shows the Now view"
   await mount(page, "idle", { config: { layout: "tabs" } });
   const c = page.locator("kodi-card");
   await c.locator(".kk-cont .ks-tile").nth(1).click();
-  expect((await calls(page, "kodi/play"))[0]).toMatchObject({ item: { kind: "movie", id: 12 }, resume: true });
+  expect((await calls(page, "kodi_remote/play"))[0]).toMatchObject({ item: { kind: "movie", id: 12 }, resume: true });
   await push(page, "playing");
   await page.evaluate(() => window.card.setConfig({ type: "custom:kodi-card", entity: "media_player.living_room_kodi" }));
   await expect(c.locator(".kc-now-title")).toBeVisible();

@@ -51,7 +51,7 @@ VALIDATION_CODES: Final = frozenset(
 )
 
 #: `Input.ExecuteAction` names that shut Kodi or the box down; administrators only, because the
-#: same power is behind `kodi/system` (contracts C1).
+#: same power is behind `kodi_remote/system` (contracts C1).
 POWER_ACTIONS: Final = frozenset(
     {
         "quit",

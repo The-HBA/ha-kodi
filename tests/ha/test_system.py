@@ -1,4 +1,4 @@
-"""`kodi/system`: power and library maintenance against the simulator.
+"""`kodi_remote/system`: power and library maintenance against the simulator.
 
 The simulator answers these calls "OK" and records them; it does not reboot or scan. The tests
 check that exactly the one Kodi call of the contract was made. `System.GetProperties` is the
@@ -11,7 +11,7 @@ import pytest
 
 from .helpers import call
 
-SYSTEM = "kodi/system"
+SYSTEM = "kodi_remote/system"
 
 
 @pytest.fixture
