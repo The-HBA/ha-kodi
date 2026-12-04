@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-beta (2026-12-04)
+
+**Breaking: the integration is now `kodi_remote` ("Kodi Remote"), beside Home Assistant's built-in Kodi, and the repository is `The-HBA/kodi-remote`.** It no longer takes over the built-in `kodi` domain or adopts its entries; add the box again as a new entry.
+
+- Renamed: domain and folder `kodi_remote`; actions `kodi_remote.<name>` (same names and fields); event `kodi_remote_call_method_result`; device-trigger events `kodi_remote.turn_on` and `kodi_remote.turn_off`; websocket commands `kodi_remote/<name>`; static files under `/kodi_remote_static/`; picture proxy `/api/kodi_remote/image/<entry_id>`.
+- Kept: card elements (`custom:kodi-card`, `custom:kodi-media-card`, `custom:kodi-remote-card`), the sidebar page `/kodi-remote`, browse ids `kodi://...`.
+- Removed: loading a built-in `kodi` entry. Both integrations answer the same discovery; ignore the built-in one.
+- Docs and HACS: URLs point to `The-HBA/kodi-remote`; the README has a section for 0.1.x users.
+
 ## 0.1.3-beta (2026-12-02)
 
 The Kodi card (`kodi-card`): one card for the remote, the media view, search and the library, tied to one box through its entity. The earlier media card and remote card stay for now.

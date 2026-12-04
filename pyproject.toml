@@ -1,5 +1,5 @@
 [project]
-name = "ha-kodi"
+name = "kodi-remote"
 version = "0.0.1"
 description = "Home Assistant integration, cards and sidebar dashboard for Kodi"
 readme = "README.md"

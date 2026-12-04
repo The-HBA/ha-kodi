@@ -7,15 +7,15 @@
   ],
   "config_flow": true,
   "dependencies": ["http", "websocket_api"],
-  "documentation": "https://github.com/The-HBA/ha-kodi",
+  "documentation": "https://github.com/The-HBA/kodi-remote",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/The-HBA/ha-kodi/issues",
+  "issue_tracker": "https://github.com/The-HBA/kodi-remote/issues",
   "loggers": [
     "custom_components.kodi_remote"
   ],
   "requirements": [],
-  "version": "0.1.3-beta",
+  "version": "0.2.0-beta",
   "zeroconf": [
     {
       "type": "_xbmc-jsonrpc-h._tcp.local."

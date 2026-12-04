@@ -712,7 +712,7 @@ Every entity has `has_entity_name: true` and a `translation_key`; its unique id 
 
 ### Actions (services)
 
-Every action targets `kodi` media player entities (`target: entity_id` or device). Actions with a response return it keyed by entity id, as Home Assistant does for entity actions.
+Every action targets `kodi_remote` media player entities (`target: entity_id` or device). Actions with a response return it keyed by entity id, as Home Assistant does for entity actions.
 
 | Action | Fields | Response |
 |---|---|---|
