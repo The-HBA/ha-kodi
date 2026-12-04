@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the card's editor failed with "this._rows.buttons is null" when Home Assistant handed it `hass` before the config (the YAML editor), so the card could not be added.
+- New card option `when_off`: `dim` (default, the buttons stay, greyed out) or `collapse` (only the header stays while the box is off); in the editor under "When the box is off".
+
 ## 0.1.3-beta (2026-12-02)
 
 The Kodi card (`kodi-card`): one card for the remote, the media view, search and the library, tied to one box through its entity. The earlier media card and remote card stay for now.

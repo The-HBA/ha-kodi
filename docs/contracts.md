@@ -660,6 +660,7 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
   | `show` | `{poster, times, volume, clock}`, each true or false | all true | poster pictures; position and remaining time; volume rows; "ends HH:MM" |
   | `buttons` | list of `back`, `home`, `info`, `menu`, `keyboard`, `subtitles`, `audio`, `player`, `stop`, `queue`, `fullscreen`, `power` (in order, no repeats) | `[keyboard, back, home, info, menu]` | the dock (5 per row; in Tabs, narrow: a 3-per-row key grid in the Remote tab) |
   | `auto_switch` | true or false | true | the Now view shows when playback starts, the remote when it stops |
+  | `when_off` | `dim`, `collapse` | `dim` | While the box is off: the body is greyed out and inert, or only the header stays |
   | `idle_now` | `show`, `hide` | `show` | Tabs, narrow: the Now tab while nothing plays shows Continue watching, or is left out |
   | `tabs` | list of `now`, `remote`, `library`, `search` (order and which) | all four | Tabs layout, narrow |
 

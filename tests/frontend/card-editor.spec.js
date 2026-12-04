@@ -33,6 +33,23 @@ for (const dark of [false, true]) {
   });
 }
 
+test("the editor survives hass arriving before the config", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await mount(page, { hassFirst: true });
+  await expect(ed(page).getByRole("heading", { name: "Show" })).toBeVisible();
+  expect(await order(page, "buttons")).not.toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("when the box is off: dim is the default and collapse is written", async ({ page }) => {
+  await mount(page);
+  await ed(page).locator("[data-off=collapse]").click();
+  expect((await last(page)).when_off).toBe("collapse");
+  await ed(page).locator("[data-off=dim]").click();
+  expect((await last(page)).when_off).toBeUndefined();
+});
+
 test("a fresh editor writes nothing; default values are not written", async ({ page }) => {
   await mount(page);
   expect(await count(page)).toBe(0);

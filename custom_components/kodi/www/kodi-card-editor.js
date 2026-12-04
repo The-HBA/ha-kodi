@@ -48,6 +48,7 @@ const CSS = `
 const LAYOUTS = [["faces", "Two faces"], ["tabs", "Tabs"]];
 const SHOW = [["poster", "Poster"], ["times", "Times and \"ends at\""], ["volume", "Volume"], ["clock", "Clock"]];
 const TAB_LABELS = { now: "Now", remote: "Remote", library: "Library", search: "Search" };
+const OFF = [["dim", "Shows the buttons, greyed out"], ["collapse", "Collapses to the header"]];
 const IDLE = [["show", "Shows what to watch"], ["hide", "Hides the tab"]];
 const MAX_PINS = 30;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -219,6 +220,7 @@ class KodiCardEditor extends HTMLElement {
   }
 
   _render() {
+    if (!this._rows.buttons) this._syncRows(); // `hass` can arrive before `setConfig`
     const focused = this.shadowRoot.activeElement?.dataset?.fk;
     const eff = this._eff;
     const players = this._players();
@@ -251,6 +253,10 @@ class KodiCardEditor extends HTMLElement {
               ).join("")}</div></div>
             ${this._listHtml("tabs", "Tabs", "Drag or use the handle with the arrow keys to change the order. The eye hides a tab.")}`
       }
+      <div class="lab" id="kk-ed-off"><h3>When the box is off</h3>
+        <div class="ks-seg" role="group" aria-labelledby="kk-ed-off">${OFF.map(
+          ([id, label]) => `<button data-fk="o-${id}" data-off="${id}" aria-pressed="${id === eff.when_off}">${label}</button>`,
+        ).join("")}</div></div>
       ${this._listHtml("buttons", "Buttons", "The buttons of the remote, in order. The eye hides one.")}
       ${
         more.length
@@ -279,6 +285,7 @@ class KodiCardEditor extends HTMLElement {
     if (d.show) this._setShow(d.show, t.getAttribute("aria-pressed") !== "true");
     else if (d.layout) this._set("layout", d.layout === "faces" ? undefined : "tabs");
     else if (d.auto !== undefined) this._set("auto_switch", t.getAttribute("aria-checked") === "true" ? false : undefined);
+    else if (d.off) this._set("when_off", d.off === "dim" ? undefined : "collapse");
     else if (d.idle) this._set("idle_now", d.idle === "show" ? undefined : "hide");
     else if (d.eye) {
       const key = t.closest("[data-list]").dataset.list;

@@ -40,6 +40,7 @@ export function normalizeConfig(config = {}) {
     buttons: list(config.buttons, Object.keys(BUTTONS), DEFAULT_BUTTONS),
     auto_switch: config.auto_switch !== false,
     idle_now: config.idle_now === "hide" ? "hide" : "show",
+    when_off: config.when_off === "collapse" ? "collapse" : "dim",
     tabs: list(config.tabs, SCREENS, SCREENS),
   };
 }
@@ -176,6 +177,7 @@ export const CSS = `
 .kk-status:empty { display:none; }
 .kk-card button { touch-action:manipulation; user-select:none; -webkit-user-select:none; }
 .kk-card.is-off .kk-body, .kk-card.is-off .kk-dock { opacity:.35; pointer-events:none; }
+.kk-card.is-off.collapse-off .kk-body, .kk-card.is-off.collapse-off .kk-dock, .kk-card.is-off.collapse-off .kk-status, .kk-card.is-off.collapse-off .kk-tabs { display:none; }
 
 .kk-body { flex:1; min-height:0; display:flex; flex-direction:column; }
 .kk-left, .kk-rem { display:contents; }
