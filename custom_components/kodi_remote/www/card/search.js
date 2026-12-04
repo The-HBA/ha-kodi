@@ -1,6 +1,6 @@
 // Search and Library tabs of the remote card (prefix kc-search-).
-// Search: one box (300 ms pause) over kodi/search; Library: Continue watching, Next episodes and the pinned folders.
-// Both open folders inside the card with kodi/browse (paged, filtered, back arrow) and play with kodi/play.
+// Search: one box (300 ms pause) over kodi_remote/search; Library: Continue watching, Next episodes and the pinned folders.
+// Both open folders inside the card with kodi_remote/browse (paged, filtered, back arrow) and play with kodi_remote/play.
 // One SearchTab per card and mode: no module state, so two cards never share anything but the browser's recent searches.
 import { ic } from "../shared/icons.js";
 import { esc, sourceName } from "../shared/format.js";

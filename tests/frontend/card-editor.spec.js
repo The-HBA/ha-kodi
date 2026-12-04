@@ -155,7 +155,7 @@ test("a config set by the card (setConfig round trip) keeps hidden rows", async 
   await expect(ed(page).locator("[data-list=buttons] > li[data-id=home]")).toHaveClass(/is-off/);
 });
 
-test("pins: unpin and reorder save with kodi/home/set and the revision; the YAML is untouched", async ({ page }) => {
+test("pins: unpin and reorder save with kodi_remote/home/set and the revision; the YAML is untouched", async ({ page }) => {
   await mount(page);
   await ed(page).locator("[data-unpin=tv]").click();
   await expect(ed(page).locator("[data-list=pins] > li")).toHaveCount(2);
