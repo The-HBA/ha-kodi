@@ -261,6 +261,15 @@ test("a card that is resized across 600 px switches between narrow and wide", as
   await expect(c.locator(".kc-now-title")).toBeVisible();
 });
 
+test("off with when_off collapse: only the header stays, power usable", async ({ page }) => {
+  await mount(page, "off", { config: { when_off: "collapse" } });
+  const c = page.locator("kodi-card");
+  await expect(c.locator(".kk-body")).toBeHidden();
+  await expect(c.locator(".kk-dock")).toBeHidden();
+  await expect(c.locator(".kk-status")).toBeHidden();
+  await expect(c.locator(".kk-head [data-btn=power]")).toBeVisible();
+});
+
 test("off: note row, controls dimmed, power usable", async ({ page }) => {
   await mount(page, "off");
   const c = page.locator("kodi-card");

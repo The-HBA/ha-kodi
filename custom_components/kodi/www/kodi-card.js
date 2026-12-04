@@ -418,6 +418,7 @@ class KodiCard extends HTMLElement {
     if (!this._el) return;
     const off = this._isOff();
     this._el.classList.toggle("is-off", off);
+    this._el.classList.toggle("collapse-off", normalizeConfig(this._config).when_off === "collapse");
     const head = this._el.querySelector(".kk-head");
     head.classList.toggle("is-off", off);
     const back = this._back();
