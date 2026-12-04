@@ -12,7 +12,7 @@
     <script type="module">
       import { createFakeHass } from "./fake-hass.js";
       import * as fixtures from "./kodi-fixtures.js";
-      import "/custom_components/kodi/www/kodi-remote-card.js";
+      import "/custom_components/kodi_remote/www/kodi-remote-card.js";
 
       const ENTITY = "media_player.living_room_kodi";
       const SHORTCUTS = [
@@ -28,7 +28,7 @@
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [entity]: { state: "playing", attributes: { friendly_name: config.friendlyName || "Living room Kodi" } } },
-          entities: { [entity]: { device_id: device, platform: "kodi" } },
+          entities: { [entity]: { device_id: device, platform: "kodi_remote" } },
           handlers: {
             "kodi/control": () => ({}),
             "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),

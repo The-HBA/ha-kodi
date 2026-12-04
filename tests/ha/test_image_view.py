@@ -7,11 +7,11 @@ from urllib.parse import quote
 import aiohttp
 import pytest
 
-from custom_components.kodi.image_view import is_kodi_image, signed_picture_url
-from custom_components.kodi.lib import image_path
-from custom_components.kodi.lib.client import KodiClient, KodiPayloadTooLarge
-from custom_components.kodi.lib.exceptions import KodiConnectionError, KodiTimeoutError
-from custom_components.kodi.lib.pictures import Picture, PictureCache
+from custom_components.kodi_remote.image_view import is_kodi_image, signed_picture_url
+from custom_components.kodi_remote.lib import image_path
+from custom_components.kodi_remote.lib.client import KodiClient, KodiPayloadTooLarge
+from custom_components.kodi_remote.lib.exceptions import KodiConnectionError, KodiTimeoutError
+from custom_components.kodi_remote.lib.pictures import Picture, PictureCache
 
 POSTER = "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-1%2fImages%2fPrimary%2f0/"
 BASE = "/api/kodi/image/"
@@ -20,7 +20,7 @@ BASE = "/api/kodi/image/"
 def issue(hass, entry, *urls):
     """Make the integration hand out these Kodi URLs (as `subscribe`, browse and search do)."""
     for url in urls:
-        hass.data["kodi"][entry.entry_id].register_picture(url)
+        hass.data["kodi_remote"][entry.entry_id].register_picture(url)
 
 
 def url_for(entry, kodi_url):
@@ -140,7 +140,7 @@ async def test_the_second_request_comes_from_the_cache(hass, hass_client, kodi_e
     other = POSTER.replace("item-1", "item-2")
     assert (await client.get(url_for(kodi_entry, other))).status == 200
     assert len(kodi_sim.image_requests) == 2
-    assert len(hass.data["kodi"][kodi_entry.entry_id].pictures) == 2
+    assert len(hass.data["kodi_remote"][kodi_entry.entry_id].pictures) == 2
 
 
 class StubClient:
@@ -172,14 +172,14 @@ class StubClient:
 )
 async def test_what_kodi_sends_is_checked(hass, hass_client, kodi_entry, outcome, status):
     issue(hass, kodi_entry, POSTER)
-    hass.data["kodi"][kodi_entry.entry_id].client = StubClient(outcome)
+    hass.data["kodi_remote"][kodi_entry.entry_id].client = StubClient(outcome)
     client = await hass_client()
     response = await client.get(url_for(kodi_entry, POSTER))
     assert response.status == status
     if status == 200:
         assert response.content_type in ("image/jpeg", "image/png")
     else:
-        assert len(hass.data["kodi"][kodi_entry.entry_id].pictures) == 0
+        assert len(hass.data["kodi_remote"][kodi_entry.entry_id].pictures) == 0
 
 
 async def test_the_client_stops_reading_past_the_limit(kodi_sim, socket_enabled):
@@ -268,7 +268,7 @@ async def test_one_boxs_url_does_not_work_on_another_box(
 async def test_signed_urls_are_stable_until_near_expiry(hass, kodi_entry, monkeypatch):
     import time  # noqa: PLC0415
 
-    from custom_components.kodi import image_view  # noqa: PLC0415
+    from custom_components.kodi_remote import image_view  # noqa: PLC0415
 
     signings = []
     real = image_view.async_sign_path
@@ -287,7 +287,7 @@ async def test_signed_urls_are_stable_until_near_expiry(hass, kodi_entry, monkey
 
 
 async def test_the_issued_set_is_bounded(hass, kodi_entry):
-    coordinator = hass.data["kodi"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
     for i in range(4100):
         coordinator.register_picture(f"image://p{i}/")
     assert not coordinator.is_issued("image://p0/")
@@ -295,7 +295,7 @@ async def test_the_issued_set_is_bounded(hass, kodi_entry):
 
 
 async def test_state_art_is_stable_between_events(hass, kodi_entry):
-    from custom_components.kodi.image_view import sign_state_art  # noqa: PLC0415
+    from custom_components.kodi_remote.image_view import sign_state_art  # noqa: PLC0415
 
     def state():
         return {"player": {"item": {"art": {"poster": POSTER, "fanart": None}}}}

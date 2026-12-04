@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.kodi.websocket import ADMIN, ALWAYS_ADMIN, USER, is_allowed
+from custom_components.kodi_remote.websocket import ADMIN, ALWAYS_ADMIN, USER, is_allowed
 
 from .helpers import ADDON, FILM, control, state_where, subscribe
 

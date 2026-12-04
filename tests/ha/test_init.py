@@ -8,7 +8,7 @@ from __future__ import annotations
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
-from custom_components.kodi.const import DOMAIN
+from custom_components.kodi_remote.const import DOMAIN
 
 
 async def test_component_sets_up(hass: HomeAssistant) -> None:

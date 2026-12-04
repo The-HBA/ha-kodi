@@ -1,4 +1,4 @@
-"""Config flow: zeroconf and manual setup; entries of the built-in Kodi integration load as is."""
+"""Config flow: zeroconf and manual setup (beside the built-in Kodi integration, never over it)."""
 
 from __future__ import annotations
 
@@ -164,13 +164,9 @@ class KodiRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="no_uuid")
         for entry in self._async_current_entries(include_ignore=False):
             if _same_address(entry, host, port):
-                # A manual entry for the same box: adopt the announced id, add nothing. An entry
-                # of the built-in integration (it has a `name`) keeps its ids: its device and
-                # entity unique ids hang on them.
-                if (
-                    "name" not in entry.data
-                    and entry.unique_id != uuid
-                    and not any(other.unique_id == uuid for other in self._async_current_entries())
+                # A manual entry for the same box: adopt the announced id, add nothing.
+                if entry.unique_id != uuid and not any(
+                    other.unique_id == uuid for other in self._async_current_entries()
                 ):
                     self.hass.config_entries.async_update_entry(entry, unique_id=uuid)
                 return self.async_abort(reason="already_configured")

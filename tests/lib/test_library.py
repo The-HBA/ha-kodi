@@ -13,8 +13,8 @@ from typing import Any
 
 import pytest
 
-from custom_components.kodi.lib.exceptions import KodiRpcError
-from custom_components.kodi.lib.library import (
+from custom_components.kodi_remote.lib.exceptions import KodiRpcError
+from custom_components.kodi_remote.lib.library import (
     Library,
     LibraryError,
     clean,
@@ -25,7 +25,7 @@ from custom_components.kodi.lib.library import (
     parent_of,
     ref_is_system,
 )
-from custom_components.kodi.lib.models import MediaRef
+from custom_components.kodi_remote.lib.models import MediaRef
 
 FILM = MediaRef(kind="movie", id=268)
 JELLYFIN = "plugin://plugin.video.jellyfin/"

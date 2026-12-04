@@ -7,7 +7,7 @@ import socket
 
 import pytest
 
-from custom_components.kodi.lib.wol import magic_packet, parse_mac, send_magic_packet
+from custom_components.kodi_remote.lib.wol import magic_packet, parse_mac, send_magic_packet
 
 MAC = bytes.fromhex("020000000001")  # a locally administered address, not a real device
 

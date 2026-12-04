@@ -12,7 +12,7 @@
     <script type="module">
       import { createFakeHass } from "./fake-hass.js";
       import * as fixtures from "./kodi-fixtures.js";
-      import "/custom_components/kodi/www/kodi-card.js";
+      import "/custom_components/kodi_remote/www/kodi-card.js";
 
       const ENTITY = "media_player.living_room_kodi";
       const SHORTCUTS = [
@@ -39,7 +39,7 @@
         document.body.className = dark ? "t-dark" : "t-light";
         const hass = createFakeHass({
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: name } } },
-          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi" } },
+          entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
           handlers: {
             "kodi/control": () => ({}),
             "kodi/play": () => ({}),

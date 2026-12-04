@@ -10,9 +10,9 @@ from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
-from custom_components.kodi import sensor as sensor_module
-from custom_components.kodi.lib.labels import audio_summary, video_summary
-from custom_components.kodi.sensor import COUNT_CALLS, COUNT_EVERY
+from custom_components.kodi_remote import sensor as sensor_module
+from custom_components.kodi_remote.lib.labels import audio_summary, video_summary
+from custom_components.kodi_remote.sensor import COUNT_CALLS, COUNT_EVERY
 
 from .conftest import setup_kodi
 from .helpers import enable, entity_id, settle
@@ -52,7 +52,7 @@ async def test_ids_and_defaults(hass, kodi_entry, video):
     assert video == "sensor.test_kodi_video"
     for key in ("window", *COUNT_KEYS):
         entry = registry.async_get(
-            registry.async_get_entity_id(SENSOR, "kodi", f"{kodi_entry.unique_id}_{key}")
+            registry.async_get_entity_id(SENSOR, "kodi_remote", f"{kodi_entry.unique_id}_{key}")
         )
         assert entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
         assert entry.translation_key == key
@@ -94,7 +94,7 @@ async def test_the_sound_follows_the_track_and_playing_stopping_empties_both(
     hass, kodi_entry, kodi_sim, video, audio
 ):
     await play(hass)
-    coordinator = hass.data["kodi"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
     state = coordinator.data
     state.player.audio_streams[1].language = "ara"
     state.player.current_audio = 1
@@ -115,7 +115,7 @@ async def test_the_sound_follows_the_track_and_playing_stopping_empties_both(
 
 async def test_buffering_keeps_the_last_known_values(hass, kodi_entry, kodi_sim, video):
     await play(hass)
-    coordinator = hass.data["kodi"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
     state = coordinator.data
     state.player.state = "buffering"
     coordinator.async_set_updated_data(state)
@@ -248,7 +248,7 @@ async def test_counts_wait_for_a_running_scan(hass, kodi_entry, kodi_sim, monkey
 
 
 async def test_counts_stop_watching_when_kodi_errors(hass, kodi_entry, kodi_sim, monkeypatch):
-    from custom_components.kodi.lib.exceptions import KodiConnectionError  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.exceptions import KodiConnectionError  # noqa: PLC0415
 
     monkeypatch.setattr(sensor_module, "SCAN_POLL", 0.01)
     await enable(hass, kodi_entry, SENSOR, *COUNT_KEYS)
@@ -287,8 +287,8 @@ async def test_a_count_without_a_number_fails_the_update(hass, kodi_entry, monke
 async def test_a_failing_batch_makes_the_counts_unavailable_then_they_recover(
     hass, kodi_entry, kodi_sim, monkeypatch
 ):
-    from custom_components.kodi.lib.client import KodiClient  # noqa: PLC0415
-    from custom_components.kodi.lib.exceptions import KodiConnectionError  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.client import KodiClient  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.exceptions import KodiConnectionError  # noqa: PLC0415
 
     real = KodiClient.batch
     broken = {"on": True}
@@ -303,7 +303,7 @@ async def test_a_failing_batch_makes_the_counts_unavailable_then_they_recover(
     assert hass.states.get(movies).state == "unavailable"
     # Kodi goes away and comes back: the count is tried again without waiting for the timer.
     broken["on"] = False
-    coordinator = hass.data["kodi"][kodi_entry.entry_id]
+    coordinator = hass.data["kodi_remote"][kodi_entry.entry_id]
     state = coordinator.data
     state.available = False
     coordinator.async_set_updated_data(state)
@@ -322,8 +322,8 @@ async def test_setup_with_a_second_box_keeps_counts_apart(hass, kodi_entry, kodi
 async def test_counts_appear_when_kodi_comes_up_after_the_sensor_was_enabled(
     hass, kodi_entry, kodi_sim, monkeypatch
 ):
-    from custom_components.kodi import coordinator as coordinator_module  # noqa: PLC0415
-    from custom_components.kodi.lib.state import offline_state  # noqa: PLC0415
+    from custom_components.kodi_remote import coordinator as coordinator_module  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.state import offline_state  # noqa: PLC0415
 
     real = coordinator_module.fetch_state
 
@@ -337,15 +337,15 @@ async def test_counts_appear_when_kodi_comes_up_after_the_sensor_was_enabled(
     assert counts.data is None
     assert not [c for c in kodi_sim.calls if c.method == "VideoLibrary.GetMovies"]
     monkeypatch.setattr(coordinator_module, "fetch_state", real)  # Kodi comes up
-    await hass.data["kodi"][kodi_entry.entry_id].async_refresh()
+    await hass.data["kodi_remote"][kodi_entry.entry_id].async_refresh()
     await settle(
         lambda: hass.states.get(movies).state not in ("unavailable", "unknown"), timeout=15
     )
 
 
 async def test_a_failed_count_hides_the_old_number(hass, kodi_entry, kodi_sim, monkeypatch):
-    from custom_components.kodi.lib.client import KodiClient  # noqa: PLC0415
-    from custom_components.kodi.lib.exceptions import KodiConnectionError  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.client import KodiClient  # noqa: PLC0415
+    from custom_components.kodi_remote.lib.exceptions import KodiConnectionError  # noqa: PLC0415
 
     (movies,) = await enable(hass, kodi_entry, SENSOR, "movies")
     await settle(lambda: hass.states.get(movies).state not in ("unavailable", "unknown"))

@@ -73,7 +73,7 @@ def entity_id(hass, entry, domain, key):
     from homeassistant.helpers import entity_registry as er  # noqa: PLC0415
 
     found = er.async_get(hass).async_get_entity_id(
-        domain, "kodi", entry.unique_id if key == "player" else f"{entry.unique_id}_{key}"
+        domain, "kodi_remote", entry.unique_id if key == "player" else f"{entry.unique_id}_{key}"
     )
     assert found, f"no {domain} entity {key}"
     return found
@@ -94,7 +94,7 @@ async def enable(hass, entry, domain, *keys):
 
     registry = er.async_get(hass)
     for key in keys:
-        found = registry.async_get_entity_id(domain, "kodi", f"{entry.unique_id}_{key}")
+        found = registry.async_get_entity_id(domain, "kodi_remote", f"{entry.unique_id}_{key}")
         assert found, f"no {domain} entity {key}"
         registry.async_update_entity(found, disabled_by=None)
     await hass.config_entries.async_reload(entry.entry_id)

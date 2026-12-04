@@ -8,7 +8,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-LIB_DIR = Path(__file__).resolve().parent.parent / "custom_components" / "kodi" / "lib"
+LIB_DIR = Path(__file__).resolve().parent.parent / "custom_components" / "kodi_remote" / "lib"
 FORBIDDEN_PREFIXES = ("homeassistant", "custom_components", "voluptuous")
 
 

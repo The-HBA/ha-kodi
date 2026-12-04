@@ -1,4 +1,4 @@
-"""Device triggers `turn_on` and `turn_off` (as the built-in Kodi integration)."""
+"""Device triggers `turn_on` and `turn_off`, fired as `kodi_remote.turn_on` and `.turn_off`."""
 
 from __future__ import annotations
 

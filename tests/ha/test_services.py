@@ -19,7 +19,7 @@ import voluptuous as vol
 
 from .helpers import ADDON, entity_id, plain_user, settle
 
-DOMAIN = "kodi"
+DOMAIN = "kodi_remote"
 COM = "service.subtitles.opensubtitles-com"
 DOWNLOAD = f"plugin://{COM}/?action=download&id=8370539&language=Arabic"
 NAMES = (
@@ -60,7 +60,7 @@ async def playing(hass, eid, kodi_sim):
 
 
 def test_the_registered_actions_match_the_contract(hass):
-    from custom_components.kodi.services import SERVICES  # noqa: PLC0415
+    from custom_components.kodi_remote.services import SERVICES  # noqa: PLC0415
 
     assert set(SERVICES) == set(NAMES)
 
@@ -78,7 +78,7 @@ async def test_actions_exist_without_a_box_and_with_one(hass, kodi_entry):
 
 async def test_call_method_answers_and_fires_the_old_event(hass, at, eid, kodi_sim):
     events = []
-    hass.bus.async_listen("kodi_call_method_result", events.append)
+    hass.bus.async_listen("kodi_remote_call_method_result", events.append)
     answer = await act(
         hass, "call_method", target=at, method="Application.GetProperties",
         properties=["volume"], response=True,
@@ -120,7 +120,7 @@ async def test_call_method_works_without_asking_for_a_response(hass, at, kodi_si
 
 async def test_a_kodi_error_fires_the_event_with_result_ok_false_and_raises(hass, at, eid):
     events = []
-    hass.bus.async_listen("kodi_call_method_result", events.append)
+    hass.bus.async_listen("kodi_remote_call_method_result", events.append)
     with pytest.raises(HomeAssistantError) as raised:
         await act(hass, "call_method", target=at, method="Application.NoSuchMethod")
     assert raised.value.translation_key == "kodi_error"
@@ -134,7 +134,7 @@ async def test_a_kodi_error_fires_the_event_with_result_ok_false_and_raises(hass
 @pytest.mark.parametrize("method", ["nonsense", "Player.", "a.b.c", "Player.GetItem\n", "../x"])
 async def test_call_method_checks_the_method_name(hass, at, kodi_sim, method):
     events = []
-    hass.bus.async_listen("kodi_call_method_result", events.append)
+    hass.bus.async_listen("kodi_remote_call_method_result", events.append)
     with pytest.raises(ServiceValidationError) as raised:
         await act(hass, "call_method", target=at, method=method)
     assert raised.value.translation_key == "invalid_format"
@@ -155,7 +155,7 @@ async def test_call_method_is_for_administrators_by_every_way_of_naming_the_box(
 ):
     user = await plain_user(hass)
     events = []
-    hass.bus.async_listen("kodi_call_method_result", events.append)
+    hass.bus.async_listen("kodi_remote_call_method_result", events.append)
     context = Context(user_id=user.id)
     for target in (at, {"device_id": device_id}, {"entity_id": [eid]}):
         with pytest.raises((Unauthorized, ServiceValidationError)):

@@ -124,8 +124,7 @@ class KodiEntity(CoordinatorEntity["KodiCoordinator"]):
         self.entry = entry
         uuid = entry.unique_id or entry.entry_id
         self._attr_translation_key = key
-        # The player keeps the unique id of the built-in Kodi integration's player, so an
-        # existing entry, its entity id and its automations carry over unchanged.
+        # The player's unique id is the box id; every other entity adds its key.
         self._attr_unique_id = uuid if key == "player" else f"{uuid}_{key}"
         details = coordinator.details
         self._attr_device_info = DeviceInfo(

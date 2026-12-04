@@ -5,13 +5,13 @@ from __future__ import annotations
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.kodi.const import DOMAIN
+from custom_components.kodi_remote.const import DOMAIN
 from tools.kodi_sim.pytest_plugin import kodi_client, kodi_sim  # noqa: F401
 
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Let Home Assistant load custom_components/kodi in every test."""
+    """Let Home Assistant load custom_components/kodi_remote in every test."""
 
 
 async def setup_kodi(hass, sim, *, websocket=True, **options):

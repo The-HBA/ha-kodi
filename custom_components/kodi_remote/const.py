@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "kodi"
-NAME: Final = "Kodi"
+DOMAIN: Final = "kodi_remote"
+NAME: Final = "Kodi Remote"
 
 #: Contract version of docs/contracts.md that this code follows.
-CONTRACT_VERSION: Final = 1
+CONTRACT_VERSION: Final = 2
 
 #: Oldest Kodi JSON-RPC API the integration accepts (Kodi 19 Matrix and newer).
 MIN_JSONRPC_MAJOR: Final = 13
@@ -33,8 +33,8 @@ CONF_SUBTITLE_TIMEOUT: Final = "subtitle_timeout"
 CONF_WAKE_MAC: Final = "wake_mac"
 CONF_WAKE_BROADCAST: Final = "wake_broadcast"
 
-#: Event fired by the call_method action, compatible with the built-in Kodi integration.
-EVENT_CALL_METHOD_RESULT: Final = "kodi_call_method_result"
+#: Event fired by the call_method action (same data as the built-in integration's event).
+EVENT_CALL_METHOD_RESULT: Final = "kodi_remote_call_method_result"
 
 #: Error codes shared by the websocket commands and the actions (contracts, "Errors").
 ERROR_CODES: Final = (

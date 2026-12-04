@@ -6,9 +6,9 @@ import copy
 
 import pytest
 
-from custom_components.kodi.lib.exceptions import KodiError
-from custom_components.kodi.lib.home import clean_layout
-from custom_components.kodi.lib.models import HomeLayout
+from custom_components.kodi_remote.lib.exceptions import KodiError
+from custom_components.kodi_remote.lib.home import clean_layout
+from custom_components.kodi_remote.lib.models import HomeLayout
 
 from .conftest import setup_kodi
 from .helpers import call
@@ -32,7 +32,7 @@ async def ws(hass, hass_ws_client, kodi_entry):
 
 
 def storage_key(entry):
-    return f"kodi.home.{entry.entry_id}"
+    return f"kodi_remote.home.{entry.entry_id}"
 
 
 def layout(**changes):
