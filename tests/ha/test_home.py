@@ -1,4 +1,4 @@
-"""`kodi/home/get` and `set`: the dashboard layout, kept per box with a revision (C1, C2)."""
+"""`kodi_remote/home/get` and `set`: the dashboard layout, kept per box with a revision (C1, C2)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from custom_components.kodi_remote.lib.models import HomeLayout
 from .conftest import setup_kodi
 from .helpers import call
 
-GET, SET = "kodi/home/get", "kodi/home/set"
+GET, SET = "kodi_remote/home/get", "kodi_remote/home/set"
 ROW = {
     "id": "r1",
     "title": "Mine",

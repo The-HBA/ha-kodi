@@ -6,7 +6,7 @@ export function targetOf(hass, entity) {
   return deviceId ? { device_id: deviceId } : null;
 }
 
-export const call = (hass, target, type, extra = {}) => hass.callWS({ type: `kodi/${type}`, ...target, ...extra });
+export const call = (hass, target, type, extra = {}) => hass.callWS({ type: `kodi_remote/${type}`, ...target, ...extra });
 
 export const control = (hass, target, action, value) =>
   call(hass, target, "control", value === undefined ? { action } : { action, value });
@@ -16,5 +16,5 @@ export const loadSubtitle = (hass, target, download) => call(hass, target, "subt
 
 /** Live KodiState; resolves to an unsubscribe function. */
 export function subscribe(hass, target, callback) {
-  return hass.connection.subscribeMessage((event) => callback(event.state), { type: "kodi/subscribe", ...target });
+  return hass.connection.subscribeMessage((event) => callback(event.state), { type: "kodi_remote/subscribe", ...target });
 }

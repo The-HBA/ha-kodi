@@ -10,7 +10,9 @@ ADDON = {"file": "plugin://plugin.video.jellyfin/?id=item-0628&mode=play&server=
 
 async def subscribe(ws, entry, **extra):
     """Subscribe to one box; returns ``(message id, first state)``."""
-    await ws.send_json_auto_id({"type": "kodi/subscribe", "entry_id": entry.entry_id, **extra})
+    await ws.send_json_auto_id(
+        {"type": "kodi_remote/subscribe", "entry_id": entry.entry_id, **extra}
+    )
     result = await ws.receive_json()
     assert result["success"], result
     message_id = result["id"]
@@ -50,7 +52,7 @@ async def call(ws, entry, type_, **fields):
 
 async def control(ws, entry, action, **fields):
     """Send a `control` command and return the whole answer."""
-    return await call(ws, entry, "kodi/control", action=action, **fields)
+    return await call(ws, entry, "kodi_remote/control", action=action, **fields)
 
 
 LIBRARY_PREFIXES = ("VideoLibrary.", "AudioLibrary.", "Files.", "Addons.", "Playlist.")

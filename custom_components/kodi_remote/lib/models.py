@@ -126,7 +126,7 @@ class MediaItem(_Model):
     episode: int | None = None
     artist: str | None = None
     album: str | None = None
-    # Detail fields, filled only by `kodi/item`.
+    # Detail fields, filled only by `kodi_remote/item`.
     plot: str | None = None
     tagline: str | None = None
     genres: list[str] = field(default_factory=list)

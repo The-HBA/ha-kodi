@@ -69,7 +69,7 @@ STATES: Final = {
 }
 REPEAT_TO_KODI: Final = {RepeatMode.OFF: "off", RepeatMode.ALL: "all", RepeatMode.ONE: "one"}
 KODI_TO_REPEAT: Final = {"off": RepeatMode.OFF, "all": RepeatMode.ALL, "one": RepeatMode.ONE}
-#: `enqueue` of Home Assistant -> `mode` of `kodi/play`.
+#: `enqueue` of Home Assistant -> `mode` of `kodi_remote/play`.
 ENQUEUE_MODES: Final = {
     None: "now",
     MediaPlayerEnqueue.PLAY: "now",
@@ -104,7 +104,7 @@ MEDIA_CLASSES: Final = {
     "picture": MediaClass.IMAGE,
     "genre": MediaClass.GENRE,
 }
-#: `media_filter_classes` of a Home Assistant search -> kinds of `kodi/search`.
+#: `media_filter_classes` of a Home Assistant search -> kinds of `kodi_remote/search`.
 CLASS_KINDS: Final = {
     MediaClass.MOVIE: "movie",
     MediaClass.TV_SHOW: "tvshow",
@@ -418,7 +418,7 @@ class KodiMediaPlayer(KodiEntity, MediaPlayerEntity):
         media_content_type: MediaType | str | None = None,  # noqa: ARG002
         media_content_id: str | None = None,
     ) -> BrowseMedia:
-        """Browse by Kodi path; the file system is for administrators (as `kodi/browse`)."""
+        """Browse by Kodi path; the file system is for administrators (as `kodi_remote/browse`)."""
         path = None if media_content_id in (None, "", ROOT_ID) else media_content_id
         if path is not None:
             if not isinstance(path, str):
@@ -441,7 +441,7 @@ class KodiMediaPlayer(KodiEntity, MediaPlayerEntity):
         )
 
     async def async_search_media(self, query: SearchMediaQuery) -> SearchMedia:
-        """Search the library by title (`kodi/search`)."""
+        """Search the library by title (`kodi_remote/search`)."""
         text = query.search_query.strip() if isinstance(query.search_query, str) else ""
         if not text or len(text) > MAX_QUERY:
             raise refusal("invalid_format", f"a search text has 1 to {MAX_QUERY} characters")

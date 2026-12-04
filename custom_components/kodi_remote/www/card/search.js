@@ -81,7 +81,7 @@ function writeRecent(list) {
 
 const safeUrl = (u) => (typeof u === "string" && /^(\/|data:image\/|https?:)/i.test(u) ? u : "");
 
-/** The ref `kodi/play` takes for an item (C2 MediaRef rules). */
+/** The ref `kodi_remote/play` takes for an item (C2 MediaRef rules). */
 const REF_KINDS = new Set(["movie", "tvshow", "season", "episode", "musicvideo", "artist", "album", "song", "set"]);
 export function refOf(item) {
   if (item.id != null && REF_KINDS.has(item.kind)) return { kind: item.kind, id: item.id };

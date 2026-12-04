@@ -30,8 +30,8 @@
           states: { [entity]: { state: "playing", attributes: { friendly_name: config.friendlyName || "Living room Kodi" } } },
           entities: { [entity]: { device_id: device, platform: "kodi_remote" } },
           handlers: {
-            "kodi/control": () => ({}),
-            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
             ...handlers,
           },
         });
@@ -44,7 +44,7 @@
         (window.hasses ||= []).push(hass);
         window.hass = hass;
         window.card = card;
-        if (state) hass.push("kodi/subscribe", { state });
+        if (state) hass.push("kodi_remote/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

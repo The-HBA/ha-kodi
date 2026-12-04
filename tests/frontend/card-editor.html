@@ -28,15 +28,15 @@
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: "Living room Kodi" } } },
           entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
           handlers: {
-            "kodi/home/get": () => JSON.parse(JSON.stringify(state)),
-            "kodi/home/set": (m) => {
+            "kodi_remote/home/get": () => JSON.parse(JSON.stringify(state)),
+            "kodi_remote/home/set": (m) => {
               if (failSet) throw { code: "conflict", message: "conflict" };
               if (m.revision !== state.revision) throw { code: "conflict", message: "the layout was saved by someone else; reload it" };
               state.revision += 1;
               state.layout = JSON.parse(JSON.stringify(m.layout));
               return JSON.parse(JSON.stringify(state));
             },
-            "kodi/browse": (m) => {
+            "kodi_remote/browse": (m) => {
               const dir = (title, path) => ({ kind: "folder", title, path, browsable: true, playable: false });
               if (m.path == null) return { path: null, title: "Kodi", parent: null, start: 0, total: 2, items: [dir("Videos", "library://video/"), dir("Add-ons", "addons://")] };
               if (m.path === "library://video/") return { path: m.path, title: "Videos", parent: null, start: 0, total: 2, items: [dir("Movies", "videodb://movies/titles/"), dir("Calibration & Tests", "plugin://plugin.video.jellyfin/?id=9")] };

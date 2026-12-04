@@ -41,12 +41,12 @@
           states: { [ENTITY]: { state: "playing", attributes: { friendly_name: name } } },
           entities: { [ENTITY]: { device_id: "dev1", platform: "kodi_remote" } },
           handlers: {
-            "kodi/control": () => ({}),
-            "kodi/play": () => ({}),
-            "kodi/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
-            "kodi/browse": (m) => ({ path: m.path, title: "x", parent: null, start: 0, total: 3, items: m.path === "kodi://continue" ? CONT : m.path === "kodi://next_episodes" ? NEXT : [] }),
-            "kodi/search": () => ({ results: {} }),
-            "kodi/subtitles/search": () => fixtures.searchAnswer,
+            "kodi_remote/control": () => ({}),
+            "kodi_remote/play": () => ({}),
+            "kodi_remote/home/get": () => ({ layout: { version: 1, rows: [], shortcuts: SHORTCUTS, pinned: [] }, revision: 1 }),
+            "kodi_remote/browse": (m) => ({ path: m.path, title: "x", parent: null, start: 0, total: 3, items: m.path === "kodi://continue" ? CONT : m.path === "kodi://next_episodes" ? NEXT : [] }),
+            "kodi_remote/search": () => ({ results: {} }),
+            "kodi_remote/subtitles/search": () => fixtures.searchAnswer,
             ...handlers,
           },
         });
@@ -60,7 +60,7 @@
         window.card = card;
         window.toasts = [];
         card.addEventListener("hass-notification", (e) => window.toasts.push(e.detail.message));
-        if (state) hass.push("kodi/subscribe", { state });
+        if (state) hass.push("kodi_remote/subscribe", { state });
         return true;
       };
       window.fixtures = fixtures;

@@ -14,7 +14,7 @@ from custom_components.kodi_remote.lib.exceptions import KodiConnectionError, Ko
 from custom_components.kodi_remote.lib.pictures import Picture, PictureCache
 
 POSTER = "image://http%3a%2f%2f192.0.2.10%3a8000%2fItems%2fitem-1%2fImages%2fPrimary%2f0/"
-BASE = "/api/kodi/image/"
+BASE = "/api/kodi_remote/image/"
 
 
 def issue(hass, entry, *urls):

@@ -1,4 +1,4 @@
-"""`kodi/subscribe`: the live state, by push or by polling, against the simulator.
+"""`kodi_remote/subscribe`: the live state, by push or by polling, against the simulator.
 
 The simulator's websocket and its start sequence are partly guessed (the box was never
 recorded over port 9090), so these tests check what changes, not Kodi's exact notifications.
@@ -111,7 +111,7 @@ async def test_picture_urls_in_the_state_are_signed_and_load(  # noqa: PLR0917
     state = await state_where(ws, lambda s: s["player"]["state"] == "playing")
     art = state["player"]["item"]["art"]
     assert set(art) == {"poster", "fanart", "thumb", "clearlogo"}
-    assert art["poster"].startswith(f"/api/kodi/image/{kodi_entry.entry_id}?u=")
+    assert art["poster"].startswith(f"/api/kodi_remote/image/{kodi_entry.entry_id}?u=")
     assert "authSig=" in art["poster"]
     client = await hass_client_no_auth()
     response = await client.get(art["poster"])
@@ -280,12 +280,12 @@ async def test_unload_stops_everything(hass, kodi_entry, kodi_sim):
 
 async def test_target_errors(hass, hass_ws_client, kodi_entry):
     ws = await hass_ws_client(hass)
-    await ws.send_json_auto_id({"type": "kodi/subscribe", "entry_id": "nope"})
+    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "entry_id": "nope"})
     assert (await ws.receive_json())["error"]["code"] == "not_found"
-    await ws.send_json_auto_id({"type": "kodi/subscribe"})
+    await ws.send_json_auto_id({"type": "kodi_remote/subscribe"})
     assert (await ws.receive_json())["error"]["code"] == "invalid_format"
     await ws.send_json_auto_id(
-        {"type": "kodi/subscribe", "entry_id": kodi_entry.entry_id, "device_id": "x"}
+        {"type": "kodi_remote/subscribe", "entry_id": kodi_entry.entry_id, "device_id": "x"}
     )
     assert (await ws.receive_json())["error"]["code"] == "invalid_format"
 
@@ -295,10 +295,10 @@ async def test_device_id_names_the_box(hass, hass_ws_client, kodi_entry):
         config_entry_id=kodi_entry.entry_id, identifiers={("kodi_remote", "mac-1")}
     )
     ws = await hass_ws_client(hass)
-    await ws.send_json_auto_id({"type": "kodi/subscribe", "device_id": device.id})
+    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "device_id": device.id})
     assert (await ws.receive_json())["success"]
     assert (await ws.receive_json())["event"]["state"]["available"] is True
-    await ws.send_json_auto_id({"type": "kodi/subscribe", "device_id": "unknown"})
+    await ws.send_json_auto_id({"type": "kodi_remote/subscribe", "device_id": "unknown"})
     assert (await ws.receive_json())["error"]["code"] == "not_found"
 
 
