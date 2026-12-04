@@ -6,7 +6,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 import pytest
 
-from custom_components.kodi.notify import MAX_MESSAGE, MAX_TITLE
+from custom_components.kodi_remote.notify import MAX_MESSAGE, MAX_TITLE
 
 from .helpers import entity_id, settle
 

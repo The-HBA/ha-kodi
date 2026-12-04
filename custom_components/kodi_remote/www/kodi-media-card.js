@@ -40,7 +40,7 @@ class KodiMediaCard extends HTMLElement {
 
   static getStubConfig(hass) {
     const ids = Object.keys(hass?.states || {}).filter((id) => id.startsWith("media_player."));
-    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi");
+    const own = ids.find((id) => hass.entities?.[id]?.platform === "kodi_remote");
     return { type: "custom:kodi-media-card", entity: own || ids[0] || "" };
   }
 

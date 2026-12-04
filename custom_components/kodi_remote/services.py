@@ -75,7 +75,7 @@ async def call_method(entity: KodiMediaPlayer, call: ServiceCall) -> dict[str, A
     await entity.require_admin()
     data = {k: v for k, v in call.data.items() if k not in TARGET_FIELDS}
     method = data.pop("method")
-    params = {**data.pop("params", {}), **data}  # as `kodi.call_method`: other fields are params
+    params = {**data.pop("params", {}), **data}  # other fields are params
     event = {
         "entity_id": entity.entity_id,
         "input": {"method": method, "params": params},

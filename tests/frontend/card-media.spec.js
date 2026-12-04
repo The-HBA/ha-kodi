@@ -237,7 +237,7 @@ test("clock skew: the position clock ignores the server's updated_at", async ({ 
 test("a stopped feed ignores late events", async ({ page }) => {
   await page.goto("/tests/frontend/card.html");
   const calls = await page.evaluate(async () => {
-    const { KodiFeed } = await import("/custom_components/kodi/www/shared/state.js");
+    const { KodiFeed } = await import("/custom_components/kodi_remote/www/shared/state.js");
     let cb;
     const hass = { connection: { subscribeMessage: async (c) => ((cb = c), () => {}) } };
     let events = 0;

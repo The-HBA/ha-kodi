@@ -10,8 +10,8 @@ from __future__ import annotations
 from homeassistant.helpers import device_registry as dr
 import pytest
 
-from custom_components.kodi.const import DOMAIN
-from custom_components.kodi.websocket import ADMIN, ALWAYS_ADMIN, COMMANDS, USER
+from custom_components.kodi_remote.const import DOMAIN
+from custom_components.kodi_remote.websocket import ADMIN, ALWAYS_ADMIN, COMMANDS, USER
 
 from .conftest import setup_kodi
 from .helpers import call

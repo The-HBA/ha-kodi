@@ -11,7 +11,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
-from custom_components.kodi.const import DOMAIN
+from custom_components.kodi_remote.const import DOMAIN
 
 MAC_ID = "mac-00005e005301"
 
@@ -34,7 +34,7 @@ async def start(hass, source=config_entries.SOURCE_USER, data=None):
 
 @pytest.fixture(autouse=True)
 def no_setup():
-    with patch("custom_components.kodi.async_setup_entry", return_value=True):
+    with patch("custom_components.kodi_remote.async_setup_entry", return_value=True):
         yield
 
 
@@ -66,7 +66,7 @@ async def test_manual_errors_then_recovers(hass, kodi_sim, change, error):
 
 async def test_old_version(hass, kodi_sim):
     with patch(
-        "custom_components.kodi.lib.client.KodiClient.version",
+        "custom_components.kodi_remote.lib.client.KodiClient.version",
         return_value=(12, 0, 0),
     ):
         result = await start(hass)
@@ -76,7 +76,7 @@ async def test_old_version(hass, kodi_sim):
 
 async def test_missing_permission(hass, kodi_sim):
     with patch(
-        "custom_components.kodi.lib.client.KodiClient.permissions",
+        "custom_components.kodi_remote.lib.client.KodiClient.permissions",
         return_value={"ReadData": True, "ControlPlayback": False},
     ):
         result = await start(hass)
@@ -85,7 +85,9 @@ async def test_missing_permission(hass, kodi_sim):
 
 
 async def test_no_mac_cannot_identify(hass, kodi_sim):
-    with patch("custom_components.kodi.lib.client.KodiClient.mac_address", return_value=None):
+    with patch(
+        "custom_components.kodi_remote.lib.client.KodiClient.mac_address", return_value=None
+    ):
         result = await start(hass)
         result = await hass.config_entries.flow.async_configure(result["flow_id"], login(kodi_sim))
     assert result["errors"] == {"base": "cannot_identify"}

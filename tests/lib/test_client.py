@@ -8,8 +8,8 @@ import aiohttp
 from aiohttp import web
 import pytest
 
-from custom_components.kodi.lib.client import KodiClient
-from custom_components.kodi.lib.exceptions import (
+from custom_components.kodi_remote.lib.client import KodiClient
+from custom_components.kodi_remote.lib.exceptions import (
     KodiAuthError,
     KodiConnectionError,
     KodiError,

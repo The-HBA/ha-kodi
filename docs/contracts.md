@@ -1,8 +1,8 @@
 # Contracts
 
-The fixed interfaces between the parts of Kodi: the Home Assistant integration (`custom_components/kodi/`), its Kodi client (`lib/`), the cards and the sidebar dashboard (`www/`), and the test tools (`tools/`). Code on either side of an interface follows this file; a change to it is made here first.
+The fixed interfaces between the parts of Kodi: the Home Assistant integration (`custom_components/kodi_remote/`), its Kodi client (`lib/`), the cards and the sidebar dashboard (`www/`), and the test tools (`tools/`). Code on either side of an interface follows this file; a change to it is made here first.
 
-Contract version **1** (locked 2026-12-01). Adding a field, a command, an action or an error code is a minor change and keeps old clients working. Renaming or removing anything, or changing a type, is a breaking change: it needs a new contract version and a note in `CHANGELOG.md`.
+Contract version **2** (version 1 locked 2026-12-01; version 2 locked 2026-12-04 by the rename to `kodi_remote`: the domain, actions, events, websocket commands, static path and picture proxy carry the domain name; see `CHANGELOG.md`). Adding a field, a command, an action or an error code is a minor change and keeps old clients working. Renaming or removing anything, or changing a type, is a breaking change: it needs a new contract version and a note in `CHANGELOG.md`.
 
 | Contract | Covers |
 |---|---|
@@ -25,7 +25,7 @@ The cards and the dashboard talk to the integration over Home Assistant's websoc
 
 **Target.** Every command except `kodi/entries` names one Kodi box by `entry_id` (config entry id) or `device_id` (Home Assistant device id); exactly one of the two. An unknown id, or a box whose entry is not loaded, answers `not_found`.
 
-**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi/raw`, which always needs an administrator. A refused command answers `unauthorized`. The same rule covers the `kodi.call_method` action (C5), which can run any Kodi method. "user" commands are meant for a household remote: anyone who may use Home Assistant may control playback, browse Kodi's library, add-ons and sources, and open Kodi windows. Paths on the box's own file system (`special://`, `/...`) are browsed by administrators only.
+**Access.** "user" means every logged-in Home Assistant user. "admin" means a Home Assistant administrator; the entry option `open_admin` (C5) opens these commands to every user, except `kodi/raw`, which always needs an administrator. A refused command answers `unauthorized`. The same rule covers the `kodi_remote.call_method` action (C5), which can run any Kodi method. "user" commands are meant for a household remote: anyone who may use Home Assistant may control playback, browse Kodi's library, add-ons and sources, and open Kodi windows. Paths on the box's own file system (`special://`, `/...`) are browsed by administrators only.
 
 **Answers.** A successful command answers the JSON object shown. A failed command answers Home Assistant's standard error message with one of the codes in [Errors](#errors) and a readable `message`.
 
@@ -346,7 +346,7 @@ Searches every installed subtitle add-on (`xbmc.subtitle.module`) for the playin
 
 ### `kodi/home/get` and `kodi/home/set`
 
-The dashboard home and the card shortcuts of one box, kept in Home Assistant storage (`.storage/kodi.home.<entry_id>`), shared by every user.
+The dashboard home and the card shortcuts of one box, kept in Home Assistant storage (`.storage/kodi_remote.home.<entry_id>`), shared by every user.
 
 ```json
 {"type": "kodi/home/get", "entry_id": "01K..."}
@@ -636,7 +636,7 @@ Recorded answers of a real Kodi box, used by the tests and the simulator.
 
 ## C4 Front-end files
 
-Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_components/kodi/www/` and served by the integration.
+Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_components/kodi_remote/www/` and served by the integration.
 
 | File | Element or role | CSS prefix |
 |---|---|---|
@@ -678,11 +678,11 @@ Plain JavaScript ES modules, no build step, no framework. Shipped in `custom_com
 
 ### Device
 
-One device per Kodi box: identifier `("kodi", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, `mac-<address>` from `XBMC.GetInfoLabels ["Network.MacAddress"]` (lower case, no separators; Kodi does not expose `services.deviceuuid` over JSON-RPC, see "Open points"); the config entry's unique id is the same value. A zeroconf discovery whose host and port match a manual entry updates that entry instead of adding a second one.
+One device per Kodi box: identifier `("kodi_remote", <uuid>)`, manufacturer "Kodi" (XBMC Foundation), model from `System.FriendlyName` / the OS (`CoreELEC`, `LibreELEC`, `Android`, ...), `sw_version` the Kodi version (`21.2`), `configuration_url` none (no address is ever exposed). `<uuid>` comes from zeroconf (`uuid` in the `_xbmc-jsonrpc-h._tcp.local.` record) or, for a manual setup, `mac-<address>` from `XBMC.GetInfoLabels ["Network.MacAddress"]` (lower case, no separators; Kodi does not expose `services.deviceuuid` over JSON-RPC, see "Open points"); the config entry's unique id is the same value. A zeroconf discovery whose host and port match a manual entry updates that entry instead of adding a second one.
 
 ### Entities
 
-Every entity has `has_entity_name: true` and a `translation_key`; its unique id is `<uuid>_<translation_key>`, except the media player, whose unique id is `<uuid>` (as the built-in integration). Cards find entities by device and `translation_key`, never by entity id.
+Every entity has `has_entity_name: true` and a `translation_key`; its unique id is `<uuid>_<translation_key>`, except the media player, whose unique id is `<uuid>`. Cards find entities by device and `translation_key`, never by entity id.
 
 | `translation_key` | Platform | Category | On by default | State and attributes |
 |---|---|---|---|---|
@@ -705,7 +705,7 @@ Every entity has `has_entity_name: true` and a `translation_key`; its unique id 
 - `play_media`: `media_content_type` `movie`, `episode`, `tvshow`, `season`, `musicvideo`, `song`, `album`, `artist` with the database id as `media_content_id` (as Home Assistant's built-in Kodi integration), or `file`, `url`, `video`, `music`, `directory` with a Kodi path or URL; `media-source://` ids are resolved first. `enqueue` `play`/`replace` = `now`, `next` = `next`, `add` = `queue`.
 - Media browser: ids are Kodi paths (the root of `browse`), so library, add-on folders and sources all show in Home Assistant's media browser. `search_media` uses `kodi/search`.
 - `turn_off` does what the option `turn_off_action` says: `none` (default; fires the device trigger only), `quit`, `shutdown`, `suspend`, `hibernate`, `reboot`. `turn_on` fires the device trigger `turn_on` (Kodi cannot be woken over JSON-RPC; an automation does it, as with the built-in integration). With the option `wake_mac` set, `turn_on` also sends one Wake-on-LAN magic packet (UDP, port 9, to the option `wake_broadcast`, default `255.255.255.255`) at the same time; a packet that cannot be sent raises a translated error after the trigger has fired. Both options are optional and never reach a log or diagnostics.
-- Device triggers: `turn_on`, `turn_off` (as the built-in Kodi integration).
+- Device triggers: `turn_on`, `turn_off`; the events behind them are `kodi_remote.turn_on` and `kodi_remote.turn_off`.
 - Deviations settled in P2.S5: `media_content_id` is the database id only (or null; a file path or address is never put in a state attribute, because attributes are visible to every user); the picture comes through Home Assistant's own `entity_picture` proxy, which reads it from our signed picture proxy; a container (show, season, album, folder) is played as a Kodi `directory` in order, not as "next unwatched episode"; the events are `kodi.turn_on` and `kodi.turn_off`; non-administrators cannot reach file-system paths through `play_media`, the media browser or the actions (same allow-list as C1), and `call_method` is administrator-only; `remote.send_command` checks authorisation for the whole sequence before the first key and refuses delays that add up to more than 60 s.
 
 **Remote `remote`.** `send_command` keys: `up`, `down`, `left`, `right`, `select`, `back`, `home`, `info`, `menu` (Kodi's context menu, `Input.ContextMenu`), `osd`, `play_pause`, `stop`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `fullscreen`. Any other command is sent as a Kodi action name with `Input.ExecuteAction` (for example `screenshot`, `togglewatched`); an unknown action raises `invalid_format`. `num_repeats` and `delay_secs` are honoured. `turn_on` and `turn_off` behave as on the media player.
@@ -716,18 +716,18 @@ Every action targets `kodi` media player entities (`target: entity_id` or device
 
 | Action | Fields | Response |
 |---|---|---|
-| `kodi.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi.call_method`); administrators only (see below) | optional: `{"result": ...}`; also fires the event `kodi_call_method_result` |
-| `kodi.play_item` | `kind` + `id`, or `file`, or `path` (a `MediaRef`); `mode` `now`/`next`/`queue` (default `now`); `resume` bool | none |
-| `kodi.add_to_playlist` | a `MediaRef` as above; `position` `next` or `end` (default `end`) | none |
-| `kodi.send_text` | `text` (string, required), `done` (bool, default true) | none |
-| `kodi.execute_action` | `action` (Kodi action name, required) | none |
-| `kodi.activate_window` | `window` (string, required), `parameters` (list of strings) | none |
-| `kodi.search` | `query` (required), `kinds`, `limit` (as `kodi/search`) | required: the `kodi/search` answer |
-| `kodi.search_subtitles` | `languages`, `addons`, `timeout` (as `kodi/subtitles/search`) | required: the `kodi/subtitles/search` answer |
-| `kodi.load_subtitle` | `download` (string, required) | optional: the `kodi/subtitles/load` answer |
+| `kodi_remote.call_method` | `method` (string, required), `params` (object, optional); any other field is added to `params` (compatible with `kodi_remote.call_method`); administrators only (see below) | optional: `{"result": ...}`; also fires the event `kodi_remote_call_method_result` |
+| `kodi_remote.play_item` | `kind` + `id`, or `file`, or `path` (a `MediaRef`); `mode` `now`/`next`/`queue` (default `now`); `resume` bool | none |
+| `kodi_remote.add_to_playlist` | a `MediaRef` as above; `position` `next` or `end` (default `end`) | none |
+| `kodi_remote.send_text` | `text` (string, required), `done` (bool, default true) | none |
+| `kodi_remote.execute_action` | `action` (Kodi action name, required) | none |
+| `kodi_remote.activate_window` | `window` (string, required), `parameters` (list of strings) | none |
+| `kodi_remote.search` | `query` (required), `kinds`, `limit` (as `kodi/search`) | required: the `kodi/search` answer |
+| `kodi_remote.search_subtitles` | `languages`, `addons`, `timeout` (as `kodi/subtitles/search`) | required: the `kodi/subtitles/search` answer |
+| `kodi_remote.load_subtitle` | `download` (string, required) | optional: the `kodi/subtitles/load` answer |
 
 - Errors from actions are raised as `ServiceValidationError` (wrong input, `no_player`, `not_playable`) or `HomeAssistantError` (Kodi unreachable, Kodi error, timeout), with a translated message whose key is the error code from [Errors](#errors).
-- Event `kodi_call_method_result` (same data as the built-in Kodi integration): `{"result": ..., "result_ok": bool, "input": {"method": ..., "params": ...}, "entity_id": ...}`. Home Assistant lets only administrators subscribe to this event; the response is the way for everyone else.
+- Event `kodi_remote_call_method_result` (same data as the event of the built-in Kodi integration, which has no `kodi_remote_` prefix): `{"result": ..., "result_ok": bool, "input": {"method": ..., "params": ...}, "entity_id": ...}`. Home Assistant lets only administrators subscribe to this event; the response is the way for everyone else.
 - `call_method` runs any Kodi method, so a call made by a logged-in user who is not an administrator answers `unauthorized` (as `kodi/raw`; `open_admin` does not open it). Calls without a user (automations, scripts started by Home Assistant) are allowed. The other actions are open to every user, as in the built-in integration.
 
 ### Configuration
@@ -736,7 +736,7 @@ Every action targets `kodi` media player entities (`target: entity_id` or device
 1. Zeroconf `_xbmc-jsonrpc-h._tcp.local.` (Kodi's web server announces itself): asks only for user name and password.
 2. Manual: host, port (8080), SSL (off), user name, password.
 
-The domain is `kodi`, the built-in integration's own (DECISIONS #19), so this integration replaces it: an entry the built-in integration made (no unique id, `name` in its data) loads as it is, the media player keeps the entry id as its unique id and `(kodi, <entry id>)` as its device identifier; for entries made here the unique id is `<uuid>` (the player) and `<uuid>_<key>` (every other entity). `call_method` keeps the built-in fields (`method` plus the other fields as parameters); `add_to_playlist` takes the built-in `media_type` with `media_id` or `media_name` (and `artist_name`) as well as this integration's `kind`, `id`, `file`, `path`. An entry with `ws_port: null` polls only. Zeroconf never changes the ids of such an entry. Not carried over from the built-in integration: the `kodi_keypress` event, and `call_method` for logged-in users who are not administrators (Q10).
+The domain is `kodi_remote`, beside Home Assistant's built-in `kodi` (DECISIONS #21): the two never share an entry, a device, an entity or an action, and this integration never loads, changes or imports an entry of the built-in one (the owner adds the box again). Both answer the same zeroconf type `_xbmc-jsonrpc-h._tcp.local.`; ignore the built-in discovery when this integration is used. Unique ids are `<uuid>` (the player) and `<uuid>_<key>` (every other entity). `call_method` keeps the built-in fields (`method` plus the other fields as parameters); `add_to_playlist` takes the built-in `media_type` with `media_id` or `media_name` (and `artist_name`) as well as this integration's `kind`, `id`, `file`, `path`. An entry with `ws_port: null` polls only. Not carried over from the built-in integration: the `kodi_keypress` event, and `call_method` for logged-in users who are not administrators (Q10).
 
 Reauthentication when Kodi answers 401; reconfiguration of host and port.
 

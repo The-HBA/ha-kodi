@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from custom_components.kodi.lib.library import Library
+from custom_components.kodi_remote.lib.library import Library
 
 from .conftest import setup_kodi
 from .helpers import call

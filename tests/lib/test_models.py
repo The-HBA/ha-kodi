@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from custom_components.kodi.lib.models import (
+from custom_components.kodi_remote.lib.models import (
     HomeLayout,
     KodiState,
     MediaItem,

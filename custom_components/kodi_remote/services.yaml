@@ -1,7 +1,7 @@
 call_method:
   target: &target
     entity:
-      integration: kodi
+      integration: kodi_remote
       domain: media_player
   fields:
     method:
